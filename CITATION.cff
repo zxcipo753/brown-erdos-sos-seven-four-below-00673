@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "Please cite the preprint using the preferred citation below."
+title: "A two-link bound for the Brown–Erdős–Sós (7,4)-problem"
+version: "1.0.0"
+date-released: "2026-12-11"
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+contact:
+  - family-names: Peng
+    given-names: Qian
+    email: qianpeng@student.unimelb.edu.au
+keywords:
+  - Brown–Erdős–Sós problem
+  - extremal hypergraph theory
+  - linear triple systems
+  - shadow density
+license:
+  - CC-BY-4.0
+  - MIT
+preferred-citation:
+  type: unpublished
+  title: "A two-link bound for the Brown–Erdős–Sós (7,4)-problem"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: "https://orcid.org/0009-0008-3096-1669"
+    - family-names: Peng
+      given-names: Qian
+      email: qianpeng@student.unimelb.edu.au
+      orcid: "https://orcid.org/0009-0009-2486-2485"
+  year: 2026
+  month: 12

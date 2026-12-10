@@ -1,0 +1,858 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.12in,textheight=8.55in,centering]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{microtype,needspace}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks,allcolors=blue!36!black]{hyperref}
+\hypersetup{pdftitle={A two-link bound for the Brown–Erdős–Sós (7,4)-problem},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Extremal triple systems and their shadows},
+  pdfkeywords={Brown–Erdős–Sós problem, linear hypergraphs, shadow density}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\BES}{Brown--Erd\H{o}s--S\'os}
+\newcommand{\RS}{Ruzsa--Szemer\'edi}
+\newcommand{\GS}{Gishboliner--Solymosi}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\setlength{\parindent}{1.35em}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{A two-link bound for the\\ \BES\ $(7,4)$-problem}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 11, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(f(n)\) be the largest number of triples on \(n\) vertices such that every
+four distinct triples span at least eight vertices. We prove that
+\(\limsup f(n)/n^2<0.067256054115\), improving the coefficient \(2/27\)
+of Gishboliner and Solymosi. In a linear triple system the union of two vertex
+links consists, after removal of a possible common triple, of alternating
+paths of length at most three. This restricts the second moment of shadow
+densities across a vertex partition. Sampling the partition allows us to
+compare the common-neighbor counts on covered and uncovered pairs, with an
+error of order \(1/\sqrt{\log n}\) in the density bound. We also determine
+the sharp cost of passing to a linear subsystem and the exact extremal
+numbers on seven through fifteen vertices.
+\end{abstract}
+
+\section{Introduction}
+
+How many triples can one put on \(n\) vertices before four of them must fit
+on seven vertices? Write \(f(n)=f^{(3)}(n;7,4)\) for the maximum when every
+four distinct triples have union of size at least eight. Write
+\(f_{\lin}(n)=f^{(3)}_{\lin}(n;7,4)\) when, in addition, any two triples meet
+in at most one vertex. We call such a system \emph{linear}. All systems are
+simple and may have isolated vertices. The \emph{shadow} \(G\) is the graph
+of pairs covered by a triple. In a linear system with \(m\) triples,
+\[
+ e(G)=3m,\qquad d_{\rm sh}=\frac{3m}{\binom n2},\qquad
+ p=\frac{2e(G)}{n^2}=(1-1/n)d_{\rm sh}.
+\]
+Thus a shadow bound of \(4/9+o(1)\) gives the coefficient \(2/27\) for
+\(m/n^2\).
+
+\begin{theorem}\label{thm:main}
+Put \(\gamma=4\sqrt{3}/3-2\) and
+\(L(p)=(1+p/2-\sqrt{1-5p/6})/2\). There is a unique \(p_*\in(0,1)\)
+satisfying \((3p_*+\gamma L(p_*))^2=4p_*\). We have
+\begin{equation*}
+ \limsup_{n\to\infty}\frac{f(n)}{n^2}
+ =\limsup_{n\to\infty}\frac{f_{\lin}(n)}{n^2}
+ \le \frac{p_*}{6}<0.067256054115 .
+\end{equation*}
+Every linear \((7,4)\)-free system on \(n\) vertices has
+\(d_{\rm sh}\le p_*+O(1/\sqrt{\log n})\), where
+\(p_*=0.403536324686\ldots\). The implied constant is absolute.
+\end{theorem}
+
+The conjecture originating in the work of Brown, Erd\H{o}s and
+S\'os~\cite{BES} asks whether \(k\) triples on at most \(k+3\) vertices
+occur at every positive quadratic density, for each fixed \(k\ge3\).
+Ruzsa and Szemer\'edi~\cite{RS} settled \(k=3\).
+Their Behrend-based linear construction has
+\(n^2\exp(-O(\sqrt{\log n}))\) edges with no three on six vertices.
+It also avoids four on seven. Indeed, four triples on at most six vertices
+already contain three on at most six. On exactly seven vertices their
+twelve incidences leave a vertex of degree one, and removing its triple
+suffices. Thus even the conjectured \(f(n)=o(n^2)\) would admit no
+fixed power saving. The case \(k=4\) remains open. Its little-\(o\)
+conclusion would imply Szemer\'edi's theorem for four-term arithmetic
+progressions~\cite{CGLS}.
+
+Several related results have different hypotheses on the triples or their
+span. Solymosi~\cite{Sol} gave a quasigroup formulation and proved the case
+\(k=4\) in finite group multiplication tables. Nenadov, Sudakov and
+Tyomkyn~\cite{NST} obtained the finite-group result for every fixed
+\(k\ge3\). In unrestricted triple systems, Conlon, Gishboliner, Levanzov
+and Shapira~\cite{CGLS} obtained a little-\(o(n^2)\) bound with allowed
+span \(k+O(\log k/\log\log k)\). For four edges on \emph{six} vertices,
+Glock, Joos, Kim, K\"uhn, Lichev and Pikhurko~\cite{GJKKLP} determined
+the asymptotic coefficient \(7/36\). This is the line of parameters
+\((k+2,k)\) for triples, also considered in the work on integer
+exponents of Chao, Huang and Liu~\cite{CHL}.
+
+For the seven-vertex question the relevant progress is in the coefficient.
+Pair packing gives \(d_{\rm sh}\le1\) in linear systems. In a 2025
+preprint Santos and Tyomkyn~\cite{ST} obtained an asymptotic threshold \(4/5\) for every fixed
+\(k\ge4\), and \(4/7\) for \(k=4\) in their concluding remarks. These give
+edge coefficients \(2/15\) and \(2/21\), respectively. In June 2026
+Gishboliner and Solymosi~\cite[Theorem~1.1 and Corollary~1.3]{GS} showed
+that \(2n^2/27+n/3\) edges suffice to force four on seven in a linear
+triple system. Theorem~\ref{thm:main} lowers their asymptotic coefficient
+by approximately \(9.2043\%\).
+
+\paragraph{Why two links?}
+Fix a triple \(ijk\). The other triples meeting it project onto disjoint
+paths of at most two edges outside \(ijk\). Counting the edges of these
+paths gives the bound \(4/9\). Equality in that count would require the
+projections to consist almost entirely of two-edge paths. On a covered
+pair \(ij\), this leaves a deficit in the number of common shadow
+neighbors, determined by the degree of the completing vertex \(k\).
+On an uncovered pair, the same deficit can be charged to triples missed
+entirely by one endpoint. The discarded isolated vertices and edges in
+the one-triple count pay for these two charges.
+
+The comparison needs parts of the shadow in which both kinds of pairs
+occur. The union of the links at any two distinct vertices is a union of
+short alternating paths. It bounds the common-neighbor density by a third
+of the sum of the two normalized degrees. Consequently the densities of the
+blocks of \emph{any} partition have a bounded second moment. We choose a
+partition on which the common-neighbor statistic can be estimated from the
+part labels. On a block of density \(u\) we can then compare a mass
+\(\min(3u/2,1-u)\) of pairs, with the two charges in precisely the
+proportion supplied by the one-triple count. The second-moment bound
+forces a positive total mass when \(p>0\). This term is the improvement
+over the single-root argument.
+
+\Needspace{7\baselineskip}
+\section{The cost of linearity}\label{sec:linear}
+
+In a \((7,4)\)-free system each pair has codegree at most three, so
+\(m\le\binom n2\). Solymosi's constant-factor reduction~\cite[Claim~1]{Sol}
+suffices for the little-\(o\) conjecture. An additive estimate transfers
+the coefficient itself.
+
+\begin{proposition}\label{prop:linear}
+Every \((7,4)\)-free system of \(m\) triples has a linear subsystem of
+size at least \(\lceil m/3\rceil\), and the factor \(1/3\) is sharp. The
+largest possible minimum number of deletions needed on \(n\) vertices is
+\[
+ L_{\rm del}(n)=
+ \begin{cases}
+ 2,&n=4,\\
+ 2\lfloor n/5\rfloor+\mathbf1_{\{n\equiv4\pmod5\}},& n\ne4 .
+ \end{cases}
+\]
+In particular, \(f_{\lin}(n)\le f(n)\le f_{\lin}(n)+L_{\rm del}(n)\).
+\end{proposition}
+
+\begin{proof}
+Form the graph on triples in which adjacency means sharing a pair. Four
+vertices of a connected subgraph, taken in a connected order, would give
+four triples on at most \(3+1+1+1=6\) points. Each component therefore
+has at most three vertices. Keeping a maximum independent set in each
+gives at least one third of all triples.
+
+The supports of nontrivial components are disjoint. Indeed, each point
+of such a component belongs to the four-point union of two adjacent
+triples. Two such unions from different components with a point in
+common would put four triples on seven points. A component of deletion
+cost one uses at least four points. A component of cost two uses at
+least five unless three triples lie on four points. In this exception
+any fourth triple, even a disjoint one, is forbidden, and the whole
+system has cost two.
+
+Outside the exception, two components of cost one use at least eight
+points. Pairing those components shows that cost \(2a\) needs at least
+\(5a\) points and cost \(2a+1\) at least \(5a+4\). Inverting these
+inequalities gives the claimed upper bound. The exceptional cost fits
+the bound for all \(n\ge5\).
+
+For equality, use three triples through one pair on each of
+\(\lfloor n/5\rfloor\) disjoint five-point blocks. On a remaining block of
+four points use two triples through a pair. Four triples selected from
+distinct blocks with multiplicities \(3+1\) or \(2+2\) span at least
+eight points, and using more blocks only increases this minimum. The
+costs of the blocks are two and one, respectively. On \(n=4\) take
+three of the four triples. Taking only full blocks gives equality in
+the multiplicative bound for arbitrarily large \(m\).
+\end{proof}
+
+\section{Common neighbors seen from a triple and from a pair}
+\label{sec:local}
+
+Let \(H\) be a linear \((7,4)\)-free triple system on \(n\ge3\) vertices.
+Write \(A\) for its symmetric shadow adjacency matrix, with zero diagonal.
+For each vertex \(x\), let \(d_x=\deg_H(x)\) and \(h_x=2d_x/n\). Thus
+\(nh_x\) is the shadow degree of \(x\). Expectations are over independent,
+uniform vertices with replacement unless indicated otherwise. Write
+\[
+ p=\E_x h_x=\frac{6m}{n^2},\qquad V=\E_x(h_x-p)^2,\qquad
+ C_{xy}=\E_u A_{xu}A_{yu},\qquad B_{xy}=\frac{h_x+h_y}{4}-C_{xy}.
+\]
+In particular \(C_{xx}=h_x\). The statistic \(B\) has different useful
+estimates according as \(xy\) is covered or uncovered.
+
+\paragraph{The projection at a triple.}
+For \(e=\{i,j,k\}\), project each other triple meeting \(e\) onto its two
+outside points and color the resulting edge by its vertex in \(e\).
+Linearity makes the projection simple and each color a matching. Three
+connected projected edges would have at most four outside points and
+would form a forbidden configuration with \(e\). Thus the components on
+the \(n-3\) points are isolated points, isolated edges and two-edge paths.
+This is the projection used in~\cite[\S3]{GS}.
+
+Let \(Z_e\) count the isolated points, and \(q_{e,i}\) the isolated edges
+of color \(i\). Put \(Q_e=\sum_{i\in e}q_{e,i}\),
+\(z=n^{-3}\sum_e Z_e\) and \(q=n^{-3}\sum_e Q_e\). Three times the number
+of projected edges minus twice the number of outside points gets
+contributions \(-2,-1,0\), respectively, from the three types of component.
+There are \(\sum_{i\in e}(d_i-1)\) projected edges, so
+\begin{equation}
+ 3\sum_{i\in e}d_i=2n+3-2Z_e-Q_e .                 \label{eq:root}
+\end{equation}
+Summing over triples counts \(d_i\) exactly \(d_i\) times. Substituting
+\(m=pn^2/6\) and \(\E h^2=p^2+V\) yields
+\begin{equation}
+ 2z+q+\tfrac34 V=\frac{(2+3/n)p}{6}-\tfrac34p^2 . \label{eq:budget}
+\end{equation}
+Discarding the three nonnegative terms on the left recovers the
+asymptotic bound \(p\le4/9+o(1)\).
+
+\paragraph{The estimates on pairs.}
+For \(e=\{i,j,k\}\), exactly \(nC_{ij}-1\) path centers have colors \(i,j\).
+The common neighbor inside \(e\) is \(k\), and each common neighbor
+outside \(e\) gives two projected edges meeting there. Each nonisolated
+edge of color \(i\) meets one center. Hence
+\(n(C_{ij}+C_{ik})=d_i+1-q_{e,i}\).
+Adding the equations for \(i,j\) and subtracting that for \(k\) gives
+\begin{equation}
+ 4nC_{ij}=n(h_i+h_j-h_k)+2+2(q_{e,k}-q_{e,i}-q_{e,j}).
+ \label{eq:edgeexact}
+\end{equation}
+For an ordered shadow edge \(xy\), denote its unique completing vertex by
+\(k(x,y)\). Equation~\eqref{eq:edgeexact} gives, with \(k=k(x,y)\),
+\begin{equation}
+ B_{xy}\ge\frac{h_k}{4}-\frac{q_{e,k}+1}{2n},
+ \qquad e=\{x,y,k\}.                                  \label{eq:edge}
+\end{equation}
+
+For \(A_{xy}=0\) and \(x\ne y\), let \(r_{xy}\) count triples through \(x\)
+which miss \(N_G(y)\). Set \(r_{xy}=0\) on shadow edges and on the
+diagonal. Every other triple through \(x\) supplies at least one common
+neighbor of \(x,y\), and different triples supply distinct neighbors.
+Thus \(nC_{xy}\ge d_x-r_{xy}\). Averaging the bounds for \((x,y)\)
+and \((y,x)\) gives
+\begin{equation}
+ B_{xy}\le\frac{r_{xy}+r_{yx}}{2n}\quad(A_{xy}=0),
+ \qquad \sum_{x,y}r_{xy}=3n^3z.                       \label{eq:nonedge}
+\end{equation}
+On the diagonal the inequality holds since \(B_{xx}=-h_x/2\).
+For the identity, an outside point \(y\) misses all three vertices of
+\(e\) precisely when it is isolated in the projection at \(e\). This
+gives one term for each of the three choices of \(x\in e\).
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:twolink}
+For any two distinct vertices \(x,y\) we have \(3C_{xy}\le h_x+h_y\).
+\end{lemma}
+\begin{proof}
+Take the union of the link matchings at \(x,y\) on the remaining points,
+omitting the triple \(xyk\) from both links if it exists. The union is
+simple by linearity. Its paths alternate between the two matchings and
+its cycles have even length. Four connected link edges would use at most
+five outside points and lift to four triples on at most seven points.
+Every nontrivial component is therefore a path of length \(\ell\le3\).
+For example, the triples \(xab,ybc,xcd\) project to \(a-b-c-d\). Only
+\(b,c\) lie in both link domains, whose sizes sum to six.
+
+In general a path contributes \(\ell-1\) common neighbors and \(2\ell\) to
+the sum of the domain sizes of the matchings. The needed inequality is
+\(3(\ell-1)\le2\ell\), with equality on a three-edge path. If \(xy\) is
+uncovered, summation finishes the proof. Otherwise \(k\) is unused in the
+remaining links. Restoring \(xyk\) adds one common neighbor and four
+to the sum of the domain sizes. Division by \(n\) gives the result.
+\end{proof}
+
+\section{A sampled partition of the shadow}\label{sec:sample}
+
+A partition \(\mathcal P\) of the vertex set gives a block-constant matrix
+\(W\). On \(I\times J\), for \(I,J\in\mathcal P\), let \(W_{xy}\) be the
+mean of \(A\) over the entire ordered product, including its diagonal if
+\(I=J\). In particular, \(\E W=p\). We need one partition that permits
+replacement of \(A\) by \(W\) against the particular statistic \(B\).
+
+\begin{lemma}\label{lem:sample}
+For each integer \(s\ge1\) there is a partition into \(K\le2^{s^2}\)
+nonempty parts such that, simultaneously for all \(g:[0,1]\to[0,5/2]\),
+\begin{equation}
+ \big|\E_{xy}(A_{xy}-W_{xy})g(W_{xy})B_{xy}\big|\le\frac5{4s}.
+ \label{eq:sample}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose \(t=s^2\) vertices independently and uniformly. Partition by the
+vectors of adjacencies to these vertices, allowing repeated sample points.
+A single sampled vertex \(u\) gives the score
+\[
+ b_u(x,y)=(A_{xu}+A_{yu})/4-A_{xu}A_{yu}.
+\]
+For fixed \(x,y\) its mean is \(B_{xy}\). Its possible values are
+\(0,1/4,-1/2\), so its variance is at most \(1/4\). The sample mean
+\(\widehat B_{xy}\) has variance at most \(1/(4t)\).
+Cauchy--Schwarz, followed by averaging over ordered pairs, gives
+\(\E_{\rm sample}\E_{xy}|\widehat B_{xy}-B_{xy}|\le1/(2s)\).
+Fix a sample attaining that upper bound or less.
+
+The part labels of \(x,y\) determine \(\widehat B_{xy}\). Therefore
+\(g(W)\widehat B\) is constant on each product, where \(A-W\) sums to
+zero. Subtracting \(\widehat B\) from \(B\) in \eqref{eq:sample} and
+using \(|A-W|\le1\) proves the claim. The choice of sample depended only
+on the first absolute moment of the error, so it works for every \(g\).
+\end{proof}
+
+\begin{lemma}\label{lem:second}
+For every partition into \(K\) nonempty parts,
+\begin{equation}
+ \E_{xy}W_{xy}^2\le\tfrac23p+\frac{K}{3n}.             \label{eq:W2}
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a source part \(I\), put \(a_I(v)=|I|^{-1}\sum_{x\in I}A_{xv}\).
+The row of \(W\) on \(I\) averages \(a_I\) over target parts. By convexity
+its mean square is at most
+\[
+ \E_v a_I(v)^2=\frac1{|I|^2}\sum_{x,y\in I}C_{xy}.
+\]
+Lemma~\ref{lem:twolink} applies off the diagonal. At \(x=y\) the excess
+over \(2h_x/3\) is \(h_x/3\). Thus the last display is at most
+\(2\bar h_I/3+\bar h_I/(3|I|)\), where \(\bar h_I\) is the mean of \(h\)
+on \(I\). Weight by \(|I|/n\) and sum. Since \(\bar h_I\le1\), the
+diagonal correction is at most \(K/(3n)\).
+\end{proof}
+
+\paragraph{Choosing the weight.}
+On a block of density \(u\), give a covered pair weight \((1-u)g(u)\)
+and an uncovered pair weight \(u g(u)\). The total weight on either
+side is the same on that block. A missed triple is counted three times
+in~\eqref{eq:nonedge}, whereas an isolated edge of a given color occurs
+for the two orders of the opposite pair in~\eqref{eq:edge}. To pay for
+both with \(q+2z\) from~\eqref{eq:budget}, we cap these two weights at
+\(3/2\) and \(1\), respectively. The largest pointwise choice is
+\[
+ g(u)=
+ \begin{cases}
+  3/(2(1-u)),&0\le u\le2/5,\\
+  1/u,&2/5<u\le1 .
+ \end{cases}
+ \qquad
+ \phi(u)=u(1-u)g(u)=\min(3u/2,1-u).
+\]
+In particular \(g\le5/2\). Each ordered shadow edge sends its weight to
+the vertex completing it. Use the normalization
+\[
+ w_k=\frac1n\sum_{\substack{(x,y):\, A_{xy}=1\\ k(x,y)=k}}
+   (1-W_{xy})g(W_{xy}),\qquad D=\E_k w_k,\qquad Y=\E_k h_k w_k .
+\]
+Exactly \(2d_k\) ordered pairs send weight to \(k\). Consequently
+\(0\le w_k\le3h_k/2\). Averaging first on each block gives
+\(D=\E W(1-W)g(W)=\E\phi(W)\), so \(0\le D\le3/5\).
+
+\begin{proposition}\label{prop:compare}
+For the partition of Lemma~\ref{lem:sample},
+\begin{align}
+ D&\ge\frac12\left(1+\frac p2-
+              \sqrt{1-\frac{5p}{6}+\frac{25K}{12n}}\right),  \label{eq:D}\\
+ \frac Y4&\le\tfrac32q+3z+\frac{D}{2n}+\frac5{4s}.          \label{eq:Y}
+\end{align}
+\end{proposition}
+\begin{proof}
+For the first inequality write \(2\phi(u)=1+u/2-|5u/2-1|\).
+The mean absolute value is at most the square root of the second moment.
+By Lemma~\ref{lem:second},
+\[
+ \E(5W/2-1)^2=1-5p+\tfrac{25}{4}\E W^2
+                \le1-\tfrac56p+\frac{25K}{12n}.
+\]
+This proves \eqref{eq:D}. For the second inequality write \(A,W,B\) for
+the entries at an ordered pair \(xy\). Multiply \eqref{eq:edge} by
+\(A(1-W)g(W)\) and average. The contribution of the completing degrees is
+\(Y/4\) and the constant correction is \(D/(2n)\).
+In \(\sum_{x,y:A_{xy}=1}q_{e,k(x,y)}\) each \(q_{e,k}\) occurs twice.
+Using \((1-W)g(W)\le3/2\) therefore gives
+\[
+ \E A(1-W)g(W)B\ge Y/4-3q/2-D/(2n).
+\]
+Next multiply \eqref{eq:nonedge} by \((1-A)Wg(W)\). The identity there
+and \(Wg(W)\le1\) give \(\E(1-A)Wg(W)B\le3z\).
+The difference of the two multipliers is \((A-W)g(W)\), whose pairing
+with \(B\) has absolute value at most \(5/(4s)\) by
+Lemma~\ref{lem:sample}. This proves~\eqref{eq:Y}.
+\end{proof}
+
+\section{The coefficient and the finite error}\label{sec:constant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The completing weights and the degrees need not be independent. To retain
+their product in \eqref{eq:Y}, choose \(\gamma>0\) so that
+\(\tfrac32\gamma^2+6\gamma=2\). Its value is \(4\sqrt3/3-2\). For
+\(0\le w\le3h/2\) we have
+\[
+ 2hw+9h^2-(3h+\gamma w)^2=\gamma^2w(3h/2-w)\ge0 .
+\]
+Average over vertices and apply the nonnegativity of the variance of
+\(3h+\gamma w\). Eight times \eqref{eq:Y} bounds \(2Y\), and
+\eqref{eq:budget} evaluates \(12(q+2z)+9\E h^2\). This gives the finite
+inequality
+\begin{equation}
+ (3p+\gamma D)^2\le 2Y+9\E h^2
+       \le 4p+\frac{6p+4D}{n}+\frac{10}{s}.              \label{eq:final}
+\end{equation}
+
+Along a sequence \(n\to\infty\) with \(p\to P\), first fix \(s\).
+Then \(K\le 2^{s^2}\) and \eqref{eq:D} gives \(\liminf D\ge L(P)\).
+Use \eqref{eq:final}, then let \(s\to\infty\), to obtain
+\begin{equation}
+ (3P+\gamma L(P))^2\le4P.                              \label{eq:limit}
+\end{equation}
+For \(0<P\le1\), rationalization gives
+\[
+ \frac{L(P)}P=\frac14+\frac{5}{12(1+\sqrt{1-5P/6})}.
+\]
+Thus \(\sqrt P(3+\gamma L(P)/P)\) increases strictly and continuously
+from zero to a value greater than two. Its unique crossing of two is
+\(p_*\), and \eqref{eq:limit} implies \(P\le p_*\). Division by six gives
+the linear bound. Proposition~\ref{prop:linear} identifies the two
+limsups since \(L_{\rm del}(n)=O(n)\).
+
+For precision, rational interval arithmetic gives
+\begin{equation}
+ \frac{67256054114484}{10^{15}}
+      <\frac{p_*}{6}<
+ \frac{67256054114485}{10^{15}}.                         \label{eq:bracket}
+\end{equation}
+To check the endpoints, put \(F(p)=(3p+\gamma L(p))^2-4p\). Enclose
+each radical by consecutive multiples of \(10^{-24}\), using lower
+numerator \(\lfloor\sqrt{\lfloor 10^{48}a/b\rfloor}\rfloor\) for a
+radicand \(a/b\). For the two displayed endpoints \(c_-,c_+\) this gives
+\(-9<10^{15}F(6c_-)<-8\) and \(16<10^{15}F(6c_+)<17\).
+The relative change is \(1-(p_*/6)/(2/27)\).
+
+For the finite error take \(n\ge4\) and \(s=\lfloor\sqrt{(\log_2 n)/2}\rfloor\).
+Then \(s\ge1\) and \(K\le\sqrt n\). Since \(1-5p/6\ge1/6\),
+rationalizing the difference of the two radicals in \eqref{eq:D} gives
+\[
+ L(p)-D\le\frac{25\sqrt6}{48}\frac K n<\frac{4}{3\sqrt n}.
+\]
+Both \(L(p)\) and \(D\) are at most \(3/4\), and \(\gamma<1/3\).
+Factoring a difference of squares therefore shows that replacing \(D\)
+by \(L(p)\) on the left of \eqref{eq:final} costs at most \(3/\sqrt n\).
+If \(p\ge p_*\), the monotonicity of \(L(p)/p\) gives
+\[
+ (3p+\gamma L(p))^2-4p
+ \ge \frac{4p^2}{p_*}-4p\ge4(p-p_*).
+\]
+Since \(6p+4D\le9\), we obtain for all \(n\ge4\)
+\begin{equation}
+ p\le p_*+\frac{5}{2s}+\frac9{4n}+\frac{3}{4\sqrt n}.
+ \label{eq:rate}
+\end{equation}
+Finally \(d_{\rm sh}=p/(1-1/n)\) differs from \(p\) by at most \(1/n\).
+This proves the asserted rate.
+\end{proof}
+
+\begin{remark}[A positive point of the scalar inequalities]
+Take \(p=1/3,\ D=1/5,\ V=q=0,\ z=1/72\), with \(h\equiv p\) and
+\(w\equiv D\). The limiting root identity becomes
+\(2z=p/3-3p^2/4\), and \(Y/4=pD/4=1/60\le3z=1/24\).
+A block-density variable \(W\) taking values \(0,1/3,2/3\) with respective
+probabilities \(9/20,1/10,9/20\) has
+\[
+ \E W=\tfrac13,\qquad \E W^2=\tfrac{19}{90}\le\tfrac23p,\qquad
+ \E\phi(W)=\tfrac15 .
+\]
+In particular \(D\ge L(p)\), and these choices satisfy the limiting
+forms of \eqref{eq:budget}, \eqref{eq:D}, \eqref{eq:Y} and \eqref{eq:final}.
+This positive feasible point explains why iterating the scalar estimates
+alone cannot yield \(p=o(1)\). Whether such data can arise from actual
+triple systems is a separate incidence question.
+\end{remark}
+
+\section{The forbidden configurations}\label{sec:forbidden}
+
+A forbidden configuration consists of four distinct triples with support
+of size at most seven. The three linear types have particularly simple
+descriptions. Write \(abc\) for the triple \(\{a,b,c\}\).
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Support & Triples & Type\\
+\midrule
+6 & \(123,\ 145,\ 246,\ 356\) & Pasch\\
+7 & \(123,\ 145,\ 167,\ 246\) & Sail\\
+7 & \(123,\ 145,\ 246,\ 357\) & Intersection graph \(K_4-e\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, if the support has size \(v\) and its degrees are \(a_x\), then
+\(\sum_x(a_x-1)=12-v\), whereas \(\sum_x\binom{a_x}{2}\le6\) by
+linearity. The difference of the two sums is
+\(\sum_x\binom{a_x-1}{2}\ge0\), so \(v\ge6\). For \(v=6\) equality
+forces six double points, one for every pair of triples. For \(v=7\)
+there are either five double points or one triple point and three double
+points. In the former case, the intersection graph specifies every
+double point and its five edges determine the family up to relabeling.
+In the latter case all pairs of triples intersect. The triple avoiding
+the triple point meets the three spokes in distinct points, giving the
+sail. Appendix~\ref{app:catalog} lists the other 35 types as well.
+
+\paragraph{A characterization in the shadow.}
+In a linear system the \(m\) triples specify \(m\) edge-disjoint triangles
+of \(G\). Take a shadow triangle \(abc\) outside this decomposition.
+The triples \(abx,bcy,caz\) have six distinct vertices. They form a
+\emph{loose triangle}, three triples whose pairwise intersections are
+three distinct singletons. The intersections recover \(abc\), so this
+correspondence is bijective. Among these six vertices the uncovered
+pairs required by \((7,4)\)-freeness are
+\[
+ xy,\quad yz,\quad zx,\quad xc,\quad ya,\quad zb .
+\]
+Indeed, a triple covering one of them would be a fourth triple on at
+most seven points. Conversely, every forbidden linear configuration
+contains three triples on at most six points by the degree-one argument
+in the introduction. Three linear triples on at most six points form a
+loose triangle. The fourth triple uses at least two points of its support,
+and linearity forces their pair to be one of the displayed six. Thus
+freeness is equivalent to requiring the induced shadow on the support of
+every loose triangle to be the union of its three specified triangles,
+the graph known as the three-sun.
+
+If \(m\ge\delta n^2\), making the shadow triangle-free requires at least
+\(m\) graph-edge deletions, one from each specified triangle. The graph
+triangle removal lemma~\cite{RS} gives \(\Omega_\delta(n^3)\) triangles.
+Only \(m=O(n^2)\) are specified, so for sufficiently large \(n\) there are
+\(\Omega_\delta(n^3)\) loose triangles. The same missing pair may occur
+in many of their supports. The local estimates of Section~\ref{sec:local}
+avoid any assumption on this multiplicity.
+
+\paragraph{Examples.}
+The Fano plane contains a Pasch. The affine plane of order three is
+anti-Pasch but still contains four lines on seven points. In a complete
+addition table, represented by \((x,y,x+y)\) in three disjoint copies
+of \(\mathbb Z_t\), the examples \(t=3,5,7\) likewise contain a forbidden
+configuration. A finite example of the \RS\ construction uses the triples
+\((x,x+d,x+2d)\) in three copies of \(\mathbb Z_{11}\), with
+\(d\in\{0,1,3,4\}\). These 44 triples are linear and contain no loose
+triangle. In fact a loose triangle in this template gives three distinct
+steps \(a,b,c\) with \(a+c=2b\), by equating the coordinates in its three
+intersections. The indicated set has no such progression modulo 11.
+
+Avoiding only four-term progressions in the step set would fail. In
+\(\mathbb Z_7\), the set \(\{0,1,2\}\) has no nonconstant four-term
+progression, but the choices \((x,d)=(0,0),(0,1),(5,1),(5,2)\) use only
+two first coordinates, three second coordinates and two third coordinates.
+
+\section{Finite extrema}\label{sec:finite}
+
+\begin{proposition}\label{prop:finite}
+The two extremal numbers agree for \(7\le n\le15\), with values
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&7&8&9&10&11&12&13&14&15\\ \hline
+ f(n)=f_{\lin}(n)&3&4&6&7&9&12&13&15&18
+\end{array}
+\]
+For \(16\le n\le25\), the following bounds hold. Each lower bound is the size of a linear example.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\(n\)&16&17&18&19&20&21&22&23&24&25\\
+\midrule
+Common lower bound&18&21&23&23&23&24&26&28&31&34\\
+Upper bound for \(f_{\lin}(n)\)&19&22&25&27&30&35&36&40&45&46\\
+Upper bound for \(f(n)\)&19&22&25&27&30&35&36&40&45&47\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+The lower bounds follow from the explicit systems in
+Appendix~\ref{app:witness}. For the upper bounds, deleting one vertex in
+all \(n\) ways counts each triple \(n-3\) times. Hence
+\begin{equation}
+ (n-3)f(n)\le n f(n-1).                               \label{eq:deletion}
+\end{equation}
+Since \(f(7)=3\), this gives \(f(8)\le4\), \(f(9)\le6\) and \(f(10)\le8\).
+
+\smallskip\noindent\emph{The ten-vertex case.}
+Suppose that eight triples on ten points were possible. Deleting a vertex
+leaves at most six, so the minimum degree is at least two. The degree
+sum is 24, hence some point \(z\) has degree exactly two. On deleting
+\(z\) we have six triples on nine points. Every remaining degree is at
+least two by the eight-point bound, and their sum is 18. Each point thus
+belongs to exactly two triples.
+
+Construct the incidence dual \(J\), taking the six triples as vertices
+and the nine points as edges. This is a loopless cubic multigraph.
+If \(uv\) has multiplicity \(t\) (possibly zero), its complementary
+four vertices span \(9-(6-t)=3+t\) internal edges. Their four original triples consequently
+span \(12-(3+t)\) points, so \(t\le1\). Thus \(J\) is simple.
+
+The two deleted triples use \(z\) and at most four old points. Enlarge
+the corresponding set of edges of \(J\), if necessary, to a set \(R\) of
+four. We claim that two adjacent vertices of \(J\) are incident to all
+but at most one edge of \(R\). Choose \(u\) incident to at least two
+edges of \(R\), possible since \(R\) has eight ends. If \(u\) sees three,
+any neighbor suffices. Otherwise two edges of \(R\) miss \(u\). Only two
+vertices lie outside the closed neighborhood of \(u\), so at most one
+edge lies wholly there. A neighbor \(v\) of \(u\) is therefore incident
+to one of the two remaining edges. This proves the claim. The two old
+triples represented by \(u,v\) occupy five points. Together with the
+two deleted triples they use only these five, at most one further old
+point, and \(z\), a contradiction. Now \eqref{eq:deletion} gives
+\(f(11)\le9\) and \(f(12)\le12\).
+
+\smallskip\noindent\emph{The degree and overlap bounds.}
+For a linear system put \(S_n=\lfloor(2n+3)/3\rfloor\). By
+\eqref{eq:root}, \(\sum_{x\in e}d_x\le S_n\), whence
+\(\sum_xd_x^2\le S_nm\) and \(9m^2/n\le S_nm\). With \(3m=nd+r\),
+\(0\le r<n\), the sharper necessary condition is
+\begin{equation}
+ (n-r)d^2+r(d+1)^2\le S_nm.                          \label{eq:integral}
+\end{equation}
+Transferring one unit between two degrees differing by at least two
+strictly decreases their square sum. The minimum for the given sum
+therefore occurs at the two indicated degrees. Taking the largest
+\(m\le\lfloor nS_n/9\rfloor\) satisfying \eqref{eq:integral} gives
+\(13,15,18\) for \(n=13,14,15\) and the linear upper row thereafter.
+
+For a nonlinear system fix two triples with four-point union \(U\).
+If another triple meets \(U\) at least twice, the three occupy at most
+five points. Any further triple meeting their union
+would give four edges on at most seven points, so it must avoid the union. There are at most
+\(3+f(n-4)\) triples in this case. Otherwise each further triple
+meeting \(U\) uses an outside pair. These pairs are disjoint, since
+two intersecting ones would complete four triples on at most seven
+points. Thus the nonlinear upper bound is
+\begin{equation}
+ f(n-4)+\max\{3,\,2+\lfloor(n-4)/2\rfloor\}.           \label{eq:overlap}
+\end{equation}
+For \(n=12,13,14,15\) this gives \(10,12,14,16\), respectively.
+In particular it settles the equality of the two maxima through \(n=15\).
+
+\smallskip\noindent\emph{The sixteen-vertex refinement.}
+At \(n=16\), equality at 20 in \eqref{eq:overlap} would require twelve
+triples on the complement of \(U\), and six further triples carrying
+outside pairs. Any twelve-edge system on twelve points is linear by the
+bound just proved. Its minimum degree is at least three by deletion
+to eleven points, and its average degree is three. Thus every degree
+is three. Equation~\eqref{eq:root} gives \(2Z_e+Q_e=0\) at every
+triple \(e\). Its projection covers all outside points by two-edge paths.
+Together with \(e\), the two triples lifting any such path form a loose
+triangle on six points.
+
+It follows that every pair of the twelve points is in the support of a
+loose triangle. Choose \(e\) through the first point, and if the second
+is outside \(e\), take its path. If both lie in \(e\), any path works.
+A new triple using such a pair completes four on at most seven. This
+excludes 20. For the rest of the table take the larger of the linear
+bound and \eqref{eq:overlap}, then the smaller of this number and
+\(\lfloor n f(n-1)/(n-3)\rfloor\), using the already obtained upper
+bounds on the right. This gives the general upper row.
+\end{proof}
+
+The twelve-point optimum has \(m/n^2=1/12\), already greater than the
+asymptotic upper coefficient. A finite error in Theorem~\ref{thm:main}
+is therefore necessary.
+
+\appendix
+\section{The orbit catalogue}\label{app:catalog}
+
+Label the seven ambient points \(1,\dots,7\), including the isolated
+points outside the support. The table gives one representative per orbit and
+the orbit size \(N\) on this fixed seven-set. An asterisk marks a linear
+family. Within each family the four three-digit words denote the triples.
+
+\begin{center}
+\small
+\begin{tabular}{@{}r@{\quad}l@{\quad}r@{\qquad\quad}r@{\quad}l@{\quad}r@{}}
+\toprule
+\(v\)&Representative&\(N\)&\(v\)&Representative&\(N\)\\
+\midrule
+4 & \code{123 124 134 234} & 35 & 6 & \code{123 124 356 456} & 315\\
+5 & \code{123 124 125 134} & 1260 & 6 & \code{123 145 246 356}\(\!^{*}\) & 210\\
+5 & \code{123 124 125 345} & 210 & 7 & \code{123 124 125 167} & 420\\
+5 & \code{123 124 134 235} & 1260 & 7 & \code{123 124 125 367} & 630\\
+5 & \code{123 124 135 145} & 315 & 7 & \code{123 124 134 567} & 140\\
+5 & \code{123 124 135 245} & 1260 & 7 & \code{123 124 135 167} & 1260\\
+6 & \code{123 124 125 126} & 105 & 7 & \code{123 124 135 267} & 2520\\
+6 & \code{123 124 125 136} & 2520 & 7 & \code{123 124 135 467} & 2520\\
+6 & \code{123 124 125 346} & 1260 & 7 & \code{123 124 156 157} & 630\\
+6 & \code{123 124 134 156} & 420 & 7 & \code{123 124 156 257} & 1260\\
+6 & \code{123 124 134 256} & 1260 & 7 & \code{123 124 156 347} & 1260\\
+6 & \code{123 124 135 146} & 2520 & 7 & \code{123 124 156 357} & 5040\\
+6 & \code{123 124 135 236} & 840 & 7 & \code{123 124 156 567} & 1260\\
+6 & \code{123 124 135 246} & 2520 & 7 & \code{123 124 345 367} & 1260\\
+6 & \code{123 124 135 256} & 5040 & 7 & \code{123 124 345 567} & 630\\
+6 & \code{123 124 135 456} & 2520 & 7 & \code{123 124 356 457} & 1260\\
+6 & \code{123 124 156 256} & 630 & 7 & \code{123 124 356 567} & 630\\
+6 & \code{123 124 156 345} & 2520 & 7 & \code{123 145 167 246}\(\!^{*}\) & 840\\
+6 & \code{123 124 156 356} & 2520 & 7 & \code{123 145 246 357}\(\!^{*}\) & 1260\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is one way to check the enumeration. Order the 35 possible triples
+lexicographically. Take the first unmarked four-subset, mark all its
+images under the \(7!\) point permutations, and continue. Alternatively,
+number the four triples of a representative and let \(m_S\) count the
+points incident to exactly the set \(S\subseteq[4]\) of triples, including
+\(S=\varnothing\). Two representatives agree up to isomorphism precisely
+when their multiplicity vectors agree after a permutation of \([4]\).
+If \(b\) of the 24 permutations preserve a given vector, the orbit size is
+\[
+ N=\frac{7!}{b\prod_{S\subseteq[4]}m_S!}.
+\]
+Indeed, once a compatible permutation of triples is chosen, bijections
+between the corresponding point classes are arbitrary. The indicated
+vectors are pairwise inequivalent. The counts by support are
+\[
+\begin{array}{c|rrrr}
+ v&4&5&6&7\\ \hline
+ \text{linear orbits}&0&0&1&2\\
+ \text{nonlinear orbits}&1&5&14&15\\
+ \text{labelled linear families}&0&0&210&2100\\
+ \text{labelled nonlinear families}&35&4305&24990&20720
+\end{array}
+\]
+The orbit sizes sum to \(\binom{35}{4}=52\,360\), exhausting all families.
+
+\section{Finite witnesses}\label{app:witness}
+
+Here the vertices are \(0,1,\ldots,n-1\). In the lists a single letter
+stands for a vertex starting with \(\code{A}=10,\code{B}=11,\ldots,
+\code{O}=24\), so \(\code{4AG}\) denotes \(\{4,10,16\}\).
+For \(n=7\) take \(\code{012 034 135}\), and for \(n=8\) add \(\code{267}\).
+For \(n=9\) take the three rows and three columns of the \(3\times3\)
+array with entries \(0,\ldots,8\) in row order. Add \(\code{049}\)
+on ten points, then \(\code{13A}\) and \(\code{89A}\) on eleven. On thirteen
+points take the translates of \(\{0,1,4\}\) modulo 13.
+
+The remaining lists give the lower bounds of Proposition~\ref{prop:finite}.
+Each word is one triple. For fifteen points add \(\code{18E 3AE 5CE}\)
+to the fourteen-point list. For eighteen points add \(\code{07H 9GH}\) to
+the seventeen-point list. Adding isolated points to these two extensions
+gives the examples on sixteen, nineteen and twenty points.
+\begin{center}
+\small
+\begin{tabular}{@{}r@{\qquad}l@{}}
+\toprule
+ \(n\)&Triples\\
+\midrule
+12 & \code{012 034 067 135 19A 268 29B 38B 479 48A 56A 57B}\\
+\addlinespace[2pt]
+14 & \code{014 03D 06C 125 17D 236 24A 38B 489 4BC 569 5BD}\\
+ & \code{678 7AC 9AD}\\
+\addlinespace[2pt]
+17 & \code{014 03D 06C 125 18E 1DF 236 24G 27A 38B 3AE 489}\\
+ & \code{4BC 569 57B 5CE 6FG 78F 9AD ACF BDG}\\
+\addlinespace[2pt]
+21 & \code{024 06E 0GI 0HK 14J 16C 1EF 23D 289 35H 39B 3FI}\\
+ & \code{3GJ 45F 46B 4AG 5CG 79G 7AD 7FK 8CI 8EK ABH CDK}\\
+\addlinespace[2pt]
+22 & \code{02H 04K 056 0AF 19A 1BI 1DK 1GL 23B 28D 2CG 378}\\
+ & \code{3AG 467 49C 4EJ 58I 5BE 6FL 79I 7EH 8AJ 8CF 9DE}\\
+ & \code{BFK BHL}\\
+\addlinespace[2pt]
+23 & \code{06D 08J 09K 0IL 125 17K 18M 1DF 2DH 2GK 34E 3CJ}\\
+ & \code{3FK 48D 49H 4BL 5CI 6CH 6EI 7AH 7IJ 8AC 9AG ABE}\\
+ & \code{BCF CLM EGJ EKM}\\
+\addlinespace[2pt]
+24 & \code{018 03N 0AD 0BI 123 1HM 1JL 2BM 2CF 2GJ 34E 36D}\\
+ & \code{37C 45G 46I 49F 4JN 56K 578 5AC 68J 7GM 7IL 8BE}\\
+ & \code{9BL 9CD 9EH AEK AFI DHJ KMN}\\
+\addlinespace[2pt]
+25 & \code{049 0AH 0BM 12B 14I 15L 18J 1AC 26I 29H 37D 39B}\\
+ & \code{3CO 3IK 45O 47G 58M 59F 5KN 67A 689 6EG 6KL 7FJ}\\
+ & \code{9DL AFN AMO BEF BJK CGJ CHK DEI DHN GMN}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To check a list, take the union of each four words and count its
+distinct symbols. Every union has at least eight. Checking the
+intersection of each two words gives at most one symbol. The companion
+program carries out these finite tests, enumerates the orbits and the
+70 labelled cubic duals used to check the ten-point calculation, and
+encloses the two endpoint signs in~\eqref{eq:bracket} by rational
+arithmetic. It also checks the local identities on finite examples.
+The arguments for arbitrary systems and for the existence of a suitable
+sample are given in Sections~\ref{sec:local}--\ref{sec:constant}.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+\begin{thebibliography}{10}
+\bibitem{BES}
+W.~G. Brown, P.~Erd\H{o}s and V.~T. S\'os,
+\href{https://old.renyi.hu/~p_erdos/1973-25.pdf}{Some extremal problems on \(r\)-graphs},
+in \emph{New Directions in the Theory of Graphs} (Proc. Third Ann Arbor
+Conf., 1971), Academic Press, New York, 1973, 53--63.
+
+\bibitem{CHL}
+T.-W. Chao, X.~Huang and H.~Liu,
+Asymptotics of the \BES\ problem at integer exponents,
+\href{https://arxiv.org/abs/2609.38115}{arXiv:2609.38115} (2026).
+
+\bibitem{CGLS}
+D.~Conlon, L.~Gishboliner, Y.~Levanzov and A.~Shapira,
+\href{https://doi.org/10.1016/j.jctb.2022.08.005}{A new bound for the \BES\ problem},
+\emph{J. Combin. Theory Ser. B} \textbf{158} (2023), 1--35.
+
+\bibitem{GS}
+L.~Gishboliner and J.~Solymosi,
+A simple counting argument for dense linear hypergraphs,
+\href{https://arxiv.org/abs/2606.25931}{arXiv:2606.25931} (2026).
+
+\bibitem{GJKKLP}
+S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev and O.~Pikhurko,
+\href{https://doi.org/10.1090/bproc/170}{On the \((6,4)\)-problem of Brown,
+Erd\H{o}s, and S\'os}, \emph{Proc. Amer. Math. Soc. Ser. B}
+\textbf{11} (2024), no.~17, 173--186.
+
+\bibitem{NST}
+R.~Nenadov, B.~Sudakov and M.~Tyomkyn,
+\href{https://doi.org/10.1017/S0305004119000203}{Proof of the \BES\
+conjecture in groups}, \emph{Math. Proc. Cambridge Philos. Soc.}
+\textbf{169} (2020), no.~2, 323--333. Published online in 2019.
+
+\bibitem{RS}
+I.~Z. Ruzsa and E.~Szemer\'edi,
+\href{https://zbmath.org/3609704}{Triple systems
+with no six points carrying three triangles}, in \emph{Combinatorics}
+(Keszthely, 1976), Vol.~II, Colloq. Math. Soc. J\'anos Bolyai, vol.~18,
+North-Holland, Amsterdam, 1978, 939--945.
+
+\bibitem{ST}
+G.~Santos and M.~Tyomkyn,
+\href{https://doi.org/10.1016/j.disc.2026.115512}{The \BES\
+conjecture in dense triple systems}, \emph{Discrete Math.}
+\textbf{350} (2027), no.~3, Paper No.~115512. Published online in 2026.
+
+\bibitem{Sol}
+J.~Solymosi,
+\href{https://doi.org/10.1017/S0963548314000856}{The \((7,4)\)-conjecture
+in finite groups}, \emph{Combin. Probab. Comput.} \textbf{24} (2015),
+no.~4, 680--686.
+\end{thebibliography}
+\end{document}

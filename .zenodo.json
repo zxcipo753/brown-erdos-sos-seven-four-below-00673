@@ -1,0 +1,42 @@
+{
+  "metadata": {
+    "resource_type": {"id": "publication-preprint"},
+    "title": "A two-link bound for the Brown–Erdős–Sós (7,4)-problem",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Peiwei",
+          "family_name": "Wu",
+          "name": "Wu, Peiwei",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0008-3096-1669"}]
+        },
+        "affiliations": []
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "name": "Peng, Qian",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": []
+      }
+    ],
+    "publication_date": "2026-12-11",
+    "publisher": "Zenodo",
+    "version": "1.0.0",
+    "description": "For a 3-uniform hypergraph in which every four distinct edges span at least eight vertices, the limsup of the maximum edge count divided by the square of the number of vertices is less than 0.067256054115. The same limsup holds under linearity. A bound on the alternating paths in two link matchings controls a second moment of the shadow. Sampling a vertex partition then compares common neighbors of covered and uncovered pairs, giving an upper bound on linear shadow density with error of order one over the square root of the logarithm of the vertex count. The paper also determines the sharp cost of linearization, classifies the 38 forbidden configurations, and gives exact extremal numbers on seven through fifteen vertices.",
+    "languages": [{"id": "eng"}],
+    "subjects": [
+      {"subject": "Brown–Erdős–Sós problem"},
+      {"subject": "Extremal hypergraph theory"},
+      {"subject": "Linear triple systems"},
+      {"subject": "Shadow density"}
+    ],
+    "rights": [{"id": "cc-by-4.0"}, {"id": "mit"}]
+  },
+  "access": {"record": "public", "files": "public"},
+  "files": {"enabled": true, "default_preview": "main.pdf"}
+}
