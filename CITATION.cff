@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the preferred citation below."
 title: "Shadow densities and improved bounds for the Brown–Erdős–Sós (k+3,k)-problem"
-version: "2.0.0"
+version: "3.0.0"
 date-released: "2026-12-11"
 authors:
   - family-names: Wu

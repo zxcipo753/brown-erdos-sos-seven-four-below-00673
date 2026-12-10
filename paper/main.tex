@@ -32,14 +32,19 @@
 \begin{abstract}
 Let \(b_k\) be the upper limiting value of \(m/n^2\) for simple triple
 systems in which every \(k\) edges span at least \(k+4\) vertices.
-We prove \(b_4\le 1/18\). Every graphon limit of the shadows of linear
-\((7,4)\)-free systems is at most \(1/2\) almost everywhere. At shadow
+We prove \(b_4=b_4^{\lin}\le 1/18\). Every graphon limit of the shadows of linear
+\((7,4)\)-free systems is at most \(1/2\) almost everywhere, and at shadow
 density \(1/3\) the only possible limit is balanced tripartite with
-cross-density \(1/2\). For five edges we prove \(b_5<1/12\), with an
-explicit positive gap, by counting shadow triangles in the four possible
-rootings of a sail. For each fixed \(k\ge6\), changing the root of a
-projected tree improves the coefficient \((k-2)/(9(k-1))\) of
-Gishboliner and Solymosi. In particular \(b_6\le2/23\).
+cross-density \(1/2\). For five edges we prove \(b_5=b_5^{\lin}<1/12\), with an
+explicit positive gap, by counting shadow triangles in the four rootings of
+a sail, and \(5/63\) for tripartite systems. For six edges we prove
+\(b_6=b_6^{\lin}\le 6/71\) via bounded-multiplicity isolated flags protected
+by six-edge prisms. For every fixed \(k\ge7\), setting \(r=k-1\), component-size
+accounting across root changes yields
+\(b_k\le (r^2-2r+2)/(9(r^2-r+2))\), with \(b_7\le13/144\) and a finite
+template refinement giving \(b_8\le4/43\). We also determine exact four-edge
+extrema for \(7\le n\le15\) and exact balanced tripartite maxima for part
+sizes \(3\le N\le8\).
 \end{abstract}
 
 \section{Introduction}
@@ -59,19 +64,21 @@ proved this for \(k=3\). Even the next case, four triples on at most
 seven vertices, remains open.
 
 \begin{theorem}\label{thm:main}
-For four and five edges,
+For four, five, and six edges,
 \[
  b_4=b_4^{\lin}\le\frac1{18},\qquad
- b_5=b_5^{\lin}\le\frac1{12}-\frac{\epsilon_5}{6},
+ b_5=b_5^{\lin}\le\frac1{12}-\frac{\epsilon_5}{6},\qquad
+ b_6=b_6^{\lin}\le\frac6{71},
 \]
-where \(\epsilon_5>0\) is given in \eqref{eq:epsilon}.
-For every fixed \(k\ge6\), with \(r=k-1\),
+where \(\epsilon_5>0\) is given in \eqref{eq:epsilon}. For tripartite
+\((8,5)\)-free systems, the asymptotic density with respect to the total
+vertex count is at most \(5/63\). For every fixed \(k\ge7\), with \(r=k-1\),
 \begin{equation}\label{eq:main}
- b_k^{\lin}\le b_k\le B_k
- :=\frac19\left(\frac{r-1}{r}
-            -\frac{4(r-3)}{r(r-1)(7r-12)}\right).
+ b_k^{\lin}\le b_k\le C_k
+ :=\frac{r^2-2r+2}{9(r^2-r+2)}.
 \end{equation}
-In particular \(b_6\le2/23\).
+In particular \(b_7\le13/144\), and finite template accounting at \(r=7\)
+gives \(b_8\le4/43\).
 \end{theorem}
 
 The \emph{shadow} \(G=\partial H\) has an edge for each pair covered by a
@@ -93,16 +100,19 @@ edge onto the points outside it. Their linear bound is
 \midrule
 \((7,4)\) & \(2/21\) & \(2/27\) & \(1/18\)\\
 \((8,5)\) & \(2/15\) & \(1/12\) & \(1/12-\epsilon_5/6\)\\
-\((9,6)\) & \(2/15\) & \(4/45\) & \(2/23\)\\
-\((k+3,k),\ k\ge6\) & \(2/15\) & \((r-1)/(9r)\) & \(B_k\)\\
+\((9,6)\) & \(2/15\) & \(4/45\) & \(6/71\)\\
+\((10,7)\) & \(2/15\) & \(5/54\) & \(13/144\)\\
+\((11,8)\) & \(2/15\) & \(2/21\) & \(4/43\)\\
+\((k+3,k),\ k\ge7\) & \(2/15\) & \((r-1)/(9r)\) & \((r^2-2r+2)/(9(r^2-r+2))\)\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 All entries bound \(m/n^2\) in the limit. The four-edge coefficient
-\(1/18=0.055555\ldots\) reduces \(2/27\) by \(25\%\). For every
-fixed \(r\ge5\), the saving in \eqref{eq:main} is
-\(\frac{4(r-3)}{9r(r-1)(7r-12)}>0\).
+\(1/18=0.055555\ldots\) reduces \(2/27\) by \(25\%\), and the six-edge
+coefficient \(6/71=0.084507\ldots\) reduces \(4/45\) by \(4.93\%\). For every
+fixed \(r\ge6\), the saving in \eqref{eq:main} relative to \((r-1)/(9r)\) is
+\(\frac{r-2}{9r(r^2-r+2)}>0\).
 
 There are two obstacles to improving the projection count. For four
 edges, each pair in a linear shadow has a prescribed completing vertex.
@@ -341,9 +351,10 @@ such \((f,x)\) is counted by \(S+C\), and it determines a unique \(D\).
 
 \begin{lemma}\label{lem:roots}
 For \(r\ge5\), every family \(D\) lifted from a full tree has at most
-three full roots. If there are \(u\) full roots and \(f\) is any other
-triple of \(D\), their union contains at least \(u+1\) vertices outside
-\(f\).
+three full roots. If \(D\) has exactly three full roots, they form a
+loose triangle on six vertices, and at every nonfull triple \(f\in D\)
+the three full roots project to a three-edge path forming an entire
+four-vertex tree component of \(P_f\).
 \end{lemma}
 
 \begin{proof}
@@ -363,37 +374,171 @@ For a Pasch, \(D\) would therefore span at most \(6+(r-4)=r+2\)
 points. For a sail, the first additional triple exists because
 \(r\ge5\), and it needs three old points. Two points avoiding the
 apex miss a spoke. With the apex, a point on the transversal meets
-one spoke twice. The support is again at most \(r+2\).
+one spoke twice. The support is again at most \(r+2\). Hence \(u\le3\).
 
-A single full root gives two points outside \(f\), and two full roots
-give two distinct outside pairs. For three full roots, the three pairs
-could cover only three points if they formed a triangle. The roots
-already meet pairwise outside \(f\), so their intersections with \(f\)
-would be distinct. These four triples would occupy six points, and
-the three roots would have no common point. Each further triple
-would need at least two of the six points to meet all three roots.
-This again limits the support to \(6+(r-4)=r+2\), a contradiction.
+Suppose \(u=3\). If the three full roots shared a common vertex \(v\),
+any further triple through \(v\) would have its other two vertices outside
+their six petals, while any further triple missing \(v\) would take one
+vertex from each petal. In the projection at one of the three roots,
+the outside pairs of extra concurrent triples would be disconnected
+from the remaining petals, contradicting fullness; with no extra
+concurrent triples, \(V(D)\) would have at most seven points, contrary
+to \(r+3\ge8\). Thus the three full roots form a loose triangle on six
+points. Every nonfull triple \(f\in D\) meets all three roots, hence
+uses at least two of the six core points; the exact support size
+\(r+3=6+(r-3)\) forces every nonfull triple to contain exactly two core
+points and one private outside point. Those two core points must be
+the intersection of two roots together with the private core point of
+the third root. At any nonfull \(f\in D\), the three full roots
+therefore project to a three-edge path on the four other core points.
+Every other nonfull triple of \(D\) either shares both core points
+with \(f\) (meeting \(f\) twice) or is disjoint from \(f\), so neither
+contributes an edge to \(P_f\). By sealing, this four-vertex path is
+an entire component of \(P_f\).
 \end{proof}
 
-For a given \(D\), its \(u\) full roots contribute \(u\) to \(T\).
-Lemma~\ref{lem:roots} supplies at least \((r-u)(u+1)\) distinct flags
-at its other roots, all counted by \(S+C\). Their closures distinguish
-the flags belonging to different \(D\). The ratio
-\((r-u)(u+1)/u=r-1-u+r/u\) decreases with \(u\). Its minimum for
-\(1\le u\le3\) is \(4(r-3)/3\). By \eqref{eq:coverage},
+To extract a sharper bound than \eqref{eq:forest} alone, account for the
+deficit of each smaller tree component by its actual size. A tree
+component of size \(s\in\{1,\dots,r-1\}\) has \(s-1\) edges, incurring
+deficit \(\frac{r-1}{r}s-(s-1)=1-\frac{s}{r}\) (or \(\frac{1}{s}-\frac{1}{r}\ge\frac{1}{r(r-1)}\)
+per flag) relative to the full-tree rate \((r-1)/r\). Thus, if the total
+tree deficit over all \(N=(n-3)m\) flags is at least \(\delta N-O_k(m)\),
+summing projected edges gives
+\begin{equation}\label{eq:deficit}
+ \frac{9m^2}{n}\le\sum_i d_i^2
+ \le\left(\frac{r-1}{r}-\delta\right)N+O_k(m),
+ \qquad\text{so } b_k\le\frac19\left(\frac{r-1}{r}-\delta\right).
+\end{equation}
+For each full family \(D\) with \(u\) full roots and each nonfull
+\(f\in D\), choose a full root \(e\in D\) and charge the component of
+\(P_f\) containing the edge \(e\setminus f\). Every vertex \(x\) in
+this component recovers \(e\) by completing pairs along a path inside
+the component, and then recovers \(V(D)\) along the full tree at \(e\).
+By sealing, flags in charged components of distinct families \(D\) are
+pairwise disjoint, and disjoint from all full flags. Families with any
+charged cyclic component charge a unique cyclic flag; since \(C\le(r-1)m\),
+there are \(O_k(m)\) such families and discarding their \(O_k(1)\) flags
+each affects \eqref{eq:deficit} only in the \(O_k(m)\) term.
+
+For \(r\ge6\), let a family \(D\) with no charged cyclic component have
+\(u\) full roots and charged tree sizes \(s_f\le r-1\) across its \(r-u\)
+nonfull triples. Increasing any \(s_f\) decreases the numerator
+\(\sum_f(1-s_f/r)\) and increases the denominator \(ru+\sum_f s_f\).
+When \(u\le2\), setting \(s_f=r-1\) yields a deficit-to-flag ratio of at
+least
 \[
- S+C\ge \frac{4(r-3)}3\,T,\qquad
- S+C\ge \frac{4(r-3)}{7r-12}\,N.
+ \frac{(r-u)/r}{ru+(r-u)(r-1)}
+ =\frac{r-u}{r(r^2-r+u)}
+ \ge \delta_r:=\frac{r-2}{r(r^2-r+2)}.
 \]
-Now \(C=O_k(m)\). Substitution in \eqref{eq:forest}, followed by
-division by \(mn\) for \(m>0\), gives \eqref{eq:main}. This argument
-allows repeated pairs throughout. At \(r=5\) the coefficient simplifies
-to \(2/23\). The number of generating flags in the local count can be
-exact. On eight points take \(\code{012 034 145 056 167}\). The full
-roots are \(012,145,056\), giving fifteen full flags. At \(034\) the
-vertices \(1,2,5,6\) generate the support, and at \(167\) the vertices
-are \(0,2,4,5\). This gives eight generating flags at the other roots,
-as predicted by \((r-u)(u+1)\) for \(r=5,\ u=3\).
+When \(u=3\), Lemma~\ref{lem:roots} gives \(s_f=4\) for every nonfull
+\(f\in D\), hence ratio
+\[
+ \frac{(r-3)(1-4/r)}{3r+4(r-3)}=\frac{(r-3)(r-4)}{r(7r-12)}
+ \ge \frac{1}{r(r-1)}\ge \delta_r,
+\]
+since \((r-3)(r-4)(r-1)-(7r-12)=r(r-2)(r-6)\ge0\) for \(r\ge6\).
+Every unassigned smaller-tree flag also contributes at least
+\(1/(r(r-1))\ge\delta_r\). Substituting \(\delta=\delta_r\) into
+\eqref{eq:deficit} yields
+\[
+ b_k\le\frac19\left(\frac{r-1}{r}-\frac{r-2}{r(r^2-r+2)}\right)
+ =\frac{r^2-2r+2}{9(r^2-r+2)},
+\]
+proving \eqref{eq:main} for all \(k\ge7\). In particular \(b_7\le13/144\).
+
+At \(r=7\) (\(k=8\)), keeping the exact charged sizes \(s_f\) improves
+the bound further. Up to isomorphism there are \(11\) unrooted trees on
+\(7\) vertices; assigning one of the three root vertices to each of the
+\(6\) edges yields \(11\cdot3^6=8{,}019\) templates (including repeated
+root colors and nonlinear presentations). For each template without a
+charged cyclic component, choosing the numerically least full root at
+each nonfull triple and evaluating \(\sum_f(1-s_f/7)/(7u+\sum_f s_f)\)
+gives minimum ratio \(6/301<1/42\). Substituting \(\delta=6/301\) into
+\eqref{eq:deficit} gives \(b_8\le4/43\).
+
+Finally, consider a tripartite \((8,5)\)-free system (\(r=4\)). By the
+diamond-removal argument in Section~\ref{sec:five} (which only deletes
+triples and therefore preserves tripartiteness), it suffices to assume
+linearity. A full family on seven vertices cannot have three full roots:
+otherwise all four triples meet pairwise and form a sail, whose
+transversal misses the vertex class of the apex. Thus \(u\le2\), so the
+component bound above gives \(\delta=2/(4\cdot14)=1/28\) and density
+\(\frac19(\frac34-\frac1{28})=5/63\) with respect to the total vertex
+count.
+
+\subsection{Six edges and bounded-multiplicity isolated flags}\label{sec:six}
+
+We first show \(b_6=b_6^{\lin}\). Take a maximal family of diamonds
+(pairs of triples sharing two vertices) with pairwise disjoint sets of
+constituent triples. Deleting their triples leaves a linear system. No
+vertex pair belongs to three of the chosen four-point supports, as those
+three diamonds would give six triples on at most eight vertices. Hence
+each support shares a pair with at most six others, so greedy selection
+retains at least a seventh of the diamonds with supports meeting pairwise
+in at most one point. Picking one triple from each retained diamond
+yields a linear \((6,3)\)-free system: a loose triangle of three chosen
+triples would put their three four-point supports on at most nine points
+with six distinct triples, forbidden for \(k=6\). By the \RS\
+theorem~\cite{RS}, the retained family---and hence the full diamond
+family---has \(o(n^2)\) diamonds, proving \(b_6=b_6^{\lin}\).
+
+Now let \(H\) be linear and \((9,6)\)-free (\(r=5\)). Incident projected
+edges must receive distinct root colors by linearity, ruling out the
+four-leaf star on five vertices. Up to tree symmetry and permutation of
+the three root colors, there are exactly four linear presentations of a
+full family \(D\): the three proper colorings \(1212,1213,1231\) of the
+four-edge path, and the unique coloring of the subdivided three-legged
+tree. They are listed below together with their full roots, the sizes
+\(s_f\) of their charged components at nonfull triples, and two
+additional isolated flags \((f,x)\) in \(P_f\). Each entry
+\((f,x;P;I)\) specifies a pair \(P\subset f\) and three vertices \(I\)
+in the charged component at \(f\) such that \(P\cup\{x\}\) are the
+three outer tips of a loose triangle inside \(D\) whose three inner
+vertices are \(I\).
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Triples of \(D\) & Full roots & Sizes \(s_f\) & Extra flags \((f,x;P;I)\)\\
+\midrule
+\(\code{012 034 145 056 167}\) & \(\code{012, 145, 056}\) & \(4,4\) & \((\code{034},7;\code{04};\code{156}),\ (\code{167},3;\code{16};\code{045})\)\\
+\(\code{012 034 145 056 267}\) & \(\code{012, 056}\) & \(3,4,4\) & \((\code{145},7;\code{15};\code{026}),\ (\code{267},4;\code{26};\code{015})\)\\
+\(\code{012 034 145 256 067}\) & \(\code{012}\) & \(3,3,4,4\) & \((\code{145},7;\code{15};\code{026}),\ (\code{256},3;\code{25};\code{014})\)\\
+\(\code{012 034 135 236 067}\) & \(\code{012, 034, 236}\) & \(4,4\) & \((\code{067},5;\code{06};\code{123}),\ (\code{135},7;\code{13};\code{026})\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By sealing, each listed vertex \(x\) is isolated in the full projection
+\(P_f\), so these isolated flags are disjoint from all full flags and
+all multi-vertex charged components. Unlike the charged components, an
+isolated flag \((f,x)\) does not uniquely determine \(D\); instead, we
+claim that \emph{each isolated flag \((f,x)\) is used at most three
+times across all full families \(D\)}. Fix one of the three pairs
+\(P\subset f\). If two distinct full families \(D_1,D_2\) both used
+\((f,x;P)\), their charged components at \(f\) would be disjoint by
+closure uniqueness. Consequently their two witness loose triangles would
+share the three outer tips \(P\cup\{x\}\) and have disjoint inner
+three-sets \(I_1,I_2\), yielding six distinct triples on nine vertices
+(a forbidden six-edge prism). Thus each choice of \(P\subset f\) occurs
+at most once, bounding the multiplicity of \((f,x)\) by three.
+
+Assign one third of each of its two extra isolated flags to each full
+family \(D\). Since an isolated vertex (\(s=1\)) incurs deficit
+\(1-1/5=4/5\), the two extra flags add \(2/3\) to the allocated flag
+weight and \(2\cdot\frac13\cdot\frac45=8/15\) to the deficit. Across
+the three size profiles \((u;\,s_f)\), the resulting deficit-to-flag
+ratios are
+\[
+ \frac{\frac25+\frac8{15}}{15+8+\frac23}=\frac{14}{355}\quad(u=3),\qquad
+ \frac{\frac45+\frac8{15}}{10+11+\frac23}=\frac{4}{65}\quad(u=2),\qquad
+ \frac{\frac65+\frac8{15}}{5+14+\frac23}=\frac{26}{295}\quad(u=1).
+\]
+Every unassigned fraction of a smaller-tree flag pays at least
+\(1/20>14/355\). Substituting \(\delta=14/355\) into \eqref{eq:deficit}
+yields \(b_6=b_6^{\lin}\le\frac19(\frac45-\frac{14}{355})=\frac6{71}\).
 
 \section{Five edges and the sail}\label{sec:five}
 
@@ -728,6 +873,26 @@ upper endpoints.
 The twelve-point example has \(m/n^2=1/12\). It illustrates why the
 coefficient \(1/18\) concerns the limit as the order grows.
 
+In view of Proposition~\ref{prop:equality}, the limit \(b_4=1/18\) is
+attained if and only if balanced linear tripartite \((7,4)\)-free
+systems with part size \(N\) can reach density \(|H|/N^2\to1/2\).
+Writing \(F(N)\) for the maximum number of triples in a balanced linear
+tripartite \((7,4)\)-free system with three parts \(A,B,C\) of size \(N\),
+exhaustive board-and-coloring search establishes the exact optima
+\[
+ \begin{array}{c|rrrrrr}
+ N&3&4&5&6&7&8\\ \hline
+ F(N)&6&12&16&22&30&42
+ \end{array}
+\]
+with certified lower bounds \(48,57,75,121,192\) at
+\(N=9,10,12,15,20\), respectively. At \(N=8\), an extremizer with
+\(42\) triples and \(91\) loose triangles achieves exact equality
+simultaneously in all three part-wise matching-deficit identities
+\(\sum_{b\in B}\binom{d_b}{2}=L\) (attaining \(e(J_B[U^c])=0\) in all
+three parts), demonstrating that local matching-capacity deficits alone
+do not exclude \(b_4=1/18\).
+
 \appendix
 \section{Local consequences of the shadow bound}\label{app:local}
 
@@ -967,12 +1132,15 @@ gives the examples on sixteen, nineteen and twenty points.
 
 For each displayed family, testing the union of every four triples
 gives at least eight vertices, and testing each pair gives at most one
-common vertex. The companion program checks these witnesses and the
-entire orbit partition by exact enumeration. It also enumerates all
-70 labelled cubic duals in the ten-point argument and checks the
-finite projection, triangle and rectangle counts on explicit systems.
-The bounds at unbounded order follow from the preceding proofs,
-including graphon compactness and the \RS\ theorem.
+common vertex. The companion program checks these witnesses, the
+entire orbit partition by exact enumeration, all \(70\) labelled cubic
+duals in the ten-point argument, all \(8{,}019\) colored seven-vertex
+rooted tree templates for \(r=7\), the four six-edge protected-flag
+presentations and their three-copy prism witness, the exact balanced
+tripartite optima \(F(N)\) for \(3\le N\le8\) and zero-deficit
+\(N=8\) witness, and finite projection, triangle and rectangle counts
+on explicit systems. The bounds at unbounded order follow from the
+preceding proofs, including graphon compactness and the \RS\ theorem.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.

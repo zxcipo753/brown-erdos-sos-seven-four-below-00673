@@ -24,10 +24,23 @@
         "affiliations": []
       }
     ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "given_name": "Qian",
+          "family_name": "Peng",
+          "name": "Peng, Qian",
+          "identifiers": [{"scheme": "orcid", "identifier": "0009-0009-2486-2485"}]
+        },
+        "affiliations": [],
+        "role": {"id": "contactperson"}
+      }
+    ],
     "publication_date": "2026-12-11",
     "publisher": "Zenodo",
-    "version": "2.0.0",
-    "description": "Let f<sub>k</sub>(n) be the maximum number of triples on n vertices when every k distinct triples span at least k+4 vertices, and let b<sub>k</sub> = limsup f<sub>k</sub>(n)/n². For k = 4 the linear and unrestricted coefficients agree and b<sub>4</sub> ≤ 1/18. If the oriented reciprocal count of the completion matchings is o(n³), every cut limit W of linear shadows satisfies W ≤ 1/2 almost everywhere. This count vanishes in (7,4)-free linear systems, whose only possible limit at shadow density 1/3 has three equal parts, with value zero inside each part and 1/2 across parts. For k = 5 the two coefficients agree and b<sub>5</sub> ≤ 1/12 − ε<sub>5</sub>/6 &lt; 1/12 for an explicit ε<sub>5</sub> &gt; 0. For every fixed k ≥ 6, putting r = k−1 gives b<sub>k</sub> ≤ B<sub>k</sub> = [(r−1)/r − 4(r−3)/(r(r−1)(7r−12))]/9. In particular b<sub>6</sub> ≤ 2/23. The sharp four-edge linearization cost is determined and the 38 forbidden (7,4) configurations are classified. The unrestricted and linear extrema for n = 7 through 15 are 3, 4, 6, 7, 9, 12, 13, 15 and 18, respectively.",
+    "version": "3.0.0",
+    "description": "<p>Let f<sub>k</sub>(n) be the maximum number of triples on n vertices such that every k distinct triples span at least k+4 vertices, and let b<sub>k</sub> = limsup f<sub>k</sub>(n)/n². For k = 4, b<sub>4</sub> = b<sub>4</sub><sup>lin</sup> ≤ 1/18: every cut-limit graphon W of linear (7,4)-free shadows satisfies W ≤ 1/2 almost everywhere, and at shadow density 1/3 the unique limit is balanced complete tripartite with cross-density 1/2. For k = 5, b<sub>5</sub> = b<sub>5</sub><sup>lin</sup> ≤ 1/12 − ε<sub>5</sub>/6 &lt; 1/12 for an explicit ε<sub>5</sub> &gt; 0, and tripartite (8,5)-free systems have asymptotic density at most 5/63.</p><p>For k = 6, Ruzsa–Szemerédi diamond removal gives b<sub>6</sub> = b<sub>6</sub><sup>lin</sup>, and bounded-multiplicity isolated flags protected by forbidden six-edge prisms yield b<sub>6</sub> ≤ 6/71. For every fixed k ≥ 7 with r = k − 1, component-size deficit accounting across root changes yields b<sub>k</sub> ≤ (r² − 2r + 2)/(9(r² − r + 2)), giving b<sub>7</sub> ≤ 13/144, while finite enumeration of all 8,019 colored seven-vertex tree templates gives b<sub>8</sub> ≤ 4/43. The paper also establishes the sharp four-edge linearization cost, classifies the 38 forbidden (7,4) configurations, determines exact extrema for n = 7..15 (3, 4, 6, 7, 9, 12, 13, 15, 18), and determines exact balanced tripartite maxima F(N) = 6, 12, 16, 22, 30, 42 for part sizes N = 3..8.</p>",
     "languages": [{"id": "eng"}],
     "subjects": [
       {"subject": "Brown–Erdős–Sós problem"},
