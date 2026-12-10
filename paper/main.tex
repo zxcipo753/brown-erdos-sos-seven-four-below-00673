@@ -1,687 +1,883 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,textwidth=6.12in,textheight=8.55in,centering]{geometry}
+\usepackage[letterpaper,textwidth=6.35in,textheight=8.75in,centering]{geometry}
+\usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
-\usepackage{microtype,needspace}
-\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable}
+\usepackage{microtype,needspace,xcolor}
 \usepackage[unicode,colorlinks,allcolors=blue!36!black]{hyperref}
-\hypersetup{pdftitle={A two-link bound for the Brown–Erdős–Sós (7,4)-problem},
+\hypersetup{pdftitle={Shadow densities and improved bounds for the Brown–Erdős–Sós (k+3,k)-problem},
   pdfauthor={Peiwei Wu and Qian Peng},
-  pdfsubject={Extremal triple systems and their shadows},
-  pdfkeywords={Brown–Erdős–Sós problem, linear hypergraphs, shadow density}}
+  pdfsubject={Extremal triple systems and their shadow graphs},
+  pdfkeywords={Brown–Erdős–Sós problem, linear triple systems, graph limits}}
 \newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\theoremstyle{remark}
-\newtheorem*{remark}{Remark}
-\newcommand{\E}{\mathbb E}
-\newcommand{\lin}{\mathrm{lin}}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
 \newcommand{\BES}{Brown--Erd\H{o}s--S\'os}
 \newcommand{\RS}{Ruzsa--Szemer\'edi}
-\newcommand{\GS}{Gishboliner--Solymosi}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb E}
 \newcommand{\code}[1]{\texttt{#1}}
 \raggedbottom
-\setlength{\parindent}{1.35em}
+\setlength{\parindent}{1.25em}
 \clubpenalty=10000
 \widowpenalty=10000
-\title{A two-link bound for the\\ \BES\ $(7,4)$-problem}
+\title{Shadow densities and improved bounds for the\\
+  \BES\ $(k+3,k)$-problem}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
 \date{December 11, 2026}
 \begin{document}
 \maketitle
+
 \begin{abstract}
-Let \(f(n)\) be the largest number of triples on \(n\) vertices such that every
-four distinct triples span at least eight vertices. We prove that
-\(\limsup f(n)/n^2<0.067256054115\), improving the coefficient \(2/27\)
-of Gishboliner and Solymosi. In a linear triple system the union of two vertex
-links consists, after removal of a possible common triple, of alternating
-paths of length at most three. This restricts the second moment of shadow
-densities across a vertex partition. Sampling the partition allows us to
-compare the common-neighbor counts on covered and uncovered pairs, with an
-error of order \(1/\sqrt{\log n}\) in the density bound. We also determine
-the sharp cost of passing to a linear subsystem and the exact extremal
-numbers on seven through fifteen vertices.
+Let \(b_k\) be the upper limiting value of \(m/n^2\) for simple triple
+systems in which every \(k\) edges span at least \(k+4\) vertices.
+We prove \(b_4\le 1/18\). Every graphon limit of the shadows of linear
+\((7,4)\)-free systems is at most \(1/2\) almost everywhere. At shadow
+density \(1/3\) the only possible limit is balanced tripartite with
+cross-density \(1/2\). For five edges we prove \(b_5<1/12\), with an
+explicit positive gap, by counting shadow triangles in the four possible
+rootings of a sail. For each fixed \(k\ge6\), changing the root of a
+projected tree improves the coefficient \((k-2)/(9(k-1))\) of
+Gishboliner and Solymosi. In particular \(b_6\le2/23\).
 \end{abstract}
 
 \section{Introduction}
 
-How many triples can one put on \(n\) vertices before four of them must fit
-on seven vertices? Write \(f(n)=f^{(3)}(n;7,4)\) for the maximum when every
-four distinct triples have union of size at least eight. Write
-\(f_{\lin}(n)=f^{(3)}_{\lin}(n;7,4)\) when, in addition, any two triples meet
-in at most one vertex. We call such a system \emph{linear}. All systems are
-simple and may have isolated vertices. The \emph{shadow} \(G\) is the graph
-of pairs covered by a triple. In a linear system with \(m\) triples,
+Let \(f_k(n)\) be the maximum number of edges in a simple \(3\)-uniform
+hypergraph on \(n\) vertices in which no \(k\) distinct edges span at
+most \(k+3\) vertices. Such a system is \emph{\((k+3,k)\)-free}.
+Write \(f_k^{\lin}(n)\) for the same maximum under the additional
+condition that distinct triples meet in at most one vertex. Put
 \[
- e(G)=3m,\qquad d_{\rm sh}=\frac{3m}{\binom n2},\qquad
- p=\frac{2e(G)}{n^2}=(1-1/n)d_{\rm sh}.
+ b_k=\limsup_{n\to\infty}\frac{f_k(n)}{n^2},\qquad
+ b_k^{\lin}=\limsup_{n\to\infty}\frac{f_k^{\lin}(n)}{n^2}.
 \]
-Thus a shadow bound of \(4/9+o(1)\) gives the coefficient \(2/27\) for
-\(m/n^2\).
+The conjecture of Brown, Erd\H{o}s and S\'os~\cite{BES} asserts that
+\(b_k=0\) for each fixed \(k\ge3\). Ruzsa and Szemer\'edi~\cite{RS}
+proved this for \(k=3\). Even the next case, four triples on at most
+seven vertices, remains open.
 
 \begin{theorem}\label{thm:main}
-Put \(\gamma=4\sqrt{3}/3-2\) and
-\(L(p)=(1+p/2-\sqrt{1-5p/6})/2\). There is a unique \(p_*\in(0,1)\)
-satisfying \((3p_*+\gamma L(p_*))^2=4p_*\). We have
-\begin{equation*}
- \limsup_{n\to\infty}\frac{f(n)}{n^2}
- =\limsup_{n\to\infty}\frac{f_{\lin}(n)}{n^2}
- \le \frac{p_*}{6}<0.067256054115 .
-\end{equation*}
-Every linear \((7,4)\)-free system on \(n\) vertices has
-\(d_{\rm sh}\le p_*+O(1/\sqrt{\log n})\), where
-\(p_*=0.403536324686\ldots\). The implied constant is absolute.
+For four and five edges,
+\[
+ b_4=b_4^{\lin}\le\frac1{18},\qquad
+ b_5=b_5^{\lin}\le\frac1{12}-\frac{\epsilon_5}{6},
+\]
+where \(\epsilon_5>0\) is given in \eqref{eq:epsilon}.
+For every fixed \(k\ge6\), with \(r=k-1\),
+\begin{equation}\label{eq:main}
+ b_k^{\lin}\le b_k\le B_k
+ :=\frac19\left(\frac{r-1}{r}
+            -\frac{4(r-3)}{r(r-1)(7r-12)}\right).
+\end{equation}
+In particular \(b_6\le2/23\).
 \end{theorem}
 
-The conjecture originating in the work of Brown, Erd\H{o}s and
-S\'os~\cite{BES} asks whether \(k\) triples on at most \(k+3\) vertices
-occur at every positive quadratic density, for each fixed \(k\ge3\).
-Ruzsa and Szemer\'edi~\cite{RS} settled \(k=3\).
-Their Behrend-based linear construction has
-\(n^2\exp(-O(\sqrt{\log n}))\) edges with no three on six vertices.
-It also avoids four on seven. Indeed, four triples on at most six vertices
-already contain three on at most six. On exactly seven vertices their
-twelve incidences leave a vertex of degree one, and removing its triple
-suffices. Thus even the conjectured \(f(n)=o(n^2)\) would admit no
-fixed power saving. The case \(k=4\) remains open. Its little-\(o\)
-conclusion would imply Szemer\'edi's theorem for four-term arithmetic
-progressions~\cite{CGLS}.
+The \emph{shadow} \(G=\partial H\) has an edge for each pair covered by a
+triple of \(H\). If \(H\) is linear with \(m\) edges, its triples decompose
+\(G\) into \(m\) triangles. We normalize the shadow density by
+\(p=2e(G)/n^2=6m/n^2\). Santos and Tyomkyn~\cite[Theorem~1.2 and
+\S4]{ST} obtained the asymptotic shadow thresholds \(4/5\) for all
+\(k\ge4\) and \(4/7\) for \(k=4\). Gishboliner and
+Solymosi~\cite[Corollary~1.3]{GS} projected triples meeting a given
+edge onto the points outside it. Their linear bound is
+\(m\le (k-2)n^2/(9(k-1))+n/3\).
 
-Several related results have different hypotheses on the triples or their
-span. Solymosi~\cite{Sol} gave a quasigroup formulation and proved the case
-\(k=4\) in finite group multiplication tables. Nenadov, Sudakov and
-Tyomkyn~\cite{NST} obtained the finite-group result for every fixed
-\(k\ge3\). In unrestricted triple systems, Conlon, Gishboliner, Levanzov
-and Shapira~\cite{CGLS} obtained a little-\(o(n^2)\) bound with allowed
-span \(k+O(\log k/\log\log k)\). For four edges on \emph{six} vertices,
-Glock, Joos, Kim, K\"uhn, Lichev and Pikhurko~\cite{GJKKLP} determined
-the asymptotic coefficient \(7/36\). This is the line of parameters
-\((k+2,k)\) for triples, also considered in the work on integer
-exponents of Chao, Huang and Liu~\cite{CHL}.
-
-For the seven-vertex question the relevant progress is in the coefficient.
-Pair packing gives \(d_{\rm sh}\le1\) in linear systems. In a 2025
-preprint Santos and Tyomkyn~\cite{ST} obtained an asymptotic threshold \(4/5\) for every fixed
-\(k\ge4\), and \(4/7\) for \(k=4\) in their concluding remarks. These give
-edge coefficients \(2/15\) and \(2/21\), respectively. In June 2026
-Gishboliner and Solymosi~\cite[Theorem~1.1 and Corollary~1.3]{GS} showed
-that \(2n^2/27+n/3\) edges suffice to force four on seven in a linear
-triple system. Theorem~\ref{thm:main} lowers their asymptotic coefficient
-by approximately \(9.2043\%\).
-
-\paragraph{Why two links?}
-Fix a triple \(ijk\). The other triples meeting it project onto disjoint
-paths of at most two edges outside \(ijk\). Counting the edges of these
-paths gives the bound \(4/9\). Equality in that count would require the
-projections to consist almost entirely of two-edge paths. On a covered
-pair \(ij\), this leaves a deficit in the number of common shadow
-neighbors, determined by the degree of the completing vertex \(k\).
-On an uncovered pair, the same deficit can be charged to triples missed
-entirely by one endpoint. The discarded isolated vertices and edges in
-the one-triple count pay for these two charges.
-
-The comparison needs parts of the shadow in which both kinds of pairs
-occur. The union of the links at any two distinct vertices is a union of
-short alternating paths. It bounds the common-neighbor density by a third
-of the sum of the two normalized degrees. Consequently the densities of the
-blocks of \emph{any} partition have a bounded second moment. We choose a
-partition on which the common-neighbor statistic can be estimated from the
-part labels. On a block of density \(u\) we can then compare a mass
-\(\min(3u/2,1-u)\) of pairs, with the two charges in precisely the
-proportion supplied by the one-triple count. The second-moment bound
-forces a positive total mass when \(p>0\). This term is the improvement
-over the single-root argument.
-
-\Needspace{7\baselineskip}
-\section{The cost of linearity}\label{sec:linear}
-
-In a \((7,4)\)-free system each pair has codegree at most three, so
-\(m\le\binom n2\). Solymosi's constant-factor reduction~\cite[Claim~1]{Sol}
-suffices for the little-\(o\) conjecture. An additive estimate transfers
-the coefficient itself.
-
-\begin{proposition}\label{prop:linear}
-Every \((7,4)\)-free system of \(m\) triples has a linear subsystem of
-size at least \(\lceil m/3\rceil\), and the factor \(1/3\) is sharp. The
-largest possible minimum number of deletions needed on \(n\) vertices is
-\[
- L_{\rm del}(n)=
- \begin{cases}
- 2,&n=4,\\
- 2\lfloor n/5\rfloor+\mathbf1_{\{n\equiv4\pmod5\}},& n\ne4 .
- \end{cases}
-\]
-In particular, \(f_{\lin}(n)\le f(n)\le f_{\lin}(n)+L_{\rm del}(n)\).
-\end{proposition}
-
-\begin{proof}
-Form the graph on triples in which adjacency means sharing a pair. Four
-vertices of a connected subgraph, taken in a connected order, would give
-four triples on at most \(3+1+1+1=6\) points. Each component therefore
-has at most three vertices. Keeping a maximum independent set in each
-gives at least one third of all triples.
-
-The supports of nontrivial components are disjoint. Indeed, each point
-of such a component belongs to the four-point union of two adjacent
-triples. Two such unions from different components with a point in
-common would put four triples on seven points. A component of deletion
-cost one uses at least four points. A component of cost two uses at
-least five unless three triples lie on four points. In this exception
-any fourth triple, even a disjoint one, is forbidden, and the whole
-system has cost two.
-
-Outside the exception, two components of cost one use at least eight
-points. Pairing those components shows that cost \(2a\) needs at least
-\(5a\) points and cost \(2a+1\) at least \(5a+4\). Inverting these
-inequalities gives the claimed upper bound. The exceptional cost fits
-the bound for all \(n\ge5\).
-
-For equality, use three triples through one pair on each of
-\(\lfloor n/5\rfloor\) disjoint five-point blocks. On a remaining block of
-four points use two triples through a pair. Four triples selected from
-distinct blocks with multiplicities \(3+1\) or \(2+2\) span at least
-eight points, and using more blocks only increases this minimum. The
-costs of the blocks are two and one, respectively. On \(n=4\) take
-three of the four triples. Taking only full blocks gives equality in
-the multiplicative bound for arbitrarily large \(m\).
-\end{proof}
-
-\section{Common neighbors seen from a triple and from a pair}
-\label{sec:local}
-
-Let \(H\) be a linear \((7,4)\)-free triple system on \(n\ge3\) vertices.
-Write \(A\) for its symmetric shadow adjacency matrix, with zero diagonal.
-For each vertex \(x\), let \(d_x=\deg_H(x)\) and \(h_x=2d_x/n\). Thus
-\(nh_x\) is the shadow degree of \(x\). Expectations are over independent,
-uniform vertices with replacement unless indicated otherwise. Write
-\[
- p=\E_x h_x=\frac{6m}{n^2},\qquad V=\E_x(h_x-p)^2,\qquad
- C_{xy}=\E_u A_{xu}A_{yu},\qquad B_{xy}=\frac{h_x+h_y}{4}-C_{xy}.
-\]
-In particular \(C_{xx}=h_x\). The statistic \(B\) has different useful
-estimates according as \(xy\) is covered or uncovered.
-
-\paragraph{The projection at a triple.}
-For \(e=\{i,j,k\}\), project each other triple meeting \(e\) onto its two
-outside points and color the resulting edge by its vertex in \(e\).
-Linearity makes the projection simple and each color a matching. Three
-connected projected edges would have at most four outside points and
-would form a forbidden configuration with \(e\). Thus the components on
-the \(n-3\) points are isolated points, isolated edges and two-edge paths.
-This is the projection used in~\cite[\S3]{GS}.
-
-Let \(Z_e\) count the isolated points, and \(q_{e,i}\) the isolated edges
-of color \(i\). Put \(Q_e=\sum_{i\in e}q_{e,i}\),
-\(z=n^{-3}\sum_e Z_e\) and \(q=n^{-3}\sum_e Q_e\). Three times the number
-of projected edges minus twice the number of outside points gets
-contributions \(-2,-1,0\), respectively, from the three types of component.
-There are \(\sum_{i\in e}(d_i-1)\) projected edges, so
-\begin{equation}
- 3\sum_{i\in e}d_i=2n+3-2Z_e-Q_e .                 \label{eq:root}
-\end{equation}
-Summing over triples counts \(d_i\) exactly \(d_i\) times. Substituting
-\(m=pn^2/6\) and \(\E h^2=p^2+V\) yields
-\begin{equation}
- 2z+q+\tfrac34 V=\frac{(2+3/n)p}{6}-\tfrac34p^2 . \label{eq:budget}
-\end{equation}
-Discarding the three nonnegative terms on the left recovers the
-asymptotic bound \(p\le4/9+o(1)\).
-
-\paragraph{The estimates on pairs.}
-For \(e=\{i,j,k\}\), exactly \(nC_{ij}-1\) path centers have colors \(i,j\).
-The common neighbor inside \(e\) is \(k\), and each common neighbor
-outside \(e\) gives two projected edges meeting there. Each nonisolated
-edge of color \(i\) meets one center. Hence
-\(n(C_{ij}+C_{ik})=d_i+1-q_{e,i}\).
-Adding the equations for \(i,j\) and subtracting that for \(k\) gives
-\begin{equation}
- 4nC_{ij}=n(h_i+h_j-h_k)+2+2(q_{e,k}-q_{e,i}-q_{e,j}).
- \label{eq:edgeexact}
-\end{equation}
-For an ordered shadow edge \(xy\), denote its unique completing vertex by
-\(k(x,y)\). Equation~\eqref{eq:edgeexact} gives, with \(k=k(x,y)\),
-\begin{equation}
- B_{xy}\ge\frac{h_k}{4}-\frac{q_{e,k}+1}{2n},
- \qquad e=\{x,y,k\}.                                  \label{eq:edge}
-\end{equation}
-
-For \(A_{xy}=0\) and \(x\ne y\), let \(r_{xy}\) count triples through \(x\)
-which miss \(N_G(y)\). Set \(r_{xy}=0\) on shadow edges and on the
-diagonal. Every other triple through \(x\) supplies at least one common
-neighbor of \(x,y\), and different triples supply distinct neighbors.
-Thus \(nC_{xy}\ge d_x-r_{xy}\). Averaging the bounds for \((x,y)\)
-and \((y,x)\) gives
-\begin{equation}
- B_{xy}\le\frac{r_{xy}+r_{yx}}{2n}\quad(A_{xy}=0),
- \qquad \sum_{x,y}r_{xy}=3n^3z.                       \label{eq:nonedge}
-\end{equation}
-On the diagonal the inequality holds since \(B_{xx}=-h_x/2\).
-For the identity, an outside point \(y\) misses all three vertices of
-\(e\) precisely when it is isolated in the projection at \(e\). This
-gives one term for each of the three choices of \(x\in e\).
-
-\Needspace{6\baselineskip}
-\begin{lemma}\label{lem:twolink}
-For any two distinct vertices \(x,y\) we have \(3C_{xy}\le h_x+h_y\).
-\end{lemma}
-\begin{proof}
-Take the union of the link matchings at \(x,y\) on the remaining points,
-omitting the triple \(xyk\) from both links if it exists. The union is
-simple by linearity. Its paths alternate between the two matchings and
-its cycles have even length. Four connected link edges would use at most
-five outside points and lift to four triples on at most seven points.
-Every nontrivial component is therefore a path of length \(\ell\le3\).
-For example, the triples \(xab,ybc,xcd\) project to \(a-b-c-d\). Only
-\(b,c\) lie in both link domains, whose sizes sum to six.
-
-In general a path contributes \(\ell-1\) common neighbors and \(2\ell\) to
-the sum of the domain sizes of the matchings. The needed inequality is
-\(3(\ell-1)\le2\ell\), with equality on a three-edge path. If \(xy\) is
-uncovered, summation finishes the proof. Otherwise \(k\) is unused in the
-remaining links. Restoring \(xyk\) adds one common neighbor and four
-to the sum of the domain sizes. Division by \(n\) gives the result.
-\end{proof}
-
-\section{A sampled partition of the shadow}\label{sec:sample}
-
-A partition \(\mathcal P\) of the vertex set gives a block-constant matrix
-\(W\). On \(I\times J\), for \(I,J\in\mathcal P\), let \(W_{xy}\) be the
-mean of \(A\) over the entire ordered product, including its diagonal if
-\(I=J\). In particular, \(\E W=p\). We need one partition that permits
-replacement of \(A\) by \(W\) against the particular statistic \(B\).
-
-\begin{lemma}\label{lem:sample}
-For each integer \(s\ge1\) there is a partition into \(K\le2^{s^2}\)
-nonempty parts such that, simultaneously for all \(g:[0,1]\to[0,5/2]\),
-\begin{equation}
- \big|\E_{xy}(A_{xy}-W_{xy})g(W_{xy})B_{xy}\big|\le\frac5{4s}.
- \label{eq:sample}
-\end{equation}
-\end{lemma}
-\begin{proof}
-Choose \(t=s^2\) vertices independently and uniformly. Partition by the
-vectors of adjacencies to these vertices, allowing repeated sample points.
-A single sampled vertex \(u\) gives the score
-\[
- b_u(x,y)=(A_{xu}+A_{yu})/4-A_{xu}A_{yu}.
-\]
-For fixed \(x,y\) its mean is \(B_{xy}\). Its possible values are
-\(0,1/4,-1/2\), so its variance is at most \(1/4\). The sample mean
-\(\widehat B_{xy}\) has variance at most \(1/(4t)\).
-Cauchy--Schwarz, followed by averaging over ordered pairs, gives
-\(\E_{\rm sample}\E_{xy}|\widehat B_{xy}-B_{xy}|\le1/(2s)\).
-Fix a sample attaining that upper bound or less.
-
-The part labels of \(x,y\) determine \(\widehat B_{xy}\). Therefore
-\(g(W)\widehat B\) is constant on each product, where \(A-W\) sums to
-zero. Subtracting \(\widehat B\) from \(B\) in \eqref{eq:sample} and
-using \(|A-W|\le1\) proves the claim. The choice of sample depended only
-on the first absolute moment of the error, so it works for every \(g\).
-\end{proof}
-
-\begin{lemma}\label{lem:second}
-For every partition into \(K\) nonempty parts,
-\begin{equation}
- \E_{xy}W_{xy}^2\le\tfrac23p+\frac{K}{3n}.             \label{eq:W2}
-\end{equation}
-\end{lemma}
-\begin{proof}
-For a source part \(I\), put \(a_I(v)=|I|^{-1}\sum_{x\in I}A_{xv}\).
-The row of \(W\) on \(I\) averages \(a_I\) over target parts. By convexity
-its mean square is at most
-\[
- \E_v a_I(v)^2=\frac1{|I|^2}\sum_{x,y\in I}C_{xy}.
-\]
-Lemma~\ref{lem:twolink} applies off the diagonal. At \(x=y\) the excess
-over \(2h_x/3\) is \(h_x/3\). Thus the last display is at most
-\(2\bar h_I/3+\bar h_I/(3|I|)\), where \(\bar h_I\) is the mean of \(h\)
-on \(I\). Weight by \(|I|/n\) and sum. Since \(\bar h_I\le1\), the
-diagonal correction is at most \(K/(3n)\).
-\end{proof}
-
-\paragraph{Choosing the weight.}
-On a block of density \(u\), give a covered pair weight \((1-u)g(u)\)
-and an uncovered pair weight \(u g(u)\). The total weight on either
-side is the same on that block. A missed triple is counted three times
-in~\eqref{eq:nonedge}, whereas an isolated edge of a given color occurs
-for the two orders of the opposite pair in~\eqref{eq:edge}. To pay for
-both with \(q+2z\) from~\eqref{eq:budget}, we cap these two weights at
-\(3/2\) and \(1\), respectively. The largest pointwise choice is
-\[
- g(u)=
- \begin{cases}
-  3/(2(1-u)),&0\le u\le2/5,\\
-  1/u,&2/5<u\le1 .
- \end{cases}
- \qquad
- \phi(u)=u(1-u)g(u)=\min(3u/2,1-u).
-\]
-In particular \(g\le5/2\). Each ordered shadow edge sends its weight to
-the vertex completing it. Use the normalization
-\[
- w_k=\frac1n\sum_{\substack{(x,y):\, A_{xy}=1\\ k(x,y)=k}}
-   (1-W_{xy})g(W_{xy}),\qquad D=\E_k w_k,\qquad Y=\E_k h_k w_k .
-\]
-Exactly \(2d_k\) ordered pairs send weight to \(k\). Consequently
-\(0\le w_k\le3h_k/2\). Averaging first on each block gives
-\(D=\E W(1-W)g(W)=\E\phi(W)\), so \(0\le D\le3/5\).
-
-\begin{proposition}\label{prop:compare}
-For the partition of Lemma~\ref{lem:sample},
-\begin{align}
- D&\ge\frac12\left(1+\frac p2-
-              \sqrt{1-\frac{5p}{6}+\frac{25K}{12n}}\right),  \label{eq:D}\\
- \frac Y4&\le\tfrac32q+3z+\frac{D}{2n}+\frac5{4s}.          \label{eq:Y}
-\end{align}
-\end{proposition}
-\begin{proof}
-For the first inequality write \(2\phi(u)=1+u/2-|5u/2-1|\).
-The mean absolute value is at most the square root of the second moment.
-By Lemma~\ref{lem:second},
-\[
- \E(5W/2-1)^2=1-5p+\tfrac{25}{4}\E W^2
-                \le1-\tfrac56p+\frac{25K}{12n}.
-\]
-This proves \eqref{eq:D}. For the second inequality write \(A,W,B\) for
-the entries at an ordered pair \(xy\). Multiply \eqref{eq:edge} by
-\(A(1-W)g(W)\) and average. The contribution of the completing degrees is
-\(Y/4\) and the constant correction is \(D/(2n)\).
-In \(\sum_{x,y:A_{xy}=1}q_{e,k(x,y)}\) each \(q_{e,k}\) occurs twice.
-Using \((1-W)g(W)\le3/2\) therefore gives
-\[
- \E A(1-W)g(W)B\ge Y/4-3q/2-D/(2n).
-\]
-Next multiply \eqref{eq:nonedge} by \((1-A)Wg(W)\). The identity there
-and \(Wg(W)\le1\) give \(\E(1-A)Wg(W)B\le3z\).
-The difference of the two multipliers is \((A-W)g(W)\), whose pairing
-with \(B\) has absolute value at most \(5/(4s)\) by
-Lemma~\ref{lem:sample}. This proves~\eqref{eq:Y}.
-\end{proof}
-
-\section{The coefficient and the finite error}\label{sec:constant}
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-The completing weights and the degrees need not be independent. To retain
-their product in \eqref{eq:Y}, choose \(\gamma>0\) so that
-\(\tfrac32\gamma^2+6\gamma=2\). Its value is \(4\sqrt3/3-2\). For
-\(0\le w\le3h/2\) we have
-\[
- 2hw+9h^2-(3h+\gamma w)^2=\gamma^2w(3h/2-w)\ge0 .
-\]
-Average over vertices and apply the nonnegativity of the variance of
-\(3h+\gamma w\). Eight times \eqref{eq:Y} bounds \(2Y\), and
-\eqref{eq:budget} evaluates \(12(q+2z)+9\E h^2\). This gives the finite
-inequality
-\begin{equation}
- (3p+\gamma D)^2\le 2Y+9\E h^2
-       \le 4p+\frac{6p+4D}{n}+\frac{10}{s}.              \label{eq:final}
-\end{equation}
-
-Along a sequence \(n\to\infty\) with \(p\to P\), first fix \(s\).
-Then \(K\le 2^{s^2}\) and \eqref{eq:D} gives \(\liminf D\ge L(P)\).
-Use \eqref{eq:final}, then let \(s\to\infty\), to obtain
-\begin{equation}
- (3P+\gamma L(P))^2\le4P.                              \label{eq:limit}
-\end{equation}
-For \(0<P\le1\), rationalization gives
-\[
- \frac{L(P)}P=\frac14+\frac{5}{12(1+\sqrt{1-5P/6})}.
-\]
-Thus \(\sqrt P(3+\gamma L(P)/P)\) increases strictly and continuously
-from zero to a value greater than two. Its unique crossing of two is
-\(p_*\), and \eqref{eq:limit} implies \(P\le p_*\). Division by six gives
-the linear bound. Proposition~\ref{prop:linear} identifies the two
-limsups since \(L_{\rm del}(n)=O(n)\).
-
-For precision, rational interval arithmetic gives
-\begin{equation}
- \frac{67256054114484}{10^{15}}
-      <\frac{p_*}{6}<
- \frac{67256054114485}{10^{15}}.                         \label{eq:bracket}
-\end{equation}
-To check the endpoints, put \(F(p)=(3p+\gamma L(p))^2-4p\). Enclose
-each radical by consecutive multiples of \(10^{-24}\), using lower
-numerator \(\lfloor\sqrt{\lfloor 10^{48}a/b\rfloor}\rfloor\) for a
-radicand \(a/b\). For the two displayed endpoints \(c_-,c_+\) this gives
-\(-9<10^{15}F(6c_-)<-8\) and \(16<10^{15}F(6c_+)<17\).
-The relative change is \(1-(p_*/6)/(2/27)\).
-
-For the finite error take \(n\ge4\) and \(s=\lfloor\sqrt{(\log_2 n)/2}\rfloor\).
-Then \(s\ge1\) and \(K\le\sqrt n\). Since \(1-5p/6\ge1/6\),
-rationalizing the difference of the two radicals in \eqref{eq:D} gives
-\[
- L(p)-D\le\frac{25\sqrt6}{48}\frac K n<\frac{4}{3\sqrt n}.
-\]
-Both \(L(p)\) and \(D\) are at most \(3/4\), and \(\gamma<1/3\).
-Factoring a difference of squares therefore shows that replacing \(D\)
-by \(L(p)\) on the left of \eqref{eq:final} costs at most \(3/\sqrt n\).
-If \(p\ge p_*\), the monotonicity of \(L(p)/p\) gives
-\[
- (3p+\gamma L(p))^2-4p
- \ge \frac{4p^2}{p_*}-4p\ge4(p-p_*).
-\]
-Since \(6p+4D\le9\), we obtain for all \(n\ge4\)
-\begin{equation}
- p\le p_*+\frac{5}{2s}+\frac9{4n}+\frac{3}{4\sqrt n}.
- \label{eq:rate}
-\end{equation}
-Finally \(d_{\rm sh}=p/(1-1/n)\) differs from \(p\) by at most \(1/n\).
-This proves the asserted rate.
-\end{proof}
-
-\begin{remark}[A positive point of the scalar inequalities]
-Take \(p=1/3,\ D=1/5,\ V=q=0,\ z=1/72\), with \(h\equiv p\) and
-\(w\equiv D\). The limiting root identity becomes
-\(2z=p/3-3p^2/4\), and \(Y/4=pD/4=1/60\le3z=1/24\).
-A block-density variable \(W\) taking values \(0,1/3,2/3\) with respective
-probabilities \(9/20,1/10,9/20\) has
-\[
- \E W=\tfrac13,\qquad \E W^2=\tfrac{19}{90}\le\tfrac23p,\qquad
- \E\phi(W)=\tfrac15 .
-\]
-In particular \(D\ge L(p)\), and these choices satisfy the limiting
-forms of \eqref{eq:budget}, \eqref{eq:D}, \eqref{eq:Y} and \eqref{eq:final}.
-This positive feasible point explains why iterating the scalar estimates
-alone cannot yield \(p=o(1)\). Whether such data can arise from actual
-triple systems is a separate incidence question.
-\end{remark}
-
-\section{The forbidden configurations}\label{sec:forbidden}
-
-A forbidden configuration consists of four distinct triples with support
-of size at most seven. The three linear types have particularly simple
-descriptions. Write \(abc\) for the triple \(\{a,b,c\}\).
 \begin{center}
-\begin{tabular}{@{}cll@{}}
+\small
+\begin{tabular}{@{}lccc@{}}
 \toprule
-Support & Triples & Type\\
+ & Santos--Tyomkyn & Gishboliner--Solymosi & Theorem~\ref{thm:main}\\
+ & 2025 preprint, linear & June 2026, linear & all simple systems\\
 \midrule
-6 & \(123,\ 145,\ 246,\ 356\) & Pasch\\
-7 & \(123,\ 145,\ 167,\ 246\) & Sail\\
-7 & \(123,\ 145,\ 246,\ 357\) & Intersection graph \(K_4-e\)\\
+\((7,4)\) & \(2/21\) & \(2/27\) & \(1/18\)\\
+\((8,5)\) & \(2/15\) & \(1/12\) & \(1/12-\epsilon_5/6\)\\
+\((9,6)\) & \(2/15\) & \(4/45\) & \(2/23\)\\
+\((k+3,k),\ k\ge6\) & \(2/15\) & \((r-1)/(9r)\) & \(B_k\)\\
 \bottomrule
 \end{tabular}
 \end{center}
-Indeed, if the support has size \(v\) and its degrees are \(a_x\), then
-\(\sum_x(a_x-1)=12-v\), whereas \(\sum_x\binom{a_x}{2}\le6\) by
-linearity. The difference of the two sums is
-\(\sum_x\binom{a_x-1}{2}\ge0\), so \(v\ge6\). For \(v=6\) equality
-forces six double points, one for every pair of triples. For \(v=7\)
-there are either five double points or one triple point and three double
-points. In the former case, the intersection graph specifies every
-double point and its five edges determine the family up to relabeling.
-In the latter case all pairs of triples intersect. The triple avoiding
-the triple point meets the three spokes in distinct points, giving the
-sail. Appendix~\ref{app:catalog} lists the other 35 types as well.
 
-\paragraph{A characterization in the shadow.}
-In a linear system the \(m\) triples specify \(m\) edge-disjoint triangles
-of \(G\). Take a shadow triangle \(abc\) outside this decomposition.
-The triples \(abx,bcy,caz\) have six distinct vertices. They form a
-\emph{loose triangle}, three triples whose pairwise intersections are
-three distinct singletons. The intersections recover \(abc\), so this
-correspondence is bijective. Among these six vertices the uncovered
-pairs required by \((7,4)\)-freeness are
+All entries bound \(m/n^2\) in the limit. The four-edge coefficient
+\(1/18=0.055555\ldots\) reduces \(2/27\) by \(25\%\). For every
+fixed \(r\ge5\), the saving in \eqref{eq:main} is
+\(\frac{4(r-3)}{9r(r-1)(7r-12)}>0\).
+
+There are two obstacles to improving the projection count. For four
+edges, each pair in a linear shadow has a prescribed completing vertex.
+To retain this information in a graph limit, we test the shadow against
+all completion matchings. This gives an almost-everywhere upper bound
+and determines the only possible shadow at equality
+(Proposition~\ref{prop:equality}). For larger \(k\), a tree can attain
+the local projection bound at a single root. We show that the same
+triples force a loss at other roots. For \(k=5\) one configuration
+escapes that loss, and its triangle count rules out equality.
+
+\section{A rectangle inequality for completion matchings}\label{sec:rectangle}
+
+Write \(abc\) for the triple \(\{a,b,c\}\). In a linear system color
+the shadow edge \(ij\) by the unique \(c\) with \(cij\in H\).
+The edges of color \(c\) form a matching with
+partial partner map \(m_c\). Given two distinct matching edges \(ij,uv\)
+of that color, the four cross-pairs are \(iu,iv,ju,jv\). In a
+\((7,4)\)-free system at most one cross-pair is covered. A triple covering
+two would contain a matching edge already covered, or would need four
+vertices. Two covered cross-pairs would thus give two further triples,
+using at most two points beyond \(c,i,j,u,v\).
+
+In an arbitrary linear system let \(R_c\) count ordered pairs
+\(((i,j),(u,v))\) of oriented edges of color \(c\) with distinct
+underlying edges for which both \(iv\) and \(uj\) are covered. Put
+\(R=\sum_c R_c\). In particular, \(R=0\) for a linear \((7,4)\)-free
+system.
+
+\begin{lemma}[Maximum density of a limiting shadow]\label{lem:ceiling}
+Let \(H_n\) be linear triple systems of orders tending to infinity.
+If \(R=o(n^3)\), every cut limit \(W\) of their shadow graphs satisfies
+\(W(x,y)\le1/2\) for almost every \((x,y)\).
+\end{lemma}
+
+A single color has at most \(n/2\) edges and may miss a prescribed
+rectangle entirely. The endpoints of two edges of one color give a
+rank-one test of the two crossed entries. Summing over colors recovers
+the shadow mass on the rectangle. The overlap bound below retains a
+factor equal to the measure of its first side, which will allow that
+side to shrink.
+
+\Needspace{6\baselineskip}
+\begin{proof}
+Represent a shadow by its adjacency step graphon \(A\) on \([0,1]^2\),
+with vertex atoms \(V_i\) of measure \(1/n\). For a kernel \(D\) use the
+cut norm \(\|D\|_\square=\sup_{S,T}|\int_{S\times T}D|\). Integrating
+the level sets of \(u,v\) shows that \(|\int D(x,y)u(x)v(y)|\le
+\|D\|_\square\) whenever \(0\le u,v\le1\).
+
+Fix measurable \(I,J\subseteq[0,1]\), with
+\(\alpha_i=n|I\cap V_i|\) and \(\beta_i=n|J\cap V_i|\). The weight of
+an oriented edge \((i,j)\) is \(\alpha_i\beta_j\). For \(x\in V_i\)
+and \(y\in V_j\), set
 \[
- xy,\quad yz,\quad zx,\quad xc,\quad ya,\quad zb .
+ u_c(x)=\one_I(x)\beta_{m_c(i)},\qquad
+ v_c(y)=\one_J(y)\alpha_{m_c(j)},
 \]
-Indeed, a triple covering one of them would be a fourth triple on at
-most seven points. Conversely, every forbidden linear configuration
-contains three triples on at most six points by the degree-one argument
-in the introduction. Three linear triples on at most six points form a
-loose triangle. The fourth triple uses at least two points of its support,
-and linearity forces their pair to be one of the displayed six. Thus
-freeness is equivalent to requiring the induced shadow on the support of
-every loose triangle to be the union of its three specified triangles,
-the graph known as the three-sun.
+with value zero for an undefined partner. Both integrals equal
+\(\sigma_c=n^{-1}\sum_{i\in\mathrm{dom}(m_c)}\alpha_i\beta_{m_c(i)}\).
+Each oriented shadow edge has one color, and for fixed \(j\) the
+partners \(m_c(j)\) are distinct as \(c\) varies. Since
+\(\sum_i\alpha_i=n|I|\), these facts give
+\begin{equation}\label{eq:overlap}
+ \frac1n\sum_c\sigma_c=\int_{I\times J}A,\qquad
+ \frac1n\sum_c u_c(x)v_c(y)\le |I|\one_I(x)\one_J(y).
+\end{equation}
 
-If \(m\ge\delta n^2\), making the shadow triangle-free requires at least
-\(m\) graph-edge deletions, one from each specified triangle. The graph
-triangle removal lemma~\cite{RS} gives \(\Omega_\delta(n^3)\) triangles.
-Only \(m=O(n^2)\) are specified, so for sufficiently large \(n\) there are
-\(\Omega_\delta(n^3)\) loose triangles. The same missing pair may occur
-in many of their supports. The local estimates of Section~\ref{sec:local}
-avoid any assumption on this multiplicity.
+Expand \(\int A(x,y)u_c(x)v_c(y)\,dx\,dy\) as a sum over two oriented
+\(c\)-edges \((i,j),(u,v)\) with the product of their weights divided
+by \(n^2\). The entry being tested is \(A_{iv}\). Interchanging the
+edges replaces it by \(A_{uj}\) with the same weight. For distinct
+underlying edges their average is at most \(1/2\), apart from the
+\(R_c\) ordered pairs whose excess is \(1/2\). For a single underlying
+edge, let \(a\le2\) be the sum of its two orientation weights. Its
+whole contribution to the excess is at most \(a^2/(2n^2)\le a/n^2\).
+Summing gives
+\[
+ \int (A(x,y)-1/2)u_c(x)v_c(y)\,dx\,dy
+ \le \frac{\sigma_c}{n}+\frac{R_c}{2n^2}.
+\]
+For any graphon \(U\) and \(d>1/2\), integrate
+\(d-1/2=(d-U)+(U-A)+(A-1/2)\) against each test. The left side
+integrates to \((d-1/2)\sigma_c^2\). Average over \(c\), use
+\eqref{eq:overlap}, \(\sigma_c\le1\), and Jensen's inequality to obtain
+\begin{equation}\label{eq:rectangle}
+ (d-\tfrac12)\left(\int_{I\times J}A\right)^2
+ \le |I|\int_{I\times J}(d-U)_+ +\|A-U\|_\square
+       +\frac1n+\frac{R}{2n^3}.
+\end{equation}
+This also holds for overlapping sets and for sets that split vertex atoms.
 
-\paragraph{Examples.}
-The Fano plane contains a Pasch. The affine plane of order three is
-anti-Pasch but still contains four lines on seven points. In a complete
-addition table, represented by \((x,y,x+y)\) in three disjoint copies
-of \(\mathbb Z_t\), the examples \(t=3,5,7\) likewise contain a forbidden
-configuration. A finite example of the \RS\ construction uses the triples
-\((x,x+d,x+2d)\) in three copies of \(\mathbb Z_{11}\), with
-\(d\in\{0,1,3,4\}\). These 44 triples are linear and contain no loose
-triangle. In fact a loose triangle in this template gives three distinct
-steps \(a,b,c\) with \(a+c=2b\), by equating the coordinates in its three
-intersections. The indicated set has no such progression modulo 11.
+Along a cut-convergent subsequence relabel the atoms so that
+\(\|A-W\|_\square\to0\) \cite[Ch.~4]{Zhao}. With \(U=W\) the limit
+of \eqref{eq:rectangle} has only its first term on the right.
+If \(\{W>d\}\) has positive measure for some \(d>1/2\), choose a row
+\(w=W(x_0,\cdot)\) such that \(J=\{y:w(y)>d\}\) has measure
+\(\beta>0\) and \(w\) belongs to the support of the row distribution
+in \(L^1[0,1]\). This distribution gives full measure to its support
+by separability. For any \(0<\eta<d\beta\), the set
+\(I=\{x:\|W(x,\cdot)-w\|_1<\eta\}\) has positive measure, and
+\[
+ \int_{I\times J} W\ge |I|(d\beta-\eta),\qquad
+ \int_{I\times J}(d-W)_+\le |I|\eta.
+\]
+After cancellation of \(|I|^2\), the limiting rectangle inequality
+would give \((d-1/2)(d\beta-\eta)^2\le\eta\) for every such \(\eta\).
+Letting \(\eta\downarrow0\) gives a contradiction.
+\end{proof}
 
-Avoiding only four-term progressions in the step set would fail. In
-\(\mathbb Z_7\), the set \(\{0,1,2\}\) has no nonconstant four-term
-progression, but the choices \((x,d)=(0,0),(0,1),(5,1),(5,2)\) use only
-two first coordinates, three second coordinates and two third coordinates.
+\Needspace{8\baselineskip}
+\section{Four edges and the equality case}\label{sec:four}
 
-\section{Finite extrema}\label{sec:finite}
+For a graphon \(U\) write \(h_U(x)=\int U(x,y)\,dy\) and
+\(t(U)=\int U(x,y)U(y,z)U(z,x)\,dx\,dy\,dz\).
+Vertex averages below use uniform sampling with replacement.
+For a linear \((7,4)\)-free system let \(d_i=\deg_H(i)\) and
+\(h_i=2d_i/n\). The \(2d_i\) neighbors of \(i\) are paired by its
+\(d_i\) link edges. At most one shadow edge runs between any two of
+these pairs. Hence twice the number of edges induced by this
+neighborhood is at most \(2d_i+2\binom{d_i}{2}=d_i^2+d_i\).
+Summing over \(i\) yields
+\begin{equation}\label{eq:triupper}
+ t(A)\le \tfrac14\E_i h_i^2+\frac p{2n}.
+\end{equation}
+
+\begin{proposition}\label{prop:equality}
+If \(W\) is a cut limit of linear \((7,4)\)-free shadows and
+\(P=\int W\), then \(P\le1/3\). If \(P=1/3\), there is a measurable
+partition into three sets of measure \(1/3\). Up to null sets \(W=0\)
+within each set and \(W=1/2\) between distinct sets.
+\end{proposition}
+
+\begin{proof}
+The graph counting lemma for an edge, a two-edge path and a triangle
+gives \(p\to P\), \(\E_i h_i^2\to\int h_W^2\) and \(t(A)\to t(W)\)
+\cite[Ch.~4]{Zhao}. Lemma~\ref{lem:ceiling} gives \(W\le b=1/2\).
+Expanding the nonnegative integrand in Goodman's triangle
+inequality~\cite{Goodman} gives
+\begin{equation}\label{eq:goodman}
+ 0\le\int W(x,y)(b-W(x,z))(b-W(y,z))\,dx\,dy\,dz
+    =t(W)-2b\int h_W^2+b^2P .
+\end{equation}
+Together with \eqref{eq:triupper} this gives
+\(3P^2\le3\int h_W^2\le P\).
+
+At \(P=1/3\) equality holds throughout, so \(h_W=1/3\) almost
+everywhere and the integrand in \eqref{eq:goodman} vanishes.
+Put \(F=1-2W\). Its row sums are \(1/3\), and for almost every \(z\)
+the product \(F(x,z)F(y,z)(1-F(x,y))\) vanishes for almost every
+\((x,y)\). The set \(S_z=\{x:F(x,z)>0\}\) has measure at least
+\(1/3\), and \(F=1\) almost everywhere on \(S_z^2\). The row sums on
+\(S_z\) now force \(|S_z|=1/3\) and \(F=0\) almost everywhere from
+\(S_z\) to its complement. Choose a typical \(z\) in the complement
+and repeat there. A third set exhausts the space up to a null set.
+Translating back to \(W\) gives the stated kernel.
+\end{proof}
+
+One half of the balanced complete tripartite graphon has
+\((P,\int h_W^2,t(W))=(1/3,1/9,1/36)\), so both limiting
+inequalities are sharp for this kernel. Take a sequence attaining the
+linear limsup and use graphon compactness to extract a cut limit.
+Since \(p=6m/n^2\), Proposition~\ref{prop:equality} gives
+\(b_4^{\lin}\le1/18\). Equality holds if and only if some sequence of
+free linear systems realizes the tripartite kernel. The existence of
+such triangle decompositions remains open. Proposition~\ref{prop:linear}
+below transfers the coefficient to arbitrary systems.
+
+\section{Changing the root of a projected tree}\label{sec:trees}
+
+Fix \(k\ge5\), put \(r=k-1\), and let \(H\) be any simple
+\((k+3,k)\)-free system of \(m\) triples. For each root triple \(e\)
+let \(P_e\) be the multigraph on the \(n-3\) outside vertices obtained
+by projecting every triple \(f\) with \(|e\cap f|=1\) onto \(f\setminus e\).
+Keep one edge per triple, including parallel edges. We start with the
+rooted projection of Gishboliner and Solymosi~\cite[\S\S2--3]{GS}.
+
+Any \(r\) connected projected edges span at most \(r+1\) outside
+vertices. Together with \(e\) they would give \(k\) triples on at
+most \(r+4=k+3\) vertices. Thus each component has at most \(r-1\)
+edges. Moreover all cyclic components together have at most \(r-1\)
+edges, counting a pair of parallel edges as a cycle. Otherwise take
+whole cyclic components until the next one reaches or takes the total
+past \(r\). Use a connected set of just the required number of edges
+in that component. Each whole cyclic component uses at most one
+vertex per edge in total, and the final connected set uses at most
+one extra vertex.
+
+Call a tree on \(r\) vertices \emph{full}. Summed over the \(m\) roots,
+let \(T\) count full trees, \(S\) count vertices in smaller trees
+(including singletons), and \(C\) count vertices in cyclic components.
+Then
+\begin{equation}\label{eq:coverage}
+ rT+S+C=N,\qquad N=(n-3)m,\qquad C\le(r-1)m .
+\end{equation}
+A smaller tree has edge-to-vertex ratio at most \((r-2)/(r-1)\),
+which falls short of \((r-1)/r\) by \(1/(r(r-1))\).
+Every vertex pair has codegree at most \(k-1\), as \(k\) triples on one
+pair would span at most \(k+2\) vertices. Thus at most \(3(k-2)\)
+other triples meet \(e\) in two points. In \(\sum_{i\in e}(d_i-1)\)
+these contribute twice each, while every projected edge contributes
+once. Summing the tree ratios and the cyclic edge bound gives
+\begin{equation}\label{eq:forest}
+ \frac{9m^2}{n}\le\sum_i d_i^2
+ \le\frac{r-1}{r}N-\frac{S}{r(r-1)}+O_k(m).
+\end{equation}
+Here \(\sum_e\sum_{i\in e}(d_i-1)=\sum_i d_i^2-3m\), and
+\(\sum_i d_i=3m\) gives the first inequality.
+
+At a fixed root, a forest of full trees attains the best possible
+edge-to-vertex ratio. To force a loss we take another triple in the
+same tree as root and count vertices that now lie in smaller or cyclic
+components. The point of the closure operation below is that the new
+root and one outside vertex recover the original family of triples.
+Thus losses forced by different families can be added.
+
+A full tree at \(e\) lifts, together with \(e\), to a family \(D\) of
+\(r\) triples on \(r+3\) vertices. Every triple outside \(D\) meets
+\(V(D)\) in at most one point, since adjoining it would give a
+forbidden configuration. In particular \(V(D)\) determines \(D\).
+Call \(e'\in D\) a \emph{full root of \(D\)} if a full tree at \(e'\)
+lifts to \(D\). Such a root meets each other triple of \(D\) exactly once.
+
+A \emph{flag} is a pair \((f,x)\) with \(f\in H\) and \(x\notin f\).
+Its closure is the least set containing \(f\cup\{x\}\) and containing
+every triple of which it contains two vertices. If \(e\) is a full
+root of \(D\), \(f\in D\setminus\{e\}\), and \(x\in e\setminus f\),
+then this closure is \(V(D)\). Indeed \(x\) and \(e\cap f\) bring in
+\(e\). Both endpoints of the projected edge of \(f\) are present, so
+one can follow the full tree, using a known endpoint and a vertex of
+\(e\) at each step. The intersection bound on outside triples prevents
+any further growth. In \(P_f\) no edge leaves \(V(D)\setminus f\),
+by the same bound. A full tree there would lift to all \(r\) triples
+of \(D\). Consequently, if \(f\) is not a full root of \(D\), every
+such \((f,x)\) is counted by \(S+C\), and it determines a unique \(D\).
+
+\begin{lemma}\label{lem:roots}
+For \(r\ge5\), every family \(D\) lifted from a full tree has at most
+three full roots. If there are \(u\) full roots and \(f\) is any other
+triple of \(D\), their union contains at least \(u+1\) vertices outside
+\(f\).
+\end{lemma}
+
+\begin{proof}
+Four full roots would be pairwise intersecting and linear. If all four
+contain the same point, every further triple must contain that point
+to meet all four. In the projection at one root, another root would
+then be an isolated edge, since all its intersections are at the
+common point. The projected tree could not be connected.
+
+Without a common point the four roots form either a Pasch or a sail.
+In the absence of a triple point all six pairwise intersections are
+distinct and exhaust the triples, giving the six-point Pasch. At a
+triple point three spokes meet, and the fourth triple takes one
+further point from each spoke, giving the seven-point sail. Any
+additional triple needs at least two old points to meet all four.
+For a Pasch, \(D\) would therefore span at most \(6+(r-4)=r+2\)
+points. For a sail, the first additional triple exists because
+\(r\ge5\), and it needs three old points. Two points avoiding the
+apex miss a spoke. With the apex, a point on the transversal meets
+one spoke twice. The support is again at most \(r+2\).
+
+A single full root gives two points outside \(f\), and two full roots
+give two distinct outside pairs. For three full roots, the three pairs
+could cover only three points if they formed a triangle. The roots
+already meet pairwise outside \(f\), so their intersections with \(f\)
+would be distinct. These four triples would occupy six points, and
+the three roots would have no common point. Each further triple
+would need at least two of the six points to meet all three roots.
+This again limits the support to \(6+(r-4)=r+2\), a contradiction.
+\end{proof}
+
+For a given \(D\), its \(u\) full roots contribute \(u\) to \(T\).
+Lemma~\ref{lem:roots} supplies at least \((r-u)(u+1)\) distinct flags
+at its other roots, all counted by \(S+C\). Their closures distinguish
+the flags belonging to different \(D\). The ratio
+\((r-u)(u+1)/u=r-1-u+r/u\) decreases with \(u\). Its minimum for
+\(1\le u\le3\) is \(4(r-3)/3\). By \eqref{eq:coverage},
+\[
+ S+C\ge \frac{4(r-3)}3\,T,\qquad
+ S+C\ge \frac{4(r-3)}{7r-12}\,N.
+\]
+Now \(C=O_k(m)\). Substitution in \eqref{eq:forest}, followed by
+division by \(mn\) for \(m>0\), gives \eqref{eq:main}. This argument
+allows repeated pairs throughout. At \(r=5\) the coefficient simplifies
+to \(2/23\). The number of generating flags in the local count can be
+exact. On eight points take \(\code{012 034 145 056 167}\). The full
+roots are \(012,145,056\), giving fifteen full flags. At \(034\) the
+vertices \(1,2,5,6\) generate the support, and at \(167\) the vertices
+are \(0,2,4,5\). This gives eight generating flags at the other roots,
+as predicted by \((r-u)(u+1)\) for \(r=5,\ u=3\).
+
+\section{Five edges and the sail}\label{sec:five}
+
+\subsection{Removing repeated pairs}
+
+A \emph{diamond} consists of two distinct triples sharing a pair, on a
+four-point support. In an \((8,5)\)-free system take a maximal family
+of diamonds with pairwise disjoint sets of constituent triples.
+Removing those triples leaves a linear system. We show that the
+family contains \(o(n^2)\) diamonds.
+
+Any given pair of vertices belongs to at most two of the chosen
+supports. If it belonged to three, the first two diamonds would give
+four triples on at most six vertices. Some constituent triple of
+the third diamond meets the pair, giving five on at most eight.
+Each support therefore meets at most six other supports in two or
+more points, one possible competitor for each of its six pairs.
+Greedy selection retains at least a seventh of the diamonds with
+supports meeting pairwise in at most one point.
+
+Select one constituent triple from each retained diamond. These
+triples are linear. Three of them on at most six points would form a
+loose triangle, with three distinct pairwise intersection points.
+Their three diamond supports would span at most nine points. If the
+union had size at most eight, any five constituent triples would do.
+At size nine, the point omitted from the selected triple of each
+diamond is private to that support. It belongs to just one constituent
+triple of that diamond. Omitting this triple leaves five on at most
+eight points. This proves that the selected triples are \((6,3)\)-free.
+By the \RS\ theorem~\cite{RS} there are \(o(n^2)\) of them. The
+original family of diamonds also has size \(o(n^2)\), proving
+\(b_5=b_5^{\lin}\).
+
+\subsection{Two counts of shadow triangles}
+
+Consider a linear \((8,5)\)-free system. In \eqref{eq:forest} we have
+\(r=4\), so any limiting shadow density is at most \(1/2\).
+A full tree now lifts to four triples on seven points. If all four
+meet pairwise, they form a sail. In the example \(123,145,167,246\),
+the transversal \(246\) sees a three-edge star and each spoke sees a
+three-edge path. The intersection bound on outside triples seals each
+of these components. Thus each sail gives four full roots, with four
+outside flags per root.
+
+Write \(s\) for the number of sails and \(T_b\) for the number of full
+rooted trees whose lifted family has a disjoint pair. At each occurrence
+choose one disjoint pair \(f,g\). Neither is a full root. The two
+vertices of \(e\setminus f\) and the two of \(e\setminus g\) give four
+flags counted by \(S+C\), where \(e\) is the original root. From a
+flag \((f,x)\) there are at most three choices for \(e\), since \(x\)
+and the vertex of \(e\) in \(f\) determine \(e\) by linearity. Its lifted family is
+determined by closure. Hence the number \(E\) of flags outside full
+sail components satisfies
+\begin{equation}\label{eq:sailflags}
+ 4T_b\le3(S+C),\qquad
+ E=N-16s=S+C+4T_b\le4(S+C).
+\end{equation}
+
+A reciprocal counted by Lemma~\ref{lem:ceiling} gives four distinct
+triples \(cij,cuv,ivd,ujd'\), with \(d,d'\) outside the first five
+points by linearity. At root \(cij\) the projected edges are \(uv,vd,ud'\).
+If \(d=d'\), they form a cycle. Otherwise they form a full path with
+two disjoint cross-triples. A component in this count has three
+projected edges, one for each color in \(cij\). There are at most
+\(3\cdot2\cdot2=12\) orientations, by choosing \(c\), ordering
+\(i,j\), and orienting the unique projected edge of color \(c\).
+In particular
+\begin{equation}\label{eq:recipsail}
+ R\le12(T_b+C).
+\end{equation}
+
+For \(v\notin e\) put \(j_e(v)=|N_G(v)\cap e|=\deg_{P_e}(v)\).
+Each shadow triangle outside the decomposition into triples contributes
+once for each of its three graph edges to the sum below, rooted at the
+unique triple covering that edge. Thus
+\begin{equation}\label{eq:sailtri}
+ n^3t(A)=6m+2\sum_e\sum_{v\notin e}\binom{j_e(v)}2 .
+\end{equation}
+A star contributes three and a path contributes two. A sail contributes
+\(3+3\cdot2=9\) over its four roots. On each of the \(E\) remaining
+flags the summand is at most three.
+
+If \(b_5^{\lin}=1/12\), take a sequence with \(p\to1/2\) and a cut
+limit \(W\). The leading terms of \eqref{eq:forest} agree, so
+\(S+C=o(n^3)\) by \eqref{eq:coverage}. Equations
+\eqref{eq:sailflags} and \eqref{eq:recipsail} give \(16s=N+o(n^3)\)
+and \(R=o(n^3)\). Lemma~\ref{lem:ceiling} forces \(W\le1/2\).
+Since \(\int W=1/2\), this is the constant graphon \(1/2\), with
+\(t(W)=1/8\). But \eqref{eq:sailtri} gives
+\[
+ t(A)=18s/n^3+o(1)=3p/16+o(1)\longrightarrow 3/32.
+\]
+Triangle density is continuous in the cut norm. This contradiction
+proves \(b_5<1/12\).
+
+\subsection{An explicit positive gap}\label{sec:gap}
+
+Put \(\theta=2^{-10}\), \(\eta=\theta^3/16\), and
+\(g(K)=\theta^4/(16K^2)\). Define the integers \(K_j,M\) and the
+positive rational \(\epsilon_5\) by
+\begin{equation}\label{eq:epsilon}
+ \begin{gathered}
+ K_0=4,\qquad K_{j+1}=K_j\,4^{\lceil g(K_j)^{-2}\rceil},\\
+ M=K_{\lceil\eta^{-2}\rceil+1},\qquad
+ \epsilon_5=\frac{\theta^4}{512M^2}.
+ \end{gathered}
+\end{equation}
+Near density \(1/2\) the sail count still forces a deficit of
+triangles. That deficit supplies a rectangle on which the shadow
+differs appreciably from \(1/2\). To apply \eqref{eq:rectangle} with a
+nonzero reciprocal error, we retain source cells of controlled size
+and estimate the deficiency on them using a finer partition.
+
+Suppose a linear sequence has limiting shadow density
+\(P\ge1/2-\epsilon_5\). Pass to a cut limit \(W\) and to limits
+\(s_0=\lim(S+C)/n^3\), \(\rho=\lim R/n^3\). These normalized counts
+are bounded by \eqref{eq:coverage}, \eqref{eq:sailflags} and
+\eqref{eq:recipsail}. By \eqref{eq:forest} and \(C=O(m)\),
+\[
+ s_0\le 3P(1/2-P)\le3\epsilon_5/2,\qquad
+ \rho\le9s_0 .
+\]
+Since \(16s\le N\), \eqref{eq:sailflags} and \eqref{eq:sailtri} give
+\(t(W)\le 3P/16+24s_0\le3/32+36\epsilon_5\). In particular
+\(1/8-t(W)>1/64\).
+
+Telescoping the three triangle factors and fixing the third variable
+in each term gives \(|t(W)-1/8|\le3\|W-1/2\|_\square\). Thus some
+rectangle has absolute discrepancy greater than \(1/256\) from
+\(1/2\). Its two sides generate a vertex partition with at most four
+classes. Write \(W_{\mathcal P}\) for the averages of \(W\) on the
+blocks of a partition \(\mathcal P\). For every refinement of this
+initial partition,
+\begin{equation}\label{eq:excess}
+ \int(W_{\mathcal P}-1/2)_+ \ge 1/256-\epsilon_5>2\theta .
+\end{equation}
+For a rectangle of positive discrepancy integrate on that rectangle.
+For one of negative discrepancy integrate on its complement in the
+square, using \(\int(W-1/2)\ge-\epsilon_5\).
+
+We can choose successive refinements \(\mathcal P,\mathcal Q\) with
+\(K=|\mathcal P|\le M\) such that
+\begin{equation}\label{eq:parts}
+ \|W_{\mathcal Q}-W_{\mathcal P}\|_1\le\eta,\qquad
+ \|W-W_{\mathcal Q}\|_\square\le g(K).
+\end{equation}
+Indeed, start a stage with at most \(K_j\) classes. As long as the cut
+error exceeds \(g(K_j)\), refine the current partition by both sides
+of a witnessing rectangle. The number of classes grows by at most a
+factor of four. The gain in squared \(L^2\) norm of the block averages
+is the squared \(L^2\) norm of their change, by orthogonal projection.
+The integral of that change on the rectangle has magnitude greater than
+\(g(K_j)\), so the gain exceeds \(g(K_j)^2\). Energy is at most one.
+Within \(\lceil g(K_j)^{-2}\rceil\) such refinements the cut error is at
+most \(g(K_j)\), and there are at most \(K_{j+1}\) classes. If the
+\(L^1\) change over the stage exceeds \(\eta\), the gain over the stage
+exceeds \(\eta^2\). Thus a stage satisfying the first inequality of
+\eqref{eq:parts} is reached within the budget in \eqref{eq:epsilon}.
+Use its initial and final partitions, discarding null classes.
+The second inequality follows from \(K\le K_j\) and the decrease of \(g\).
+
+For \(I\in\mathcal P\) let \(J_I\) be the union of target cells with
+block mean on \(I\) greater than \(d=1/2+\theta\), and set
+\(\beta_I=|J_I|\). By \eqref{eq:excess},
+\[
+ 2\theta<\int(W_{\mathcal P}-1/2)_+
+       \le\theta+\tfrac12\sum_I |I|\beta_I .
+\]
+Cells with \(|I|<\theta/K\) have total measure at most \(\theta\).
+For the retained cells this gives \(\sum |I|\beta_I\ge\theta\) and,
+by Cauchy--Schwarz, \(\sum |I|\beta_I^2\ge\theta^2\).
+Apply \eqref{eq:rectangle} with \(U=W_{\mathcal Q}\) on each
+\(I\times J_I\) and take the limit along the relabelled sequence.
+The cut error is at most \(g(K)\) in the limit and
+\(\int_{I\times J_I}W=\int_{I\times J_I}W_{\mathcal P}\ge |I|\beta_I/2\).
+Divide by \(|I|\) and sum. The deficiency integrals add to at most
+\(\|W_{\mathcal Q}-W_{\mathcal P}\|_1\), since \(W_{\mathcal P}>d\)
+on these disjoint rectangles. Also \(\sum 1/|I|\le K^2/\theta\).
+We conclude that
+\[
+ \frac{\theta^3}{4}
+ \le \eta+\bigl(g(K)+\rho/2\bigr)\frac{K^2}{\theta}
+ \le \frac{3\theta^3}{16},
+\]
+using \(\rho/2\le27\epsilon_5/4\le\theta^4/(16M^2)\).
+This contradiction gives \(b_5\le1/12-\epsilon_5/6\).
+
+\Needspace{12\baselineskip}
+\section{Finite four-edge systems}\label{sec:finite}
+
+\begin{proposition}[Sharp cost of linearization]\label{prop:linear}
+Every \((7,4)\)-free system of \(m\) triples contains a linear subsystem
+of at least \(\lceil m/3\rceil\) triples. The factor \(1/3\) is sharp.
+The maximum, over such systems of order \(n\), of the minimum number of
+deletions needed to obtain a linear system is
+\[
+ L(n)=
+ \begin{cases}
+ 2,&n=4,\\
+ 2\lfloor n/5\rfloor+\one_{\{n\equiv4\pmod5\}},&n\ne4.
+ \end{cases}
+\]
+In particular \(f_4^{\lin}(n)\le f_4(n)\le f_4^{\lin}(n)+L(n)\),
+so \(b_4=b_4^{\lin}\).
+\end{proposition}
+
+\begin{proof}
+Join two triples when they share a pair. Four triples in connected
+order would occupy at most \(3+1+1+1=6\) points. Every component
+therefore has at most three triples, and one can keep a third of
+all triples. The supports of nontrivial components are disjoint.
+Each of their vertices belongs to the four-point union of two
+adjacent triples. Two such unions from distinct components meeting
+at a point would give four triples on at most seven points.
+
+A component of deletion cost one needs at least four points, and
+one of cost two needs at least five, except for three triples on four
+points. In this exception any fourth triple would be forbidden and
+the total cost is two. Otherwise, pairing the components of cost one
+shows that cost \(2a\) needs at least \(5a\) points, and cost \(2a+1\)
+needs at least \(5a+4\). Inverting gives the upper bound \(L(n)\).
+
+For sharpness put three triples through a common pair on each of
+\(\lfloor n/5\rfloor\) disjoint five-point blocks. On four leftover
+points put two triples through a common pair. Four triples distributed
+as \(3+1\) or \(2+2\) already use eight vertices, and using more blocks
+increases the span. Each full block costs two and the four-point
+remainder costs one. For \(n=4\) use three triples on the four points.
+Taking only full blocks also attains the factor \(1/3\).
+\end{proof}
 
 \begin{proposition}\label{prop:finite}
-The two extremal numbers agree for \(7\le n\le15\), with values
+There are \(38\) isomorphism types of four triples on at most seven
+vertices, of which three are linear. For \(7\le n\le15\) the exact
+extremal numbers are
 \[
-\begin{array}{c|rrrrrrrrr}
+ \begin{array}{c|rrrrrrrrr}
  n&7&8&9&10&11&12&13&14&15\\ \hline
- f(n)=f_{\lin}(n)&3&4&6&7&9&12&13&15&18
-\end{array}
+ f_4(n)=f_4^{\lin}(n)&3&4&6&7&9&12&13&15&18
+ \end{array}
 \]
-For \(16\le n\le25\), the following bounds hold. Each lower bound is the size of a linear example.
+For the next ten orders the following intervals hold. Every displayed
+lower bound is attained by a linear example.
 \begin{center}
-\normalfont
+\normalfont\small
 \begin{tabular}{@{}lrrrrrrrrrr@{}}
 \toprule
 \(n\)&16&17&18&19&20&21&22&23&24&25\\
 \midrule
-Common lower bound&18&21&23&23&23&24&26&28&31&34\\
-Upper bound for \(f_{\lin}(n)\)&19&22&25&27&30&35&36&40&45&46\\
-Upper bound for \(f(n)\)&19&22&25&27&30&35&36&40&45&47\\
+Size of a linear example&18&21&23&23&23&24&26&28&31&34\\
+Upper bound for \(f_4^{\lin}(n)\)&19&22&25&27&30&35&36&40&45&46\\
+Upper bound for \(f_4(n)\)&19&22&25&27&30&35&36&40&45&47\\
 \bottomrule
 \end{tabular}
 \end{center}
 \end{proposition}
 
 \begin{proof}
-The lower bounds follow from the explicit systems in
-Appendix~\ref{app:witness}. For the upper bounds, deleting one vertex in
-all \(n\) ways counts each triple \(n-3\) times. Hence
-\begin{equation}
- (n-3)f(n)\le n f(n-1).                               \label{eq:deletion}
+Appendix~\ref{app:catalog} classifies the forbidden families, and
+Appendix~\ref{app:witness} gives the linear examples. Write \(f=f_4\).
+Deleting each vertex in turn counts every triple \(n-3\) times, so
+\((n-3)f(n)\le nf(n-1)\). Starting from \(f(7)=3\) gives
+\(f(8)\le4\), \(f(9)\le6\), and \(f(10)\le8\).
+
+Suppose eight triples were possible on ten points. Every vertex has
+degree at least two by deletion, and some vertex \(z\) has degree
+exactly two since the degree sum is 24. Deleting \(z\) leaves six
+triples on nine points. Every remaining degree is at least two by
+the eight-point bound, so all are two. In the incidence dual \(J\)
+the six triples are vertices and the nine points are edges. It is a
+loopless cubic multigraph. If a pair has multiplicity \(t\), the
+complementary four vertices span \(9-(6-t)=3+t\) edges. Their four
+triples therefore cover \(12-(3+t)\) points. Freeness gives \(t\le1\),
+so \(J\) is simple.
+
+The two triples through \(z\) use at most four old points. Extend
+these to four edges of \(J\). Two adjacent vertices \(u,v\) of \(J\)
+meet at least three of the four edges. Indeed some \(u\) meets at
+least two since there are eight ends. If it meets three, take any
+neighbor. Otherwise, only two vertices of \(J\) lie outside the
+closed neighborhood of \(u\), so at most one of the two remaining
+edges lies wholly there. A neighbor \(v\) meets the other. Now the
+old triples \(u,v\) cover five points, including all but at most
+one old point of the two triples through \(z\). These four triples
+span at most seven points. This rules out eight at \(n=10\), and
+deletion gives \(f(11)\le9\) and \(f(12)\le12\).
+
+For a linear \((7,4)\)-free system the projection \(P_e\) consists
+of singletons, isolated edges and two-edge paths. With \(Z_e,Q_e\)
+the numbers of singletons and isolated edges, counting components
+gives
+\begin{equation}\label{eq:root}
+ 3\sum_{x\in e}d_x
+   =3\bigl(e(P_e)+3\bigr)=2n+3-2Z_e-Q_e .
 \end{equation}
-Since \(f(7)=3\), this gives \(f(8)\le4\), \(f(9)\le6\) and \(f(10)\le8\).
-
-\smallskip\noindent\emph{The ten-vertex case.}
-Suppose that eight triples on ten points were possible. Deleting a vertex
-leaves at most six, so the minimum degree is at least two. The degree
-sum is 24, hence some point \(z\) has degree exactly two. On deleting
-\(z\) we have six triples on nine points. Every remaining degree is at
-least two by the eight-point bound, and their sum is 18. Each point thus
-belongs to exactly two triples.
-
-Construct the incidence dual \(J\), taking the six triples as vertices
-and the nine points as edges. This is a loopless cubic multigraph.
-If \(uv\) has multiplicity \(t\) (possibly zero), its complementary
-four vertices span \(9-(6-t)=3+t\) internal edges. Their four original triples consequently
-span \(12-(3+t)\) points, so \(t\le1\). Thus \(J\) is simple.
-
-The two deleted triples use \(z\) and at most four old points. Enlarge
-the corresponding set of edges of \(J\), if necessary, to a set \(R\) of
-four. We claim that two adjacent vertices of \(J\) are incident to all
-but at most one edge of \(R\). Choose \(u\) incident to at least two
-edges of \(R\), possible since \(R\) has eight ends. If \(u\) sees three,
-any neighbor suffices. Otherwise two edges of \(R\) miss \(u\). Only two
-vertices lie outside the closed neighborhood of \(u\), so at most one
-edge lies wholly there. A neighbor \(v\) of \(u\) is therefore incident
-to one of the two remaining edges. This proves the claim. The two old
-triples represented by \(u,v\) occupy five points. Together with the
-two deleted triples they use only these five, at most one further old
-point, and \(z\), a contradiction. Now \eqref{eq:deletion} gives
-\(f(11)\le9\) and \(f(12)\le12\).
-
-\smallskip\noindent\emph{The degree and overlap bounds.}
-For a linear system put \(S_n=\lfloor(2n+3)/3\rfloor\). By
-\eqref{eq:root}, \(\sum_{x\in e}d_x\le S_n\), whence
-\(\sum_xd_x^2\le S_nm\) and \(9m^2/n\le S_nm\). With \(3m=nd+r\),
-\(0\le r<n\), the sharper necessary condition is
-\begin{equation}
- (n-r)d^2+r(d+1)^2\le S_nm.                          \label{eq:integral}
-\end{equation}
-Transferring one unit between two degrees differing by at least two
-strictly decreases their square sum. The minimum for the given sum
-therefore occurs at the two indicated degrees. Taking the largest
-\(m\le\lfloor nS_n/9\rfloor\) satisfying \eqref{eq:integral} gives
-\(13,15,18\) for \(n=13,14,15\) and the linear upper row thereafter.
+Put \(a_n=\lfloor(2n+3)/3\rfloor\). Summing over \(e\) gives
+\(\sum_x d_x^2\le a_n m\). For \(3m=nd+j\), \(0\le j<n\),
+convexity on the integers then gives
+\[
+ m\le\lfloor na_n/9\rfloor,\qquad
+ (n-j)d^2+j(d+1)^2\le a_n m .
+\]
+The largest permitted integers are \(13,15,18\) for \(n=13,14,15\)
+and give the displayed linear upper bounds thereafter.
 
 For a nonlinear system fix two triples with four-point union \(U\).
-If another triple meets \(U\) at least twice, the three occupy at most
-five points. Any further triple meeting their union
-would give four edges on at most seven points, so it must avoid the union. There are at most
-\(3+f(n-4)\) triples in this case. Otherwise each further triple
-meeting \(U\) uses an outside pair. These pairs are disjoint, since
-two intersecting ones would complete four triples on at most seven
-points. Thus the nonlinear upper bound is
-\begin{equation}
- f(n-4)+\max\{3,\,2+\lfloor(n-4)/2\rfloor\}.           \label{eq:overlap}
+If another triple meets \(U\) twice or more, these three occupy at
+most five points. Every further triple must avoid their union. If all
+other triples meet \(U\) in at most one point, those that meet it use
+disjoint outside pairs, since two intersecting pairs would complete
+four triples on at most seven points. In either case the upper bound is
+\begin{equation}\label{eq:nonlin}
+ f(n-4)+\max\{3,\,2+\lfloor(n-4)/2\rfloor\}.
 \end{equation}
-For \(n=12,13,14,15\) this gives \(10,12,14,16\), respectively.
-In particular it settles the equality of the two maxima through \(n=15\).
+For \(n=12,13,14,15\) it gives \(10,12,14,16\), respectively.
 
-\smallskip\noindent\emph{The sixteen-vertex refinement.}
-At \(n=16\), equality at 20 in \eqref{eq:overlap} would require twelve
-triples on the complement of \(U\), and six further triples carrying
-outside pairs. Any twelve-edge system on twelve points is linear by the
-bound just proved. Its minimum degree is at least three by deletion
-to eleven points, and its average degree is three. Thus every degree
-is three. Equation~\eqref{eq:root} gives \(2Z_e+Q_e=0\) at every
-triple \(e\). Its projection covers all outside points by two-edge paths.
-Together with \(e\), the two triples lifting any such path form a loose
-triangle on six points.
-
-It follows that every pair of the twelve points is in the support of a
-loose triangle. Choose \(e\) through the first point, and if the second
-is outside \(e\), take its path. If both lie in \(e\), any path works.
-A new triple using such a pair completes four on at most seven. This
-excludes 20. For the rest of the table take the larger of the linear
-bound and \eqref{eq:overlap}, then the smaller of this number and
-\(\lfloor n f(n-1)/(n-3)\rfloor\), using the already obtained upper
-bounds on the right. This gives the general upper row.
+At \(n=16\), equality at 20 in \eqref{eq:nonlin} would require twelve
+triples on the complement of \(U\) and six more carrying outside
+pairs. The twelve-point system is linear by \eqref{eq:nonlin}. It
+is 3-regular by deletion to eleven points and its degree sum. Thus
+\(Z_e=Q_e=0\) at every root by \eqref{eq:root}. Its two-edge
+projection paths lift with \(e\) to loose triangles on six points.
+Every pair of the twelve points belongs to one of these six-sets.
+Choose \(e\) through the first point and a path containing the second
+if it is outside \(e\). An added triple carrying the pair completes
+four triples on at most seven points. This excludes 20. For larger
+orders use the greater of the linear bound and \eqref{eq:nonlin},
+and apply the vertex-deletion bound as well. This gives the stated
+upper endpoints.
 \end{proof}
 
-The twelve-point optimum has \(m/n^2=1/12\), already greater than the
-asymptotic upper coefficient. A finite error in Theorem~\ref{thm:main}
-is therefore necessary.
+The twelve-point example has \(m/n^2=1/12\). It illustrates why the
+coefficient \(1/18\) concerns the limit as the order grows.
 
 \appendix
+\section{Local consequences of the shadow bound}\label{app:local}
+
+\paragraph{Block moments.}
+Lemma~\ref{lem:ceiling} gives \(\int W^j\le2^{1-j}P\) for every integer
+\(j\ge1\). The same limiting bounds hold for the block averages \(U_n\)
+of the finite shadows over partitions into at most \(K\) parts, even
+when the partitions vary with \(n\). On each block the positive excess
+of its mean over \(1/2\), multiplied by the block measure, is at most
+\(\|A-W\|_\square\) after relabelling. Hence
+\(\int(U_n-1/2)_+\le K^2\|A-W\|_\square\). Apply
+\(u^j\le2^{1-j}u+j(u-1/2)_+\) on \([0,1]\). These moment bounds are
+sharp among kernels taking values in \([0,1/2]\).
+
+There is also an elementary second-moment bound. For distinct \(x,y\)
+superimpose their link matchings after deleting their common triple if
+present. The union is simple and its cycles alternate colors.
+Any four connected link edges would give four triples on at
+most seven points. Thus each nontrivial component is a path of length
+\(\ell\le3\), with \(\ell-1\) common neighbors and \(2\ell\) ends.
+Since \(3(\ell-1)\le2\ell\), this gives \(3C_{xy}\le h_x+h_y\), where
+\(C_{xy}=|N_G(x)\cap N_G(y)|/n\). Restoring a common triple adds one
+common neighbor and four to the sum of the two shadow degrees.
+For a source cell \(I\), Jensen's inequality bounds the mean square
+of its block means by \(|I|^{-2}\sum_{x,y\in I}C_{xy}\), here using
+vertex cardinalities. The diagonal \(C_{xx}=h_x\) costs at most
+\(1/(3|I|)\) beyond the off-diagonal bound. Averaging over the cells
+gives \(\int U_n^2\le 2p/3+K/(3n)\).
+
+One can quantify the loss from retaining just two moments. Let
+\(\phi(u)=\min(3u/2,1-u)\), \(a=2/5\). Among random
+variables \(0\le U\le1\) with \(\E U=p,\ \E U^2\le m_2\), put
+\(s^2=m_2-2ap+a^2\). If \(p^2\le m_2\), \(s>0\), and
+\(a\pm s\in[0,1]\), then
+\[
+ \min\E\phi(U)=\tfrac12(1+p/2-5s/2).
+\]
+Indeed \(2\phi(u)=1+u/2-(5/2)|u-a|\), and the quadratic upper bound
+\(((u-a)^2+s^2)/(2s)\) for \(|u-a|\) has slack
+\((|u-a|-s)^2/(2s)\). Equality holds at \(a\pm s\), with mass
+\((p-a+s)/(2s)\) at \(a+s\). The conditions hold for
+\(m_2=2p/3,\ 0\le p\le2/3\). At \(p=1/3\) this gives
+\(0.158415\ldots\), or \(0.179360\ldots\) with \(m_2=19/90\).
+The law with masses \(9/20,1/10,9/20\) at \(0,1/3,2/3\) has the
+latter second moment and \(\E\phi(U)=1/5\). It violates the stronger
+bound \(\int W^2\le P/2=1/6\).
+
+\paragraph{Pair and triangle counts.}
+In a linear \((7,4)\)-free system put \(B_{ij}=(h_i+h_j)/4-C_{ij}\).
+For \(e=ijk\) let \(q_i\) count isolated edges in \(P_e\) coming from
+triples through \(i\). Each nonisolated edge through \(i\) meets one path
+center, of color pair \(ij\) or \(ik\). This gives
+\(n(C_{ij}+C_{ik})=d_i+1-q_i\). Solving the three equations yields
+\[
+ B_{ij}=\frac{h_k}{4}+\frac{q_i+q_j-q_k-1}{2n}.
+\]
+For symmetric pair weights \(\alpha_{ij}\), the contribution of the
+\(q\)-terms to \(n^{-2}\sum_{ij\in E(G)}^{\mathrm{ord}}\alpha_{ij}B_{ij}\),
+where both orders are counted, is
+\[
+ n^{-3}\sum_e\sum_{k\in e}q_k(\alpha_{ik}+\alpha_{jk}-\alpha_{ij}),
+ \qquad \{i,j\}=e\setminus\{k\}.
+\]
+With unit weights this equals \(q=n^{-3}\sum_e Q_e\), and summing the
+identity gives \(t(A)=\E_i h_i^2/4+p/(2n)-q\).
+Keeping just colors \(i,j\) in \(P_e\) gives paths of length at most
+two. A path of length \(\ell\) contributes \(\ell-1\) common neighbors
+and \(2\ell\) to the sum of the two shadow degrees. Restoring \(ijk\)
+adds one common neighbor and four to that degree sum. Hence
+\(4nC_{ij}\le n(h_i+h_j)\) on a shadow edge.
+
+For a missing pair \(xy\), let \(r_{xy}\) and \(t_{xy}\) count triples
+through \(x\) in which, respectively, neither or both of the other
+vertices see \(y\) in the shadow. Counting the hits among these other
+vertices gives \(2nB_{xy}=r_{xy}+r_{yx}-t_{xy}-t_{yx}\), including
+\(x=y\) with \(t_{xx}=d_x\). The four-cycle homomorphism density is
+\(\E_{xy}C_{xy}^2\), by choosing two common neighbors.
+
+Write \(z=n^{-3}\sum_e Z_e\). In a degree-regular limit with \(q=0\),
+summing \eqref{eq:root} gives \(2z=p/3-3p^2/4\).
+Even the scalar conditions
+\[
+ \E U=p,\quad \E U^2\le2p/3,\quad D=\E\phi(U),\quad
+ 2z=p/3-3p^2/4,\quad pD/4\le3z
+\]
+admit \(p=1/3,\ D=1/5,\ z=1/72\) with the three-point law above.
+They also admit \(p=2/5,\ D=1/5,\ z=1/150\) with equal masses at
+\(2/25,18/25\). The pointwise information in Lemma~\ref{lem:ceiling}
+excludes both distributions as limiting block densities.
+
+\paragraph{Where a completion can lie.}
+For \(e=abx\) and \(c\in N(a)\cap N(b)\setminus\{x\}\), write \(y,z\)
+for the completions of \(bc,ac\). The loose triangle \(abx,bcy,acz\)
+forces the six pairs \(xc,ay,bz,xy,xz,yz\) to be missing. A triple
+covering any of them would be a forbidden fourth. The sets of centers
+for the three pairs of \(e\) are thus disjoint. As \(c\) varies for
+\(ab\), the pairs \(yz\) form a matching. Each link gives distinct
+partners, and the unique neighbors of \(y,z\) in \(e\) are \(b,a\),
+respectively. An endpoint can nevertheless see a different center.
+In \(\code{012 134 035 167 068 469}\), the centers for \(01\) include
+\(3,6\), and the partner \(4\) of \(3\) at \(1\) sees \(6\).
+Two different three-edge paths in the union of two links can also
+be joined by a shadow edge. At roots \(0,1\) take
+\(\code{023 134 045 067 178 089}\) and add \(\{2,6,10\}\).
+In both examples every four triples span at least eight points.
+
+A dense rectangle can even have all of its completions outside its
+two sides. In three copies of \(\mathbb Z_{11}\) take
+\((x,x+d,x+2d)\) for \(d\in\{0,1,3,4\}\). Equating the coordinates
+at the intersections of a loose triangle would give a nonconstant
+three-term progression among these four steps, which is impossible
+modulo 11. Four linear triples on at most seven points contain a
+loose triangle. On seven points some vertex has degree one and its
+triple can be discarded. The system is therefore \((7,4)\)-free.
+Its first two parts have cross-density \(4/11\), against global
+shadow density \(8/33\), and their union contains no triple.
+
 \section{The orbit catalogue}\label{app:catalog}
 
-Label the seven ambient points \(1,\dots,7\), including the isolated
-points outside the support. The table gives one representative per orbit and
-the orbit size \(N\) on this fixed seven-set. An asterisk marks a linear
-family. Within each family the four three-digit words denote the triples.
+The three linear types are the six-point Pasch, the seven-point sail
+and a seven-point configuration with intersection graph \(K_4\) minus
+an edge. To see completeness directly, let \(v\) be the support size
+and \(a_x\) the degrees on the support. Then \(\sum(a_x-1)=12-v\) and
+\(\sum\binom{a_x}{2}\le6\). For \(v=6\), equality forces six double
+points. At \(v=7\) there are either five double points, one for each
+edge of \(K_4\) minus an edge, or one triple point and three double
+points, giving the sail. Smaller supports violate the two inequalities.
+
+Label seven ambient points, including the isolated points outside the
+support. Order the 35 triples lexicographically. Choose the first
+unmarked four-subset, mark its images under the \(7!\) permutations,
+and continue. To check the orbit sizes, number the four triples and
+let \(m_S\) count points incident to exactly the triples in
+\(S\subseteq[4]\). Two families are isomorphic precisely when their
+vectors \((m_S)\) agree after reordering the triples. If \(b\) of
+the 24 reorderings preserve a vector, the orbit size is
+\[
+ N=\frac{7!}{b\prod_{S\subseteq[4]}m_S!}.
+\]
+Indeed, each such reordering allows any bijection between the
+corresponding point classes. There are 1, 5, 14 and 15 nonlinear
+orbits on supports of sizes four through seven, respectively. Their
+labelled counts are 35, \(4\,305\), \(24\,990\) and \(20\,720\).
+The linear orbits contribute a further 210 families on six-point
+supports and \(2\,100\) on seven-point supports. The orbit sizes
+sum to \(\binom{35}{4}=52\,360\).
+
+\Needspace{22\baselineskip}
+The table gives one representative and its orbit size \(N\) on the
+fixed seven-set. The asterisks mark the linear families.
 
 \begin{center}
 \small
@@ -712,31 +908,6 @@ family. Within each family the four three-digit words denote the triples.
 \end{tabular}
 \end{center}
 
-Here is one way to check the enumeration. Order the 35 possible triples
-lexicographically. Take the first unmarked four-subset, mark all its
-images under the \(7!\) point permutations, and continue. Alternatively,
-number the four triples of a representative and let \(m_S\) count the
-points incident to exactly the set \(S\subseteq[4]\) of triples, including
-\(S=\varnothing\). Two representatives agree up to isomorphism precisely
-when their multiplicity vectors agree after a permutation of \([4]\).
-If \(b\) of the 24 permutations preserve a given vector, the orbit size is
-\[
- N=\frac{7!}{b\prod_{S\subseteq[4]}m_S!}.
-\]
-Indeed, once a compatible permutation of triples is chosen, bijections
-between the corresponding point classes are arbitrary. The indicated
-vectors are pairwise inequivalent. The counts by support are
-\[
-\begin{array}{c|rrrr}
- v&4&5&6&7\\ \hline
- \text{linear orbits}&0&0&1&2\\
- \text{nonlinear orbits}&1&5&14&15\\
- \text{labelled linear families}&0&0&210&2100\\
- \text{labelled nonlinear families}&35&4305&24990&20720
-\end{array}
-\]
-The orbit sizes sum to \(\binom{35}{4}=52\,360\), exhausting all families.
-
 \section{Finite witnesses}\label{app:witness}
 
 Here the vertices are \(0,1,\ldots,n-1\). In the lists a single letter
@@ -753,88 +924,75 @@ Each word is one triple. For fifteen points add \(\code{18E 3AE 5CE}\)
 to the fourteen-point list. For eighteen points add \(\code{07H 9GH}\) to
 the seventeen-point list. Adding isolated points to these two extensions
 gives the examples on sixteen, nineteen and twenty points.
-\begin{center}
-\small
-\begin{tabular}{@{}r@{\qquad}l@{}}
+{\small
+\begin{longtable}{@{}r@{\qquad}l@{}}
 \toprule
  \(n\)&Triples\\
 \midrule
+\endfirsthead
+\toprule
+ \(n\)&Triples (continued)\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 12 & \code{012 034 067 135 19A 268 29B 38B 479 48A 56A 57B}\\
 \addlinespace[2pt]
-14 & \code{014 03D 06C 125 17D 236 24A 38B 489 4BC 569 5BD}\\
+14 & \code{014 03D 06C 125 17D 236 24A 38B 489 4BC 569 5BD}\\*
  & \code{678 7AC 9AD}\\
 \addlinespace[2pt]
-17 & \code{014 03D 06C 125 18E 1DF 236 24G 27A 38B 3AE 489}\\
+17 & \code{014 03D 06C 125 18E 1DF 236 24G 27A 38B 3AE 489}\\*
  & \code{4BC 569 57B 5CE 6FG 78F 9AD ACF BDG}\\
 \addlinespace[2pt]
-21 & \code{024 06E 0GI 0HK 14J 16C 1EF 23D 289 35H 39B 3FI}\\
+21 & \code{024 06E 0GI 0HK 14J 16C 1EF 23D 289 35H 39B 3FI}\\*
  & \code{3GJ 45F 46B 4AG 5CG 79G 7AD 7FK 8CI 8EK ABH CDK}\\
 \addlinespace[2pt]
-22 & \code{02H 04K 056 0AF 19A 1BI 1DK 1GL 23B 28D 2CG 378}\\
- & \code{3AG 467 49C 4EJ 58I 5BE 6FL 79I 7EH 8AJ 8CF 9DE}\\
+22 & \code{02H 04K 056 0AF 19A 1BI 1DK 1GL 23B 28D 2CG 378}\\*
+ & \code{3AG 467 49C 4EJ 58I 5BE 6FL 79I 7EH 8AJ 8CF 9DE}\\*
  & \code{BFK BHL}\\
 \addlinespace[2pt]
-23 & \code{06D 08J 09K 0IL 125 17K 18M 1DF 2DH 2GK 34E 3CJ}\\
- & \code{3FK 48D 49H 4BL 5CI 6CH 6EI 7AH 7IJ 8AC 9AG ABE}\\
+23 & \code{06D 08J 09K 0IL 125 17K 18M 1DF 2DH 2GK 34E 3CJ}\\*
+ & \code{3FK 48D 49H 4BL 5CI 6CH 6EI 7AH 7IJ 8AC 9AG ABE}\\*
  & \code{BCF CLM EGJ EKM}\\
 \addlinespace[2pt]
-24 & \code{018 03N 0AD 0BI 123 1HM 1JL 2BM 2CF 2GJ 34E 36D}\\
- & \code{37C 45G 46I 49F 4JN 56K 578 5AC 68J 7GM 7IL 8BE}\\
+24 & \code{018 03N 0AD 0BI 123 1HM 1JL 2BM 2CF 2GJ 34E 36D}\\*
+ & \code{37C 45G 46I 49F 4JN 56K 578 5AC 68J 7GM 7IL 8BE}\\*
  & \code{9BL 9CD 9EH AEK AFI DHJ KMN}\\
 \addlinespace[2pt]
-25 & \code{049 0AH 0BM 12B 14I 15L 18J 1AC 26I 29H 37D 39B}\\
- & \code{3CO 3IK 45O 47G 58M 59F 5KN 67A 689 6EG 6KL 7FJ}\\
+25 & \code{049 0AH 0BM 12B 14I 15L 18J 1AC 26I 29H 37D 39B}\\*
+ & \code{3CO 3IK 45O 47G 58M 59F 5KN 67A 689 6EG 6KL 7FJ}\\*
  & \code{9DL AFN AMO BEF BJK CGJ CHK DEI DHN GMN}\\
-\bottomrule
-\end{tabular}
-\end{center}
+\end{longtable}
+}
 
-To check a list, take the union of each four words and count its
-distinct symbols. Every union has at least eight. Checking the
-intersection of each two words gives at most one symbol. The companion
-program carries out these finite tests, enumerates the orbits and the
-70 labelled cubic duals used to check the ten-point calculation, and
-encloses the two endpoint signs in~\eqref{eq:bracket} by rational
-arithmetic. It also checks the local identities on finite examples.
-The arguments for arbitrary systems and for the existence of a suitable
-sample are given in Sections~\ref{sec:local}--\ref{sec:constant}.
+For each displayed family, testing the union of every four triples
+gives at least eight vertices, and testing each pair gives at most one
+common vertex. The companion program checks these witnesses and the
+entire orbit partition by exact enumeration. It also enumerates all
+70 labelled cubic duals in the ten-point argument and checks the
+finite projection, triangle and rectangle counts on explicit systems.
+The bounds at unbounded order follow from the preceding proofs,
+including graphon compactness and the \RS\ theorem.
 
 \section*{Author contributions and use of AI}
 Peiwei Wu and Qian Peng conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{9}
 \bibitem{BES}
 W.~G. Brown, P.~Erd\H{o}s and V.~T. S\'os,
 \href{https://old.renyi.hu/~p_erdos/1973-25.pdf}{Some extremal problems on \(r\)-graphs},
 in \emph{New Directions in the Theory of Graphs} (Proc. Third Ann Arbor
 Conf., 1971), Academic Press, New York, 1973, 53--63.
 
-\bibitem{CHL}
-T.-W. Chao, X.~Huang and H.~Liu,
-Asymptotics of the \BES\ problem at integer exponents,
-\href{https://arxiv.org/abs/2609.38115}{arXiv:2609.38115} (2026).
-
-\bibitem{CGLS}
-D.~Conlon, L.~Gishboliner, Y.~Levanzov and A.~Shapira,
-\href{https://doi.org/10.1016/j.jctb.2022.08.005}{A new bound for the \BES\ problem},
-\emph{J. Combin. Theory Ser. B} \textbf{158} (2023), 1--35.
-
 \bibitem{GS}
 L.~Gishboliner and J.~Solymosi,
 A simple counting argument for dense linear hypergraphs,
 \href{https://arxiv.org/abs/2606.25931}{arXiv:2606.25931} (2026).
 
-\bibitem{GJKKLP}
-S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev and O.~Pikhurko,
-\href{https://doi.org/10.1090/bproc/170}{On the \((6,4)\)-problem of Brown,
-Erd\H{o}s, and S\'os}, \emph{Proc. Amer. Math. Soc. Ser. B}
-\textbf{11} (2024), no.~17, 173--186.
-
-\bibitem{NST}
-R.~Nenadov, B.~Sudakov and M.~Tyomkyn,
-\href{https://doi.org/10.1017/S0305004119000203}{Proof of the \BES\
-conjecture in groups}, \emph{Math. Proc. Cambridge Philos. Soc.}
-\textbf{169} (2020), no.~2, 323--333. Published online in 2019.
+\bibitem{Goodman}
+A.~W. Goodman,
+\href{https://doi.org/10.2307/2310464}{On sets of acquaintances and strangers at any party},
+\emph{Amer. Math. Monthly} \textbf{66} (1959), no.~9, 778--783.
 
 \bibitem{RS}
 I.~Z. Ruzsa and E.~Szemer\'edi,
@@ -849,10 +1007,9 @@ G.~Santos and M.~Tyomkyn,
 conjecture in dense triple systems}, \emph{Discrete Math.}
 \textbf{350} (2027), no.~3, Paper No.~115512. Published online in 2026.
 
-\bibitem{Sol}
-J.~Solymosi,
-\href{https://doi.org/10.1017/S0963548314000856}{The \((7,4)\)-conjecture
-in finite groups}, \emph{Combin. Probab. Comput.} \textbf{24} (2015),
-no.~4, 680--686.
+\bibitem{Zhao}
+Y.~Zhao, \href{https://yufeizhao.com/gtacbook/}{\emph{Graph Theory and
+Additive Combinatorics: Exploring Structure and Randomness}},
+Cambridge University Press, 2023.
 \end{thebibliography}
 \end{document}

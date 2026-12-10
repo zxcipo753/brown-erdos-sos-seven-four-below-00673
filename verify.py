@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Exact finite and arithmetic checks for the Brown-Erdos-Sos (7,4)-problem."""
+"""Finite configurations and exact arithmetic for the Brown-Erdos-Sos (k+3,k)-problem."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 from fractions import Fraction as F
 from itertools import combinations, permutations, product
 from math import comb, factorial, isqrt, prod
@@ -45,7 +45,8 @@ def orbit_check(show_catalog):
     edge_masks = masks(triples)
     index = {e: i for i, e in enumerate(edge_masks)}
     actions = [
-        tuple(index[mask(p[v] for v in e)] for e in triples) for p in permutations(range(7))
+        tuple(index[mask(p[v] for v in e)] for e in triples)
+        for p in permutations(range(7))
     ]
     unseen = set(combinations(range(35), 4))
     orbit_counts, labelled_counts = Counter(), Counter()
@@ -69,13 +70,16 @@ def orbit_check(show_catalog):
             ]
             signatures.append(tuple(sorted(types)))
         signature = min(signatures)
-        check(signature not in incidence_types, "The catalogue repeats an incidence type.")
+        check(
+            signature not in incidence_types, "The catalogue repeats an incidence type."
+        )
         incidence_types.add(signature)
         stabilizer = signatures.count(signature) * prod(
             factorial(count) for count in Counter(signature).values()
         )
         check(
-            len(orbit) * stabilizer == factorial(7), "The stabilizer gives a wrong orbit size."
+            len(orbit) * stabilizer == factorial(7),
+            "The stabilizer gives a wrong orbit size.",
         )
         v = popcount(edges[0] | edges[1] | edges[2] | edges[3])
         key = v, linear(edges)
@@ -209,7 +213,9 @@ def small_extrema():
     witnesses[15] = witnesses[14] + [(1, 8, 14), (3, 10, 14), (5, 12, 14)]
     for n, family in witnesses.items():
         check(
-            all(max(e) < n for e in family) and linear(masks(family)) and free(masks(family)),
+            all(max(e) < n for e in family)
+            and linear(masks(family))
+            and free(masks(family)),
             "An extremal witness has an invalid vertex, repeated pair or forbidden union.",
         )
     check(
@@ -227,7 +233,8 @@ def small_extrema():
         cubic += 1
         base = [mask(i for i, e in enumerate(dual) if v in e) for v in range(6)]
         check(
-            free(base), "The incidence dual of a simple cubic graph fails the four-edge test."
+            free(base),
+            "The incidence dual of a simple cubic graph fails the four-edge test.",
         )
         for four in combinations(range(9), 4):
             subset = mask(four)
@@ -245,7 +252,10 @@ def small_extrema():
         cubic == 70,
         "The catalogue of labelled simple cubic graphs on six vertices is incomplete.",
     )
-    check(12 * 9 // 9 == 12, "The deletion recurrence gives a wrong bound on twelve points.")
+    check(
+        12 * 9 // 9 == 12,
+        "The deletion recurrence gives a wrong bound on twelve points.",
+    )
     print("Exact optima, general and linear, n=7..15: 3, 4, 6, 7, 9, 12, 13, 15, 18.")
     return witnesses
 
@@ -277,6 +287,10 @@ def finite_upper_bounds(witnesses):
                 "The preliminary sixteen-point upper bounds disagree with the proof.",
             )
             general[n] = min(general[n], nonlin - 1)
+    check(
+        [general[n] for n in range(7, 16)] == [3, 4, 6, 7, 9, 12, 13, 15, 18],
+        "The finite upper bounds disagree with the exact values.",
+    )
     for n, e in witnesses.items():
         check(
             len(e) == linear_bounds[n] == general[n],
@@ -287,7 +301,8 @@ def finite_upper_bounds(witnesses):
         "The general upper bounds disagree with the interval table.",
     )
     check(
-        [linear_bounds[n] for n in range(16, 26)] == [19, 22, 25, 27, 30, 35, 36, 40, 45, 46],
+        [linear_bounds[n] for n in range(16, 26)]
+        == [19, 22, 25, 27, 30, 35, 36, 40, 45, 46],
         "The linear upper bounds disagree with the interval table.",
     )
     twelve = masks(witnesses[12])
@@ -323,11 +338,15 @@ def tuple_edges(n, edges):
 
 
 def cayley(n, steps):
-    return [(x, n + (x + d) % n, 2 * n + (x + 2 * d) % n) for x in range(n) for d in steps]
+    return [
+        (x, n + (x + d) % n, 2 * n + (x + 2 * d) % n) for x in range(n) for d in steps
+    ]
 
 
 def designs():
-    fano = sorted({tuple(sorted((x, y, x ^ y))) for x, y in combinations(range(1, 8), 2)})
+    fano = sorted(
+        {tuple(sorted((x, y, x ^ y))) for x, y in combinations(range(1, 8), 2)}
+    )
     affine = sorted(
         {
             tuple(sorted((3 * a + b, 3 * c + d, 3 * ((-a - c) % 3) + (-b - d) % 3)))
@@ -346,7 +365,9 @@ def designs():
             "The Pasch and seven-point configuration counts disagree with the example.",
         )
     for n in (3, 5, 7):
-        group = [(x, n + y, 2 * n + (x + y) % n) for x, y in product(range(n), repeat=2)]
+        group = [
+            (x, n + y, 2 * n + (x + y) % n) for x, y in product(range(n), repeat=2)
+        ]
         check(
             linear(masks(group)) and not free(masks(group)),
             "The group-table example fails its configuration test.",
@@ -384,7 +405,9 @@ def designs():
         linear(masks(bad)) and len(set().union(*map(set, bad))) == 7,
         "The four specified arithmetic triples fail to give the seven-point example.",
     )
-    print("Steiner, anti-Pasch, group-table and arithmetic-progression controls passed.")
+    print(
+        "Steiner, anti-Pasch, group-table and arithmetic-progression controls passed."
+    )
     return cayley(11, steps)
 
 
@@ -416,7 +439,8 @@ def graph_checks(n, edges, samples):
     common = [[len(neighbors[a] & neighbors[b]) for b in range(n)] for a in range(n)]
     for a, b in combinations(range(n), 2):
         check(
-            3 * common[a][b] <= raw[a] + raw[b], "The off-diagonal two-link inequality fails."
+            3 * common[a][b] <= raw[a] + raw[b],
+            "The off-diagonal two-link inequality fails.",
         )
     q_at = {}
     zeros = singles = 0
@@ -430,7 +454,9 @@ def graph_checks(n, edges, samples):
         zero = n - 3 - len(degree)
         single = Counter()
         for pair, root in projected:
-            check(len(pair) == 2, "A root projection does not have two outside endpoints.")
+            check(
+                len(pair) == 2, "A root projection does not have two outside endpoints."
+            )
             ends = sorted(degree[v] for v in pair)
             check(
                 ends in ([1, 1], [1, 2]),
@@ -445,14 +471,19 @@ def graph_checks(n, edges, samples):
         zeros += zero
         singles += sum(single.values())
         check(
-            3 * sum(raw[x] // 2 for x in edge) == 2 * n + 3 - 2 * zero - sum(single.values()),
+            3 * sum(raw[x] // 2 for x in edge)
+            == 2 * n + 3 - 2 * zero - sum(single.values()),
             "The projected component counts fail the single-triple identity.",
         )
         for x, y, k in permutations(edge):
             q_at[x, y] = single[k]
             check(
                 4 * common[x][y]
-                == raw[x] + raw[y] - raw[k] + 2 + 2 * (single[k] - single[x] - single[y]),
+                == raw[x]
+                + raw[y]
+                - raw[k]
+                + 2
+                + 2 * (single[k] - single[x] - single[y]),
                 "The common-neighbor identity on a shadow edge fails.",
             )
     z, q = F(zeros, n**3), F(singles, n**3)
@@ -460,11 +491,29 @@ def graph_checks(n, edges, samples):
         2 * z + q + F(3, 4) * var == (2 + F(3, n)) * p / 6 - F(3, 4) * p * p,
         "The summed single-root identity fails.",
     )
+    for c in range(n):
+        link = [set(triple) - {c} for triple in edges if c in triple]
+        for left, right in combinations(link, 2):
+            check(
+                sum(y in neighbors[x] for x in left for y in right) <= 1,
+                "Two completion edges have two covered cross-pairs.",
+            )
+        induced_twice = sum(len(neighbors[i] & neighbors[c]) for i in neighbors[c])
+        degree = len(link)
+        check(
+            induced_twice <= degree * degree + degree,
+            "The triangle count at a root exceeds the neighborhood bound.",
+        )
     # Each extra shadow triangle has exactly the three stated hyperedges
     # and six absent diagonals on the resulting six vertices.
     loose_triangles = 0
     for a, b, c in combinations(range(n), 3):
-        if b in neighbors[a] and c in neighbors[a] and c in neighbors[b] and third[a, b] != c:
+        if (
+            b in neighbors[a]
+            and c in neighbors[a]
+            and c in neighbors[b]
+            and third[a, b] != c
+        ):
             vertices = {a, b, c, third[a, b], third[b, c], third[c, a]}
             check(
                 len(vertices) == 6,
@@ -476,7 +525,8 @@ def graph_checks(n, edges, samples):
             )
             loose_triangles += 1
     check(
-        loose_triangles == sum(popcount(a | b | c) == 6 for a, b, c in combinations(es, 3)),
+        loose_triangles
+        == sum(popcount(a | b | c) == 6 for a, b, c in combinations(es, 3)),
         "The counts of extra shadow triangles and loose triangles disagree.",
     )
     r = [
@@ -573,180 +623,6 @@ def graph_checks(n, edges, samples):
         )
 
 
-def certificate():
-    def sqrt_interval(x):
-        scale = 10**24
-        m = isqrt(x.numerator * scale**2 // x.denominator)
-        lo, hi = F(m, scale), F(m + 1, scale)
-        check(
-            0 <= lo and lo * lo <= x < hi * hi,
-            "The integer square root does not bracket the requested radical.",
-        )
-        return lo, hi
-
-    # gamma = -2 + (4/3)*sqrt(3). Verify both coefficients of
-    # (3/2)*gamma^2 + 6*gamma - 2 in the basis (1,sqrt(3)).
-    a, b = F(-2), F(4, 3)
-    check(
-        F(3, 2) * (a * a + 3 * b * b) + 6 * a - 2 == 0,
-        "The rational coefficient of the quadratic identity for gamma is nonzero.",
-    )
-    check(
-        F(3, 2) * (2 * a * b) + 6 * b == 0,
-        "The radical coefficient of the quadratic identity for gamma is nonzero.",
-    )
-    gl, gu = (a + b * v for v in sqrt_interval(F(3)))
-    check(0 < gl < gu < F(1, 3), "The interval for gamma is outside its stated bounds.")
-
-    def root_sign(edge_density):
-        p = 6 * edge_density
-        lo, hi = sqrt_interval(1 - F(5, 6) * p)
-        dl, du = (1 + p / 2 - hi) / 2, (1 + p / 2 - lo) / 2
-        check(
-            dl > 0,
-            "The lower radical bound for the block weight is nonpositive at a root endpoint.",
-        )
-        return (3 * p + gl * dl) ** 2 - 4 * p, (3 * p + gu * du) ** 2 - 4 * p
-
-    low, high = F(67256054114484, 10**15), F(67256054114485, 10**15)
-    left_lo, left_hi = root_sign(low)
-    right_lo, right_hi = root_sign(high)
-    check(
-        left_hi < 0 < right_lo,
-        "The outward-rounded intervals do not isolate the positive root.",
-    )
-    scale = 10**15
-    check(
-        -9 < scale * left_lo <= scale * left_hi < -8
-        and 16 < scale * right_lo <= scale * right_hi < 17,
-        "The two rational sign certificates disagree with the printed enclosures.",
-    )
-    check(high < F(67256054115, 10**12), "The public decimal upper bound is too small.")
-    check(
-        F(403536324686, 10**12) <= 6 * low < 6 * high < F(403536324687, 10**12),
-        "The certified shadow coefficient disagrees with its printed digits.",
-    )
-    check(
-        25**2 * 6 < 64**2 and F(4, 3) * F(13, 2) / 3 < 3,
-        "The radical or square-difference bound in the explicit finite rate fails.",
-    )
-    check(
-        high < F(2, 27),
-        "The certified upper endpoint does not improve the previous coefficient.",
-    )
-    check(
-        F(9204326, 10**8) < 1 - high / F(2, 27) < 1 - low / F(2, 27) < F(9204328, 10**8),
-        "The relative improvement is outside the stated rational interval.",
-    )
-    check(
-        -5 + F(25, 4) * F(2, 3) == -F(5, 6),
-        "The coefficient of p in the second-moment estimate is incorrect.",
-    )
-    check(
-        F(25, 4) * F(1, 3) == F(25, 12),
-        "The coefficient of the diagonal correction is incorrect.",
-    )
-    # Remaining uses of squares/averaging, with exact rational checks.
-    values = (F(-1, 2), F(0), F(1, 4))
-    check(
-        all(v * v <= F(1, 4) for v in values),
-        "A single sampled score exceeds the second-moment bound.",
-    )
-    for weights in product(range(4), repeat=3):
-        total = sum(weights)
-        if total == 0:
-            continue
-        mu = sum(a * b for a, b in zip(values, weights)) / total
-        var = sum(b * (a - mu) ** 2 for a, b in zip(values, weights)) / total
-        pair_sos = sum(
-            a * b * (x - y) ** 2
-            for x, a in zip(values, weights)
-            for y, b in zip(values, weights)
-        ) / (2 * total**2)
-        check(
-            var == pair_sos and var <= F(1, 4),
-            "The variance identity or the one-sample variance bound fails.",
-        )
-        # The iid four-sample experiment checks all atoms, including repeated
-        # samples and all degenerate score distributions in this test set.
-        expectation_abs = expectation_sq = F(0)
-        for draws in product(range(3), repeat=4):
-            prob = F(1)
-            for i in draws:
-                prob *= F(weights[i], total)
-            error = sum(values[i] for i in draws) / 4 - mu
-            expectation_abs += prob * abs(error)
-            expectation_sq += prob * error**2
-        check(
-            expectation_sq == var / 4 and expectation_abs**2 <= expectation_sq,
-            "The four-draw variance or first-moment bound fails.",
-        )
-        check(
-            expectation_abs <= F(1, 4), "The four-draw mean absolute error exceeds one quarter."
-        )
-
-    # Universal variance certificate. In (sum t_i) sum t_i x_i^2 -
-    # (sum t_i x_i)^2 the coefficient of t_i^2 vanishes, and the
-    # coefficient of t_i*t_j is (x_i-x_j)^2 for arbitrary i != j.
-    def multiply_linear(u, v):
-        return (u[0] * v[0], u[0] * v[1] + u[1] * v[0], u[1] * v[1])
-
-    x, y = (F(1), F(0)), (F(0), F(1))
-    xx, yy, xy = multiply_linear(x, x), multiply_linear(y, y), multiply_linear(x, y)
-    mixed = tuple(i + j - 2 * k for i, j, k in zip(xx, yy, xy))
-    delta = tuple(i - j for i, j in zip(x, y))
-    check(
-        mixed == multiply_linear(delta, delta),
-        "The mixed coefficient in the variance identity fails.",
-    )
-    # Multipliers of p, p^2, p/n in 12*(2z+q+3V/4).
-    check(
-        (12 * F(1, 3), -12 * F(3, 4), 12 * F(1, 2)) == (4, -9, 6),
-        "The coefficients from the single-root identity fail to match.",
-    )
-    check(
-        (8 * F(3, 2), 8 * F(3), 8 * F(5, 4)) == (12, 24, 10),
-        "The coefficients from the weighted comparison fail to match.",
-    )
-    check(
-        [F(4, 5) / 6, F(4, 7) / 6, F(4, 9) / 6] == [F(2, 15), F(2, 21), F(2, 27)],
-        "The published shadow thresholds do not give the stated edge coefficients.",
-    )
-    check(
-        all(l - 1 <= F(2 * l, 3) for l in (1, 2, 3)),
-        "An allowed alternating path violates the two-link inequality.",
-    )
-    # Positive-density numerical feasibility of the scalar relaxation.
-    p, D, z = F(1, 3), F(1, 5), F(1, 72)
-    check(
-        2 * z == p / 3 - F(3, 4) * p * p and p * D / 4 <= 3 * z,
-        "The positive scalar example violates the budget or the weighted comparison.",
-    )
-    check(
-        (1 + p / 2 - 2 * D) ** 2 <= 1 - F(5, 6) * p,
-        "The positive scalar example violates the radical lower bound for D.",
-    )
-    check(
-        0 <= D <= 3 * p / 2 and (3 * p + gu * D) ** 2 <= 2 * p * D + 9 * p * p <= 4 * p,
-        "The scalar obstruction fails the final quadratic constraint.",
-    )
-    atoms = [(F(0), F(9, 20)), (F(1, 3), F(1, 10)), (F(2, 3), F(9, 20))]
-    check(sum(m for _, m in atoms) == 1, "The scalar example is not a probability law.")
-    check(
-        sum(m * u for u, m in atoms) == p,
-        "The density distribution of the scalar example has the wrong mean.",
-    )
-    check(
-        sum(m * u * u for u, m in atoms) == F(19, 90) <= 2 * p / 3,
-        "The density distribution of the scalar example has the wrong second moment.",
-    )
-    check(
-        sum(m * min(3 * u / 2, 1 - u) for u, m in atoms) == D,
-        "The density distribution of the scalar example has the wrong total weight.",
-    )
-    print("Rational coefficient and sum-of-squares checks passed.")
-
-
 # Fixed larger witnesses, in the vertex alphabet used in the appendix.
 INTERVAL_EXAMPLES = {
     21: (
@@ -776,19 +652,7 @@ INTERVAL_EXAMPLES = {
 }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--catalog",
-        action="store_true",
-        help="print each forbidden type and its labelled orbit size",
-    )
-    args = parser.parse_args()
-    orbit_check(args.catalog)
-    certificate()
-    examples = small_extrema()
-    finite_upper_bounds(examples)
-    rs = designs()
+def sharp_linearization_checks():
     compact = masks([(0, 1, 2), (0, 1, 3), (0, 2, 3)])
     check(
         free(compact) and len(linearize(4, compact)) == 1,
@@ -800,7 +664,9 @@ def main():
     )
     for n in range(5, 41):
         full, rem = divmod(n, 5)
-        triples = [(5 * j, 5 * j + 1, 5 * j + i) for j in range(full) for i in (2, 3, 4)]
+        triples = [
+            (5 * j, 5 * j + 1, 5 * j + i) for j in range(full) for i in (2, 3, 4)
+        ]
         if rem == 4:
             triples.extend((5 * full, 5 * full + 1, 5 * full + i) for i in (2, 3))
         sharp = masks(triples)
@@ -808,8 +674,724 @@ def main():
             free(sharp) and len(sharp) - len(linearize(n, sharp)) == deletion_bound(n),
             "A sharp deletion example fails to attain the prescribed bound.",
         )
-    systems = [(n, family) for n, family in examples.items()]
-    systems += [(33, rs), (8, []), (13, [(0, 1, 2), (0, 1, 3), (4, 5, 6)])]
+        if rem == 0:
+            check(
+                3 * len(linearize(n, sharp)) == len(sharp),
+                "The five-point blocks fail to attain the one-third factor.",
+            )
+    print("Sharp additive and multiplicative linearization examples passed.")
+
+
+def shadow(n, edges):
+    neighbors = [set() for _ in range(n)]
+    partner = [{} for _ in range(n)]
+    for edge in edges:
+        for a, b, c in permutations(edge):
+            check(b not in partner[a], "repeated pair in linear input")
+            neighbors[a].add(b)
+            partner[a][b] = c
+    return neighbors, partner
+
+
+def reciprocal_count(partner, neighbors):
+    bad = 0
+    for mates in partner:
+        for i, j in mates.items():
+            for u, v in mates.items():
+                if u != i and u != j and v in neighbors[i] and j in neighbors[u]:
+                    bad += 1
+    return bad
+
+
+def partition_energy(n, neighbors):
+    coarse = [(v in neighbors[0], v % 2) for v in range(n)]
+    fine = [(coarse[v], v in neighbors[n - 1], v % 3) for v in range(n)]
+
+    def means(labels):
+        sizes = Counter(labels)
+        totals = Counter((labels[x], labels[y]) for x in range(n) for y in neighbors[x])
+        return {
+            (a, b): F(totals[a, b], sizes[a] * sizes[b])
+            for a, b in product(sizes, repeat=2)
+        }
+
+    coarse_mean, fine_mean = means(coarse), means(fine)
+    sizes = Counter(fine)
+    gain = change_sq = change_abs = witness = excess = high = retained = squares = F(0)
+    theta = F(1, 1024)
+    for (a, b), fine_value in fine_mean.items():
+        weight = F(sizes[a] * sizes[b], n * n)
+        coarse_value = coarse_mean[a[0], b[0]]
+        delta = fine_value - coarse_value
+        gain += weight * (fine_value**2 - coarse_value**2)
+        change_sq += weight * delta**2
+        change_abs += weight * abs(delta)
+        if a[2] == 0 and b[1]:
+            witness += weight * delta
+        excess += weight * max(coarse_value - F(1, 2), 0)
+    coarse_sizes = Counter(coarse)
+    for a, size in coarse_sizes.items():
+        beta = F(
+            sum(
+                t
+                for b, t in coarse_sizes.items()
+                if coarse_mean[a, b] > F(1, 2) + theta
+            ),
+            n,
+        )
+        mass = F(size, n)
+        high += mass * beta
+        if mass >= theta / len(coarse_sizes):
+            retained += mass * beta
+            squares += mass * beta * beta
+    check(
+        gain == change_sq and gain >= change_abs**2 and gain >= witness**2,
+        "nested partition energy and discrepancy",
+    )
+    check(
+        excess <= theta + high / 2
+        and retained >= high - theta
+        and squares >= retained**2,
+        "retained density rectangles",
+    )
+
+
+def rectangle_checks(n, neighbors, partner, bad):
+    # Weights are integer multiples of 1/4, allowing split vertex atoms.
+    # All sums here are unnormalized. U is measured in units of 1/4 as well.
+    test_sets = [
+        ([4] * n, [4] * n),
+        ([4 * (i % 2 == 0) for i in range(n)], [4 * (j % 3 != 0) for j in range(n)]),
+        ([(3 * i + 1) % 5 for i in range(n)], [(2 * j + 3) % 5 for j in range(n)]),
+    ]
+    for left, right in test_sets:
+        cells = [[left[i] * right[j] for j in range(n)] for i in range(n)]
+        covered = [[0] * n for _ in range(n)]
+        sizes, cross = [], 0
+        for mates in partner:
+            weights = {i: cells[i][j] for i, j in mates.items() if cells[i][j]}
+            size = sum(weights.values())
+            sizes.append(size)
+            inner = diagonals = faults = 0
+            for i, wi in weights.items():
+                for u, wu in weights.items():
+                    j, v = mates[i], mates[u]
+                    term = wi * wu
+                    covered[i][v] += term
+                    inner += term * (v in neighbors[i])
+                    if u in (i, j):
+                        diagonals += term
+                    elif v in neighbors[i] and j in neighbors[u]:
+                        faults += term
+            check(2 * inner <= size**2 + diagonals + faults, "paired cross entries")
+            check(diagonals <= 32 * size, "two orientations of the same edge")
+            cross += 2 * inner - size**2
+        mass = sum(cells[i][j] for i in range(n) for j in neighbors[i])
+        check(mass == sum(sizes), "rectangle mass from proper colors")
+        check(mass**2 <= n * sum(x * x for x in sizes), "rectangle Jensen")
+        check(cross <= 32 * mass + 256 * bad, "reciprocal and diagonal error")
+        for i, j in product(range(n), repeat=2):
+            check(covered[i][j] <= 4 * sum(left) * cells[i][j], "color overlap")
+        # Direct finite form, with the actual signed cut-error sum in place
+        # of its uniform cut norm upper bound. U need not be a shadow.
+        d4 = 3
+        deficit = signed_error = 0
+        for i, j in product(range(n), repeat=2):
+            u4 = (i + j) % 5
+            deficit += max(d4 - u4, 0) * cells[i][j]
+            signed_error += (u4 - 4 * (j in neighbors[i])) * covered[i][j]
+        check(
+            (d4 - 2) * mass**2
+            <= n * (4 * sum(left) * deficit + signed_error + 64 * mass + 512 * bad),
+            "rectangle transfer",
+        )
+
+
+def local_checks(n, edges, neighbors, partner):
+    p = F(6 * len(edges), n * n)
+    h = [F(len(ns), n) for ns in neighbors]
+    h2 = sum(x * x for x in h) / n
+    common = [[len(a & b) for b in neighbors] for a in neighbors]
+    triangle = F(sum(common[i][j] for i in range(n) for j in neighbors[i]), n**3)
+    singles_total = signed_q = 0
+    for e in edges:
+        root = set(e)
+        q = {}
+        for i in e:
+            q[i] = sum(
+                1
+                for f in edges
+                if set(f) & root == {i}
+                and all(len(neighbors[v] & root) == 1 for v in set(f) - {i})
+            )
+        singles_total += sum(q.values())
+        alpha = {(i, j): F(1 + (i + j) % 5, 5) for i, j in permutations(e, 2)}
+        weighted_pairs = weighted_roots = 0
+        for i, j, k in permutations(e):
+            b = (h[i] + h[j]) / 4 - F(common[i][j], n)
+            check(b == h[k] / 4 + F(q[i] + q[j] - q[k] - 1, 2 * n), "signed edge count")
+            weighted_pairs += alpha[i, j] * (2 * n * (b - h[k] / 4) + 1)
+            weighted_roots += q[k] * (alpha[i, k] + alpha[j, k] - alpha[i, j])
+            check(
+                4 * common[i][j] <= len(neighbors[i]) + len(neighbors[j]),
+                "edge two-link bound",
+            )
+            signed_q += q[i] + q[j] - q[k]
+            centers = (neighbors[i] & neighbors[j]) - {k}
+            endpoints = set()
+            for c in centers:
+                y, z = partner[j][c], partner[i][c]
+                check(
+                    neighbors[y] & root == {j} and neighbors[z] & root == {i},
+                    "forced endpoints of a centered path",
+                )
+                check(
+                    z not in neighbors[y] and not ({y, z} & endpoints),
+                    "matched missing pair per center",
+                )
+                endpoints.update([y, z])
+        check(weighted_pairs == weighted_roots, "three distinct pair weights")
+    check(signed_q == 2 * singles_total, "unweighted q bonus")
+    check(
+        triangle == h2 / 4 + p / (2 * n) - F(singles_total, n**3), "triangle identity"
+    )
+    for x, y in product(range(n), repeat=2):
+        if y in neighbors[x]:
+            continue
+        delta = 0
+        for a, b in [(x, y), (y, x)]:
+            for e in edges:
+                if a in e:
+                    hits = len((set(e) - {a}) & neighbors[b])
+                    delta += int(hits == 0) - int(hits == 2)
+        check(
+            2 * n * ((h[x] + h[y]) / 4 - F(common[x][y], n)) == delta,
+            "exact missing-pair count",
+        )
+    # The cut-limit ceiling is asymptotic. Test Goodman's identity on a
+    # bounded kernel U=A/2; equality/near-extremal kernels are checked below.
+    slack = sum(
+        len((set(range(n)) - neighbors[i]) - neighbors[j])
+        for i in range(n)
+        for j in neighbors[i]
+    )
+    check(triangle - 2 * h2 + p == F(slack, n**3), "weighted Goodman identity")
+    fourth_walks = sum(common[i][j] ** 2 for i, j in product(range(n), repeat=2))
+    check(
+        fourth_walks
+        == sum(
+            common[i][j] for v in range(n) for i in neighbors[v] for j in neighbors[v]
+        ),
+        "four-cycle trace",
+    )
+
+
+def free_k(k, edges):
+    return all(popcount(union(s)) > k + 3 for s in combinations(edges, k))
+
+
+def union(items):
+    total = 0
+    for item in items:
+        total |= item
+    return total
+
+
+def projected_components(n, edges, e):
+    # Parallel projected edges retain distinct hyperedge labels.
+    incidence = defaultdict(list)
+    for f in edges:
+        if popcount(f & e) == 1:
+            for x in range(n):
+                if (f & ~e) >> x & 1:
+                    incidence[x].append(f)
+    unseen = {x for x in range(n) if not (e >> x & 1)}
+    while unseen:
+        start = unseen.pop()
+        points, labels = {start}, set()
+        stack = [start]
+        while stack:
+            for f in incidence[stack.pop()]:
+                if f in labels:
+                    continue
+                labels.add(f)
+                for v in range(n):
+                    if (f & ~e) >> v & 1 and v in unseen:
+                        unseen.remove(v)
+                        points.add(v)
+                        stack.append(v)
+        yield frozenset(points), frozenset(labels)
+
+
+def flag_closure(edges, root, vertex):
+    """Close a root and an outside vertex under completing any covered pair."""
+    reached = root | (1 << vertex)
+    while True:
+        enlarged = reached | union(f for f in edges if popcount(f & reached) >= 2)
+        if enlarged == reached:
+            return reached
+        reached = enlarged
+
+
+def rooted_checks(n, family, k, check_freeness=True):
+    edges = masks(family)
+    if check_freeness:
+        check(free_k(k, edges), "The input contains a forbidden k-edge family.")
+    r = k - 1
+    small = cyclic = full = nonperfect = projected = simple_count = 0
+    flag_owner = {}
+    full_roots = defaultdict(set)
+    charged = Counter()
+    good_fours = Counter()
+    degree = [sum((e >> x) & 1 for e in edges) for x in range(n)]
+    deficient = set()
+    for e in edges:
+        cyclic_edges = 0
+        at_root = 0
+        for points, labels in projected_components(n, edges, e):
+            v, t = len(points), len(labels)
+            check(t <= r - 1 and v <= t + 1, "connected projection size")
+            at_root += t
+            if v <= t:
+                cyclic += v
+                cyclic_edges += t
+            elif v < r:
+                small += v
+            if v <= t or v < r:
+                deficient.update((e, x) for x in points)
+                continue
+            full += 1
+            cluster = labels | {e}
+            full_roots[cluster].add(e)
+            support = union(cluster)
+            check(popcount(support) == r + 3 and len(cluster) == r, "full rooted tree")
+            check(
+                all(f in cluster or popcount(f & support) <= 1 for f in edges),
+                "sealed full configuration",
+            )
+            poor_roots = [
+                f for f in cluster if any(popcount(f & g) != 1 for g in cluster - {f})
+            ]
+            if not poor_roots:
+                check(k < 6, "intersecting linear configuration on r+3 points")
+                if k == 5:
+                    degrees = [sum((g >> x) & 1 for g in cluster) for x in range(n)]
+                    check(degrees.count(3) == 1, "sail apex")
+                    per_point = [sum((g >> x) & 1 for g in labels) for x in points]
+                    apex = degrees.index(3)
+                    expected = [1, 1, 2, 2] if e & (1 << apex) else [1, 1, 1, 3]
+                    check(sorted(per_point) == expected, "star or path at a sail root")
+                    good_fours[tuple(sorted(cluster))] += sum(
+                        comb(i, 2) for i in per_point
+                    )
+                continue
+            nonperfect += 1
+            check(len(poor_roots) >= 2, "two incompatible roots")
+            for f in poor_roots:
+                for x in range(n):
+                    if not ((e & ~f) >> x & 1):
+                        continue
+                    key = (f, x)
+                    if key in flag_owner:
+                        check(
+                            flag_owner[key] == cluster,
+                            "unique closure charged at a flag",
+                        )
+                    else:
+                        check(
+                            flag_closure(edges, f, x) == support,
+                            "closure reconstruction",
+                        )
+                        flag_owner[key] = cluster
+                    charged[key] += 1
+        projected += at_root
+        check(cyclic_edges <= r - 1, "cyclic component budget")
+        incidence_count = sum(degree[x] - 1 for x in range(n) if (e >> x) & 1)
+        check(
+            0 <= incidence_count - at_root <= 6 * (k - 2), "nonlinear root correction"
+        )
+        simple_count += incidence_count
+    check(set(charged) <= deficient, "charges land outside full trees")
+    check(max(charged.values(), default=0) <= 3, "at most three charges per flag")
+    check(
+        4 * nonperfect <= sum(charged.values()) <= 3 * (small + cyclic),
+        "global re-rooting charge",
+    )
+    check(
+        r * full + small + cyclic == (n - 3) * len(edges), "coverage of the root flags"
+    )
+    check(cyclic <= (r - 1) * len(edges), "cyclic vertices")
+    check(
+        simple_count == sum(d * d for d in degree) - 3 * len(edges), "degree summation"
+    )
+    check(
+        all(total == 9 for total in good_fours.values()), "four re-rootings of a sail"
+    )
+    check(
+        projected
+        <= F(r - 1, r) * ((n - 3) * len(edges) - cyclic)
+        - F(small, r * (r - 1))
+        + (r - 1) * len(edges),
+        "forest deficit",
+    )
+    if k >= 6:
+        check(full == nonperfect, "absence of perfect full trees")
+        seen_flags = set()
+        for cluster, roots in full_roots.items():
+            u = len(roots)
+            check(1 <= u <= 3, "at most three full roots")
+            for f in cluster - roots:
+                xs = union(roots) & ~f
+                check(
+                    popcount(xs) >= u + 1,
+                    "distinct initiating vertices at a nonfull root",
+                )
+                for x in range(n):
+                    if not (xs >> x & 1):
+                        continue
+                    key = (f, x)
+                    check(
+                        key in deficient and key not in seen_flags,
+                        "disjoint closure flags",
+                    )
+                    check(
+                        flag_closure(edges, f, x) == union(cluster),
+                        "A generating flag fails to recover its full family.",
+                    )
+                    seen_flags.add(key)
+            check(3 * (r - u) * (u + 1) >= 4 * (r - 3) * u, "local flag ratio")
+        check(3 * len(seen_flags) >= 4 * (r - 3) * full, "distinct nonfull flags")
+        check(
+            (7 * r - 12) * (small + cyclic) >= 4 * (r - 3) * (n - 3) * len(edges),
+            "higher-k improvement",
+        )
+    if k == 5 and linear(edges):
+        ns, partners = shadow(n, family)
+        bad = reciprocal_count(partners, ns)
+        # Each reciprocal is witnessed by a full nonperfect tree or Pasch
+        # component at its first edge. At most 12 orientations per component.
+        check(
+            bad <= 12 * (nonperfect + cyclic), "opposite-pair exceptions for five edges"
+        )
+        check(
+            small + cyclic + r * nonperfect <= 4 * (small + cyclic),
+            "flags outside sail components",
+        )
+        check(
+            (n - 3) * len(edges) - 16 * len(good_fours)
+            == small + cyclic + 4 * nonperfect,
+            "exact coverage by sail flags",
+        )
+        degree_pairs = sum(
+            comb(len(ns[v] & set(e)), 2) for e in family for v in range(n) if v not in e
+        )
+        tri_numer = sum(len(ns[i] & ns[j]) for i in range(n) for j in ns[i])
+        check(
+            tri_numer == 6 * len(edges) + 2 * degree_pairs,
+            "triangle flags at five edges",
+        )
+        check(
+            0
+            <= degree_pairs - 9 * len(good_fours)
+            <= 3 * (small + cyclic + r * nonperfect),
+            "sail triangle residual",
+        )
+    return full, nonperfect, len(good_fours)
+
+
+def has_forbidden(k, edges, required=0):
+    """Find k edges on at most k+3 vertices, optionally with one edge preselected."""
+
+    def extend(start, need, support):
+        if need == 0:
+            return True
+        for i in range(start, len(edges) - need + 1):
+            enlarged = support | edges[i]
+            if popcount(enlarged) <= k + 3 and extend(i + 1, need - 1, enlarged):
+                return True
+        return False
+
+    return extend(0, k - int(bool(required)), required)
+
+
+def free_subsystem(n, family, k):
+    kept = []
+    for f in masks(family):
+        if not has_forbidden(k, kept, f):
+            kept.append(f)
+    check(
+        not has_forbidden(k, kept), "forbidden configuration in the selected subsystem"
+    )
+    return tuple_edges(n, kept)
+
+
+def diamond_checks(n, family):
+    edges = masks(family)
+    unused = set(edges)
+    diamonds = []
+    for a, b in combinations(edges, 2):
+        if a in unused and b in unused and popcount(a & b) == 2:
+            unused.difference_update([a, b])
+            diamonds.append((a | b, a, b))
+    check(linear(unused), "maximal disjoint diamond collection")
+    pairs = Counter()
+    selected = []
+    for block, a, b in diamonds:
+        for i, j in combinations(range(n), 2):
+            if block >> i & block >> j & 1:
+                pairs[i, j] += 1
+        if all(popcount(block & other) <= 1 for other, _, _ in selected):
+            selected.append((block, a, b))
+    check(
+        max(pairs.values(), default=0) <= 2, "diamond support pair occurs at most twice"
+    )
+    check(len(diamonds) <= 7 * len(selected), "linear four-block extraction")
+    check(
+        all(
+            popcount(a | b | c) > 6
+            for a, b, c in combinations([a for _, a, _ in selected], 3)
+        ),
+        "triangle-removal input has no loose triangle",
+    )
+    return len(diamonds)
+
+
+def weighted_graphon(atoms, matrix):
+    n = len(atoms)
+    check(sum(atoms) == 1 and all(v >= 0 for v in atoms), "graphon weights")
+    check(
+        all(
+            0 <= matrix[i][j] <= F(1, 2) and matrix[i][j] == matrix[j][i]
+            for i, j in product(range(n), repeat=2)
+        ),
+        "half-bounded graphon",
+    )
+    h = [sum(w * u for w, u in zip(atoms, row)) for row in matrix]
+    p = sum(w * x for w, x in zip(atoms, h))
+    h2 = sum(w * x * x for w, x in zip(atoms, h))
+    t = slack = 0
+    for i, j, k in product(range(n), repeat=3):
+        weight = atoms[i] * atoms[j] * atoms[k] * matrix[i][j]
+        a, b = matrix[i][k], matrix[j][k]
+        t += weight * a * b
+        slack += weight * (F(1, 2) - a) * (F(1, 2) - b)
+    check(t - h2 + p / 4 == slack >= 0, "scaled Goodman inequality")
+    check(h2 >= p * p, "degree convexity")
+    for j in (2, 3, 4):
+        moment = sum(
+            atoms[x] * atoms[y] * matrix[x][y] ** j
+            for x, y in product(range(n), repeat=2)
+        )
+        check(moment <= p / 2 ** (j - 1), "block kernel moment")
+    return p, h2, t
+
+
+def three_atom_equality_check():
+    """Exhaust kernels on three equal atoms with entries 0, 1/4 or 1/2."""
+    maximizers = []
+    pairs = [(i, j) for i in range(3) for j in range(i, 3)]
+    for entries in product(range(3), repeat=len(pairs)):
+        matrix = [[0] * 3 for _ in range(3)]
+        for (i, j), value in zip(pairs, entries, strict=True):
+            matrix[i][j] = matrix[j][i] = value
+        row_sums = [sum(row) for row in matrix]
+        if sum(row_sums) != 12:  # integral of W = 12 / (4 * 9)
+            continue
+        triangles = sum(
+            matrix[i][j] * matrix[j][k] * matrix[k][i]
+            for i, j, k in product(range(3), repeat=3)
+        )
+        # Both t(W) and the upper bound (integral of h^2)/4 have denominator 12^3.
+        if triangles <= sum(s * s for s in row_sums):
+            maximizers.append(matrix)
+    check(
+        maximizers == [[[0, 2, 2], [2, 0, 2], [2, 2, 0]]],
+        "The three-atom equality test gives an unexpected kernel.",
+    )
+
+
+def certificates():
+    b = F(1, 2)
+    three_atom_equality_check()
+    three = [[b * int(i != j) for j in range(3)] for i in range(3)]
+    check(
+        weighted_graphon([F(1, 3)] * 3, three) == (F(1, 3), F(1, 9), F(1, 36)),
+        "tripartite equality in the analytic relaxation",
+    )
+    check(
+        weighted_graphon([F(1)], [[b]]) == (b, b * b, b**3), "constant five-edge limit"
+    )
+    rng = Random(523)
+    for _ in range(100):
+        atoms = [rng.randrange(1, 9) for i in range(4)]
+        weights = [F(a, sum(atoms)) for a in atoms]
+        mat = [[F(0)] * 4 for i in atoms]
+        for i in range(4):
+            for j in range(i + 1):
+                mat[i][j] = mat[j][i] = F(rng.randrange(9), 16)
+        weighted_graphon(weights, mat)
+    a = F(2, 5)
+    for p in [F(i, 90) for i in range(61)] + [F(1, 3)]:
+        M = 2 * p / 3
+        s2 = M - 2 * a * p + a * a
+        check(
+            (p - a) ** 2 <= s2 <= min(a, 1 - a) ** 2, "two-moment extremizers in [0,1]"
+        )
+    for M in [F(2, 9), F(19, 90)]:
+        p = F(1, 3)
+        s2 = M - 2 * a * p + a * a
+        scale = 10**14
+        low = isqrt(s2.numerator * scale**2 // s2.denominator)
+        lo, hi = F(low, scale), F(low + 1, scale)
+        check(
+            lo * lo <= s2 < hi * hi and (p - a) ** 2 <= s2,
+            "two-atom radical certificate",
+        )
+        lower, upper = ((1 + p / 2 - F(5, 2) * u) / 2 for u in (hi, lo))
+        expected = F(158415, 10**6) if M == F(2, 9) else F(179360, 10**6)
+        check(expected < lower <= upper < expected + F(1, 10**6), "sharp moment value")
+    for s in (F(1, 4), F(1, 3), F(2, 5)):
+        for u in [F(i, 90) for i in range(91)] + [a - s, a + s]:
+            dual = ((u - a) ** 2 + s * s) / (2 * s)
+            check(
+                dual - abs(u - a) == (abs(u - a) - s) ** 2 / (2 * s),
+                "quadratic dual identity",
+            )
+            check(
+                (1 + u / 2 - F(5, 2) * dual) / 2 <= min(3 * u / 2, 1 - u),
+                "quadratic minorant",
+            )
+    check(F(1, 18) / F(2, 27) == F(3, 4), "comparison for k=4")
+    for r in range(5, 151):
+        gs = F(r - 1, 9 * r)
+        improved = gs - F(4 * (r - 3), 9 * r * (r - 1) * (7 * r - 12))
+        per_tree = min(F((r - u) * (u + 1), u) for u in (1, 2, 3))
+        deficit = per_tree / (r + per_tree)
+        check(
+            improved == (F(r - 1, r) - deficit / (r * (r - 1))) / 9,
+            "The charge on nonfull flags gives a different coefficient.",
+        )
+        check(0 < improved < gs < F(2, 15), "higher-k comparison")
+        if r == 5:
+            check(improved == F(2, 23), "six-edge constant")
+        else:
+            check(
+                comb(r, 2) > F(3, 2) * (2 * r - 3), "intersecting triples obstruction"
+            )
+    check(F(3, 16) * b == F(3, 32) < b**3, "sail triangle contradiction")
+    theta = F(1, 2**10)
+    eta = theta**3 / 16
+    check(eta**-2 == 2**68 and 256 * theta**-8 == 2**88, "multilevel energy budget")
+    for K in [1, 4, 16, 257, 2**12]:
+        g = theta**4 / (16 * K * K)
+        eps = theta**4 / (512 * K * K)
+        check(
+            g**-2 == 2**88 * K**4 and eps == F(1, 2**49 * K * K), "symbolic recurrence"
+        )
+        check(
+            F(27, 4) * eps <= g and F(1, 8) - (F(3, 32) + 36 * eps) > F(1, 64),
+            "reciprocal budget and triangle cut discrepancy",
+        )
+        check(
+            F(1, 256) - eps > 2 * theta and F(1, 64) / 3 > F(1, 256),
+            "initial coarse partition",
+        )
+        check(
+            eta + (g + F(27, 4) * eps) * K * K / theta
+            <= 3 * theta**3 / 16
+            < theta**3 / 4,
+            "five-edge quantitative contradiction",
+        )
+    check(
+        F(4, 7) / 6 == F(2, 21) and F(1, 2) / 6 == F(1, 12), "literature normalization"
+    )
+    p, D, z = F(2, 5), F(1, 5), F(1, 150)
+    atoms = [F(2, 25), F(18, 25)]
+    check(
+        sum(atoms) / 2 == p and sum(u * u for u in atoms) / 2 <= 2 * p / 3,
+        "two-point moment constraints",
+    )
+    check(
+        sum(min(3 * u / 2, 1 - u) for u in atoms) / 2 == D, "two-point tent expectation"
+    )
+    check(
+        2 * z == p / 3 - 3 * p * p / 4 and p * D / 4 == 3 * z and 0 <= D <= 3 * p / 2,
+        "scalar feasibility at density 2/5",
+    )
+    p = F(1, 3)
+    check(
+        2 * F(1, 72) == p / 3 - 3 * p * p / 4 and p * F(1, 5) / 4 <= 3 * F(1, 72),
+        "scalar feasibility at density 1/3",
+    )
+    three_point_law = [(F(0), F(9, 20)), (F(1, 3), F(1, 10)), (F(2, 3), F(9, 20))]
+    check(
+        sum(u * w for u, w in three_point_law) == p
+        and sum(u * u * w for u, w in three_point_law) == F(19, 90)
+        and sum(w * min(3 * u / 2, 1 - u) for u, w in three_point_law) == F(1, 5),
+        "three-point tent moments",
+    )
+    for j in (2, 3, 4):
+        for u in [F(i, 90) for i in range(91)]:
+            check(
+                u**j <= F(1, 2) ** (j - 1) * u + j * max(u - F(1, 2), 0),
+                "fixed-block moment transfer",
+            )
+    print("Scalar extremizers, constants, and 102 bounded graphons passed.")
+
+
+def full_tree_templates():
+    trees = [
+        [(0, 1), (1, 2), (2, 3), (3, 4)],
+        [(0, 1), (0, 2), (0, 3), (0, 4)],
+        [(0, 1), (0, 2), (0, 3), (3, 4)],
+    ]
+    ratios = []
+    # Every tree on five points is a path, a star, or the degree-three tree.
+    for tree in trees:
+        for colors in product(range(3), repeat=4):
+            family = [(0, 1, 2)] + [
+                (c, a + 3, b + 3) for c, (a, b) in zip(colors, tree)
+            ]
+            rooted_checks(8, family, 6)
+            es = masks(family)
+            full_flags = set()
+            deficient_generators = set()
+            for e in es:
+                for pts, labels in projected_components(8, es, e):
+                    for x in pts:
+                        support = flag_closure(es, e, x)
+                        if popcount(support) == 8:
+                            if len(pts) == 5 and len(labels) == 4:
+                                full_flags.add((e, x))
+                            else:
+                                deficient_generators.add((e, x))
+            ratios.append(F(len(deficient_generators), len(full_flags)))
+            if tree == trees[0] and colors == (0, 1, 0, 1):
+                expected_roots = set(masks([(0, 1, 2), (1, 4, 5), (0, 5, 6)]))
+                expected_flags = {(mask((0, 3, 4)), x) for x in (1, 2, 5, 6)}
+                expected_flags.update((mask((1, 6, 7)), x) for x in (0, 2, 4, 5))
+                check(
+                    {e for e, x in full_flags} == expected_roots
+                    and len(full_flags) == 15,
+                    "The eight-point example has different full roots or full flags.",
+                )
+                check(
+                    deficient_generators == expected_flags,
+                    "The eight-point example has different generating flags.",
+                )
+    check(
+        len(ratios) == 243 and min(ratios) == F(8, 15),
+        "exact full-tree flag ratio for k=6",
+    )
+    print("All 243 rooted six-edge-problem tree templates passed.")
+
+
+def examples():
+    base = small_extrema()
+    finite_upper_bounds(base)
+    rs = designs()
+    families = list(base.items())
+    families += [(33, rs), (8, []), (13, [(0, 1, 2), (0, 1, 3), (4, 5, 6)])]
     seventeen = [
         (0, 1, 4),
         (0, 3, 13),
@@ -834,49 +1416,173 @@ def main():
         (11, 13, 16),
     ]
     eighteen = seventeen + [(0, 7, 17), (9, 16, 17)]
-    systems.extend([(17, seventeen), (18, eighteen)])
-    fixed = {16: examples[15], 17: seventeen, 18: eighteen}
+    families += [(17, seventeen), (18, eighteen)]
+    originals = []
+    for n in range(7, 26):
+        for lin in (False, True):
+            es = greedy(n, lin, 7400 + 2 * n + lin)
+            check(free(es) and (not lin or linear(es)), "Inadmissible greedy family.")
+            originals.append((n, tuple_edges(n, es)))
+            families.append((n, tuple_edges(n, linearize(n, es))))
+        if n >= 13:
+            families.append(
+                (n, [tuple(sorted((i, (i + 1) % n, (i + 4) % n))) for i in range(n)])
+            )
+
+    fixed = {16: base[15], 17: seventeen, 18: eighteen}
     fixed[19] = fixed[20] = fixed[18]
     for n, words in INTERVAL_EXAMPLES.items():
         fixed[n] = [tuple(int(char, 36) for char in word) for word in words.split()]
-    lower_endpoints = [18, 21, 23, 23, 23, 24, 26, 28, 31, 34]
-    for n, endpoint in zip(range(16, 26), lower_endpoints, strict=True):
-        family = fixed[n]
-        check(len(family) == endpoint, f"The printed witness on {n} points has the wrong size.")
+    sizes = [18, 21, 23, 23, 23, 24, 26, 28, 31, 34]
+    for n, endpoint in zip(range(16, 26), sizes, strict=True):
+        witness = fixed[n]
+        check(len(witness) == endpoint, f"Incorrect size of the witness on {n} points.")
         check(
-            all(len(e) == len(set(e)) == 3 and 0 <= min(e) <= max(e) < n for e in family),
-            f"The printed witness on {n} points contains an invalid triple.",
+            all(len(set(e)) == 3 and 0 <= min(e) <= max(e) < n for e in witness),
+            f"Invalid vertex in the witness on {n} points.",
         )
         check(
-            linear(masks(family)) and free(masks(family)),
-            f"The printed witness on {n} points fails a pair or four-edge test.",
+            linear(masks(witness)) and free(masks(witness)),
+            f"The witness on {n} points fails the linearity or four-edge condition.",
         )
-    systems.extend((n, fixed[n]) for n in INTERVAL_EXAMPLES)
-    for n in range(7, 26):
-        for require_linear in (False, True):
-            es = greedy(n, require_linear, 7400 + 2 * n + require_linear)
-            check(
-                free(es) and (not require_linear or linear(es)),
-                "A greedy test family fails its required configuration checks.",
-            )
-            systems.append((n, tuple_edges(n, linearize(n, es))))
-        if n >= 13:
-            cyclic = [tuple(sorted((i, (i + 1) % n, (i + 4) % n))) for i in range(n)]
-            systems.append((n, cyclic))
-    for n, family in systems:
-        es = masks(family)
-        if not linear(es):
-            check(free(es), "A nonlinear test family contains a forbidden configuration.")
-            family = tuple_edges(n, linearize(n, es))
-        graph_checks(n, family, [(0,), (0, 1, 0, n - 1), tuple(range(n))])
-    lower = [
-        max(len(f) for v, f in systems if v <= n and linear(masks(f))) for n in range(16, 26)
+    families.extend((n, fixed[n]) for n in INTERVAL_EXAMPLES)
+
+    cross = [(0, 1, 2), (1, 3, 4), (0, 3, 5), (1, 6, 7), (0, 6, 8), (4, 6, 9)]
+    check(free(masks(cross)), "cross-center witness")
+    two_paths = [
+        (0, 2, 3),
+        (1, 3, 4),
+        (0, 4, 5),
+        (0, 6, 7),
+        (1, 7, 8),
+        (0, 8, 9),
+        (2, 6, 10),
     ]
+    check(free(masks(two_paths)), "cross-edge between two three-edge paths")
+    families.extend([(10, cross), (11, two_paths)])
+    for size in (5, 7, 9, 11):
+        for steps in [(0,), (0, 1), (0, 1, 3)]:
+            if size == 5 and len(steps) == 3:
+                continue
+            fam = cayley(size, steps)
+            check(free(masks(fam)), "finite progression-free family")
+            families.append((3 * size, fam))
+    rs_neighbors, _ = shadow(33, rs)
     check(
-        all(a >= b for a, b in zip(lower, lower_endpoints, strict=True)),
-        "A certified lower endpoint exceeds the size of every available witness.",
+        F(sum(11 <= y < 22 for x in range(11) for y in rs_neighbors[x]), 121)
+        == F(4, 11)
+        and F(6 * len(rs), 33**2) == F(8, 33)
+        and all(max(e) >= 22 for e in rs),
+        "dense pair with every completion outside",
     )
-    print("Local and partition identities checked on", len(systems), "finite systems.")
+    # Include free subsystems of the two rejected Steiner parents.
+    fano = sorted(
+        {
+            tuple(sorted((x - 1, y - 1, (x ^ y) - 1)))
+            for x, y in combinations(range(1, 8), 2)
+        }
+    )
+    affine = sorted(
+        {
+            tuple(sorted((3 * a + b, 3 * c + d, 3 * ((-a - c) % 3) + (-b - d) % 3)))
+            for (a, b), (c, d) in combinations(product(range(3), repeat=2), 2)
+        }
+    )
+    for n, parent in [(7, fano), (9, affine)]:
+        check(
+            linear(masks(parent)) and not free(masks(parent)),
+            "Steiner negative control",
+        )
+        for seed in range(3):
+            candidate = parent[:]
+            Random(140 + seed).shuffle(candidate)
+            families.append((n, free_subsystem(n, candidate, 4)))
+    return families, originals
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--catalog",
+        action="store_true",
+        help="print the representative and orbit size of each forbidden type",
+    )
+    args = parser.parse_args()
+    orbit_check(args.catalog)
+    sharp_linearization_checks()
+    certificates()
+    full_tree_templates()
+    families, originals = examples()
+    distinct = set()
+    for n, family in families:
+        es = masks(family)
+        check(free(es), "four-edge finite input")
+        if not linear(es):
+            family = tuple_edges(n, linearize(n, es))
+        ns, partner = shadow(n, family)
+        distinct.add((n, tuple(sorted(masks(family)))))
+        check(reciprocal_count(partner, ns) == 0, "rainbow opposite pairs")
+        graph_checks(n, family, [(0,), (0, 1, 0, n - 1), tuple(range(n))])
+        local_checks(n, family, ns, partner)
+        rectangle_checks(n, ns, partner, 0)
+        partition_energy(n, ns)
+    check(len(distinct) >= 83, "Too few distinct labelled linear systems.")
+    print(
+        "Four-edge checks:",
+        len(families),
+        "families;",
+        len(distinct),
+        "distinct labeled linear systems.",
+    )
+    tests = Counter()
+    nonperfect = Counter()
+    diamonds = sails = exceptional = 0
+    sail = [(0, 1, 2), (0, 3, 4), (0, 5, 6), (1, 3, 5)]
+    pasch = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 5)]
+    minus_edge = [(0, 1, 2), (0, 3, 4), (1, 3, 5), (2, 4, 6)]
+    special = [
+        (7, sail),
+        (6, pasch),
+        (7, minus_edge),
+        (10, [(0, 1, 2), (0, 1, 3), (0, 4, 5), (0, 4, 6)]),
+    ]
+    # Take a maximal admissible subsystem for each value of k.
+    for n, family in families + originals + special:
+        for k in (5, 6, 7):
+            sub = free_subsystem(n, family, k)
+            _, bad, good = rooted_checks(n, sub, k, check_freeness=False)
+            tests[k] += 1
+            nonperfect[k] += bad
+            if k == 5:
+                sails += good
+                diamonds += diamond_checks(n, sub)
+                if linear(masks(sub)):
+                    ns, partner = shadow(n, sub)
+                    err = reciprocal_count(partner, ns)
+                    exceptional += err
+                    rectangle_checks(n, ns, partner, err)
+                    partition_energy(n, ns)
+    for k in range(5, 17):
+        r = k - 1
+        for colors in [[i % 3 for i in range(r - 1)], [0] * (r - 1)]:
+            family = [(0, 1, 2)] + [(c, i + 3, i + 4) for i, c in enumerate(colors)]
+            _, bad, _ = rooted_checks(r + 3, family, k)
+            nonperfect[k] += bad
+            tests[k] += 1
+    check(
+        sails > 0
+        and exceptional > 0
+        and diamonds > 0
+        and all(nonperfect[k] > 0 for k in tests),
+        "positive sail, diamond, reciprocal and re-rooting controls",
+    )
+    print("Higher-k projected counts:", dict(sorted(tests.items())))
+    print(
+        "Sails, counted oriented reciprocals and selected diamonds:",
+        sails,
+        exceptional,
+        diamonds,
+    )
     print("PASS")
 
 

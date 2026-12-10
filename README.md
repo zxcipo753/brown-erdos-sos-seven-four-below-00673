@@ -1,36 +1,46 @@
-# A two-link bound for the Brown–Erdős–Sós (7,4)-problem
+# Shadow densities and improved bounds for the Brown–Erdős–Sós (k+3,k)-problem
 
-Peiwei Wu and Qian Peng · December 11, 2026
+Peiwei Wu and Qian Peng · Release 2.0.0 · 2026-12-11
 
-[Read the preprint](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Exact verifier](verify.py)
+Qian Peng is the corresponding author. [Email](mailto:qianpeng@student.unimelb.edu.au)
 
-For a triple system in which every four distinct edges span at least eight vertices, the asymptotic upper coefficient of the edge count is at most $p_*/6<0.067256054115$. The same limsup applies to linear and unrestricted systems. The bound lowers the June 2026 coefficient $2/27$ by approximately 9.2043%. Whether the extremal number is $o(n^2)$ remains open. [Gishboliner and Solymosi](https://arxiv.org/abs/2606.25931)
+[Manuscript (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Python verifier](verify.py)
 
-The proof bounds common neighbors in the union of two link matchings. A sampled vertex partition allows a weighted comparison of covered and uncovered shadow pairs. Section 5 gives the finite bound with explicit constants. The appendices list all 38 forbidden types and explicit linear examples for every finite lower bound on 7 through 25 vertices.
+Let $b_k=\limsup_{n\to\infty} f_k(n)/n^2$, where $f_k(n)$ is the maximum number of triples on $n$ vertices such that every $k$ distinct triples span at least $k+4$ vertices. Write $b_k^{\mathrm{lin}}$ for the coefficient under the additional condition that distinct triples meet in at most one vertex.
+
+| Forbidden configuration | Upper bound for all simple triple systems |
+| --- | --- |
+| $(7,4)$ | $b_4=b_4^{\mathrm{lin}}\le 1/18$ |
+| $(8,5)$ | $b_5=b_5^{\mathrm{lin}}\le 1/12-\epsilon_5/6$, with $\epsilon_5>0$ explicit |
+| $(9,6)$ | $b_6\le 2/23$ |
+| $(k+3,k)$ for fixed $k\ge6$, $r=k-1$ | $b_k\le \dfrac19\left(\dfrac{r-1}{r}-\dfrac{4(r-3)}{r(r-1)(7r-12)}\right)$ |
+
+For four edges, the bound improves the June 2026 linear coefficient $2/27$ by 25%. In a linear shadow, color each covered pair by its completing vertex. If the oriented reciprocal count in these matchings is $o(n^3)$, every cut-limit graphon is at most $1/2$ almost everywhere. This count vanishes for a linear $(7,4)$-free system. At shadow density $1/3$, the only possible limit has three equal parts, zero density within parts and density $1/2$ across them. Whether free systems can realize this limit remains open. [Gishboliner and Solymosi](https://arxiv.org/abs/2606.25931)
+
+For five edges, the Ruzsa–Szemerédi $(6,3)$ theorem allows the deletion of $o(n^2)$ triples to obtain a linear system. At the putative limiting shadow density $1/2$, counting triangles at sails gives $3/32$, whereas the constant graphon gives $1/8$. Section 5 gives the quantitative gap. For larger $k$, changing the root of a projected tree forces vertices into components with a smaller edge-to-vertex ratio.
+
+The sharp four-edge linearization bound, all 38 forbidden isomorphism types, and finite extremal examples are included. For $n=7,\ldots,15$ the unrestricted and linear maxima both equal $3,4,6,7,9,12,13,15,18$, respectively. The conjecture $b_k=0$ remains open for each $k\ge4$.
 
 ## Verification
 
-Run in the repository root with Python 3.12. The verifier uses only the standard library. Each command ends with `PASS` on success.
+Run both commands from the repository root with Python 3.12. The verifier uses only the standard library and prints `PASS` on success.
 
-```sh
+~~~sh
 OMP_NUM_THREADS=1 python3.12 -I -B verify.py
 OMP_NUM_THREADS=1 python3.12 -O -I -B verify.py
-```
+~~~
 
-The verifier enumerates the 52,360 labelled four-edge families on seven points, checks their stabilizers and the 70 labelled cubic duals, evaluates the finite upper bounds, and tests the printed witnesses. It checks the coefficient by rational enclosures and tests the local and partition identities on finite systems. The proof for arbitrary orders and the choice of sample are in the manuscript. Add `--catalog` to print each orbit representative and its size.
+The script exhausts the 52,360 labelled four-edge families on seven vertices, checks the 38 orbits and their stabilizers, tests all 70 labelled cubic duals in the ten-point upper bound, and verifies every finite witness. Add `--catalog` to print each representative and orbit size.
+
+Exact rational calculations check the coefficients, the sail triangle deficit, and the constants in the recurrence for $\epsilon_5$. Finite tests cover split vertex atoms in the rectangle inequality, closure after changing roots, diamond extraction and all 243 assignments of three root colors to the three tree shapes on five vertices. The manuscript proves the assertions for arbitrary orders, the graphon limit passages and the energy bound for the partition recurrence.
 
 ## Build and integrity
 
-```sh
+~~~sh
 shasum -a 256 -c SHA256SUMS.txt
-tectonic paper/main.tex
-```
+tectonic --keep-logs paper/main.tex
+~~~
 
-The manifest records every distributed file except itself. Check it against the supplied files before rebuilding the PDF.
-
-## Authors
-
-- Peiwei Wu. [ORCID](https://orcid.org/0009-0008-3096-1669)
-- Qian Peng, corresponding author. [Email](mailto:qianpeng@student.unimelb.edu.au) · [ORCID](https://orcid.org/0009-0009-2486-2485)
+The manifest covers the distributed PDF, LaTeX source, verifier, README, citation and deposit metadata, and license. Check it against the supplied files before rebuilding the PDF.
 
 The manuscript and accompanying text are licensed under CC BY 4.0. The Python code is licensed under MIT. [License terms](LICENSE)

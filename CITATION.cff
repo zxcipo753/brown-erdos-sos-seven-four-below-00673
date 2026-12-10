@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite the preprint using the preferred citation below."
-title: "A two-link bound for the Brown–Erdős–Sós (7,4)-problem"
-version: "1.0.0"
+title: "Shadow densities and improved bounds for the Brown–Erdős–Sós (k+3,k)-problem"
+version: "2.0.0"
 date-released: "2026-12-11"
 authors:
   - family-names: Wu
@@ -25,7 +25,7 @@ license:
   - MIT
 preferred-citation:
   type: unpublished
-  title: "A two-link bound for the Brown–Erdős–Sós (7,4)-problem"
+  title: "Shadow densities and improved bounds for the Brown–Erdős–Sós (k+3,k)-problem"
   authors:
     - family-names: Wu
       given-names: Peiwei
